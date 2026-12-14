@@ -7,7 +7,7 @@
 | **Status**             | Draft                                                                        |
 | **Version**            | 0.3                                                                          |
 | **Owner**              | PinkCurve Product Team                                                       |
-| **Last Reviewed**      | 2026-10-19                                                                   |
+| **Last Reviewed**      | 2026-12-09                                                                   |
 | **Related Components** | Discovery Engine, Buyer Experience, Adaptive Metadata Navigation,            |
 |                        | Learning Engine, Seller Intelligence, Trust & Safety                         |
 
@@ -540,9 +540,26 @@ Qualified authorized AI-agent QOI may be billable after MVP when:
 - The visual-media access independently satisfies qualification requirements.
 - The applicable post-MVP Business Model authorizes charging.
 
-A qualified visual-media access may consume one unit of the Seller's shared AI-agent usage allowance even when the resulting charge is complimentary under the approved in-progress-request overage policy.
+Each independently qualified authorized AI-agent QOI consumes one regular usage unit from the Seller's shared AI-agent usage allowance when regular allowance remains available.
 
-Discovery Analytics must distinguish qualified QOI, allowance consumption, billable QOI, and complimentary QOI.
+After regular allowance exhaustion, additional qualified QOI arising from previously admitted and still-in-progress requests must be recorded separately as complimentary QOI.
+
+Complimentary QOI must not consume additional regular allowance units and must not generate Seller charges.
+
+Technical retries and duplicate delivery events must not consume additional regular allowance units or create additional complimentary QOI.
+
+Discovery Analytics must distinguish and separately report:
+
+- Qualified Human Buyer QOI.
+- Qualified authorized AI-agent QOI.
+- Regular AI-agent QOI.
+- Regular AI-agent usage allowance consumption.
+- Billing-eligible AI-agent QOI.
+- Complimentary AI-agent QOI.
+
+Complimentary AI-agent QOI remains part of qualified AI-agent discovery activity but must be excluded from estimated and final Seller charges.
+
+Discovery Analytics determines impression qualification and preserves the applicable usage classification and billing lineage. Billing determines the final financial treatment according to Chapter 13 — Business Model.
 
 Human Buyer QOI and authorized AI-agent QOI use a unified QOI measurement model. The `actor_type` field distinguishes direct Human Buyer presentation from authorized AI-agent visual-media access. Agent-specific attribution fields, including `agent_id`, `request_id`, and `authorization_id`, provide additional context.
 
@@ -562,31 +579,61 @@ QOI should be evaluated alongside meaningful discovery outcomes, explicit feedba
 
 ---
 
-# Qualified Offering Visit
+# Qualified Offering Visit (QOV)
 
-A **Qualified Offering Visit (QOV)** is a verified,
-Buyer-initiated click-through from PinkCurve Discovery
-Media to the Seller's designated external destination.
+A Qualified Offering Visit (QOV) is a verified outbound navigation from PinkCurve Offering Discovery Media to the Seller's designated external destination that satisfies the applicable visit qualification requirements.
 
-QOV measures qualified outbound discovery activity,
-not confirmed engagement or transactions on the
-Seller's website.
+QOV measures qualified outbound discovery activity, not confirmed engagement or transactions on the Seller's website.
 
-QOV is an important measure of commercial discovery value.
+## Human Buyer QOV
 
-A QOV may require criteria such as:
+A Human Buyer QOV represents an independently qualified destination visit intentionally initiated by a registered Human Buyer.
 
-* Human traffic
-* Valid discovery session
-* Valid offering destination
-* No duplicate technical events or fraudulent activity; legitimate, independently initiated repeat visits remain eligible for qualification
-* Appropriate interaction qualification
+Qualification requires applicable controls such as:
+
+- Valid registered Buyer identity.
+- Valid Human Buyer Discovery session.
+- Intentional Buyer-initiated destination navigation.
+- Approved and eligible Offering Discovery Media.
+- Valid Seller-designated external destination.
+- Technical event deduplication.
+- Fraud and manipulation exclusion.
+- Applicable interaction qualification requirements.
+
+Legitimate independently initiated repeat visits remain eligible for qualification.
+
+Human Buyer QOV may generate a billable event under the applicable Chapter 13 — Business Model policy.
+
+## Authorized AI-Agent QOV — Post-MVP
+
+An authorized AI-agent QOV represents an independently qualified outbound destination visit performed by an external AI agent acting under valid authorization from a registered Buyer.
+
+Qualification requires applicable controls such as:
+
+- Valid Buyer authorization and authorized agent identity.
+- Valid request attribution.
+- Approved and eligible Offering Discovery Media.
+- Observable navigation to the Seller's designated external destination.
+- Valid attribution to the represented Buyer, agent, request, Seller, and Discovery Media.
+- Technical event deduplication and fraud exclusion.
+
+Authorized AI-agent QOV is measured for statistical and analytical purposes only.
+
+Authorized AI-agent QOV must not generate Seller charges or consume the Seller's shared AI-agent usage allowance.
+
+An authorized AI agent is not required to visit the Seller's destination to generate an independently qualified AI-agent QOI.
+
+## Unified QOV Event Model
+
+Human Buyer QOV and authorized AI-agent QOV must remain distinguishable through the `actor_type` field and applicable attribution fields.
+
+Agent-originated destination navigation must not automatically be interpreted as direct Human Buyer engagement.
 
 Where measurable and privacy-appropriate, additional destination-quality signals may strengthen qualification.
 
-However, PinkCurve may not always be able to observe behavior after the buyer leaves PinkCurve.
+However, PinkCurve may not always be able to observe behavior after a Human Buyer or authorized AI agent leaves PinkCurve.
 
-QOV should therefore avoid depending on seller-site measurements that PinkCurve cannot reliably or appropriately collect.
+QOV qualification should therefore avoid depending on Seller-site measurements that PinkCurve cannot reliably or appropriately collect.
 
 ---
 
@@ -624,38 +671,39 @@ requires different measurement.
 
 ## QOV Repeat Billing Policy
 
-Each valid, qualified, Buyer-initiated visit from PinkCurve Discovery Media to the Seller's designated external destination is eligible for billing under the applicable Chapter 13 policy.
+Each independently qualified Human Buyer QOV is eligible for billing under the applicable Chapter 13 — Business Model policy, including legitimate repeat visits by the same registered Buyer to the same Offering.
 
-**Each independently qualified QOV is eligible for billing, including repeat visits by the same registered Buyer to the same Offering.**
+No rolling 24-hour QOV billing restriction applies.
 
-The previous rolling 24-hour QOV billing restriction is removed.
+### Human Buyer Repeat Visits
 
-### Qualification Requirements
+A Human Buyer may visit the same Offering multiple times, including within a 24-hour period.
 
-- The visit must originate from an authenticated registered Buyer.
-- The Buyer must intentionally initiate the destination visit.
-- The Discovery Media and destination must be valid.
-- Duplicate technical events must not generate additional charges.
-- Automated or fraudulent activity must be excluded.
-- Applicable Seller spending limits must be enforced.
+Each independently initiated Human Buyer QOV that satisfies the applicable qualification requirements remains eligible for billing, regardless of previous visits to the same Offering.
 
-### Repeat Visits
+Applicable Seller financial authorization, pricing, spending limits, and billing qualification requirements must be enforced.
 
-A Buyer may visit the same Offering multiple times, including within a 24-hour period.
+### Authorized AI-Agent Repeat Visits
 
-Each independently initiated QOV that satisfies the qualification requirements is eligible for billing, regardless of previous visits to the same Offering.
+Legitimate independently qualified repeat AI-agent QOV may be recorded for statistical and analytical purposes.
 
-PinkCurve must preserve the complete visit history for analytics, fraud detection, billing reconciliation, and auditing.
+Authorized AI-agent QOV remains non-billable, regardless of visit frequency.
+
+Authorized AI-agent QOV must not consume the Seller's shared AI-agent usage allowance.
 
 ### Billing Integrity
 
-PinkCurve should monitor abnormal repeat-visit patterns and apply fraud-prevention controls.
+PinkCurve must preserve appropriately attributed visit evidence for analytics, fraud detection, billing reconciliation, and auditing.
 
-Suspicious visits may be withheld from billing pending validation.
+Technical retries, duplicate events, unauthorized automated activity, and fraudulent activity must be excluded from qualified measurements.
 
-The billing system must maintain traceability between qualified visits and Seller charges.
+Suspicious Human Buyer visits may be withheld from billing pending validation.
 
-The authoritative QOV billing policy is defined in Chapter 13 — Business Model. Discovery Analytics provides qualified event evidence but does not independently determine Seller charges.
+The billing system must maintain traceability between billing-eligible Human Buyer QOV and resulting Seller charges.
+
+The authoritative QOV billing policy is defined in Chapter 13 — Business Model.
+
+Discovery Analytics provides qualified event evidence but does not independently determine Seller charges.
 
 ---
 
@@ -680,7 +728,7 @@ Qualification requires applicable controls such as:
 - Fraud and manipulation exclusion.
 - Applicable impression qualification and frequency controls.
 
-Each independently qualified Human Buyer QRI is eligible for billing under the applicable Chapter 13 Real-Time Discovery policy.
+Each independently qualified Human Buyer QRI may become eligible for billing only after the applicable Real-Time Discovery commercial pricing policy and Seller financial authorization requirements have been satisfied under Chapter 13 — Business Model.
 
 ## Authorized AI-Agent QRI — Post-MVP
 
@@ -721,25 +769,42 @@ Qualification rules depend on actor type, while billing eligibility and final ch
 
 ## QRI and Billing
 
-**Qualified Real-Time Impressions are the billing basis for Real-Time Discovery.**
+**Qualified Real-Time Impressions (QRIs) are the measurement unit and intended billing basis for Real-Time Discovery.**
 
-Human Buyer QRI is eligible for billing under the applicable Real-Time Discovery Business Model policy.
+Commercial pricing and billing policy remain open under PD-012.
+
+Real-Time Discovery SHALL NOT become billable until the applicable commercial pricing policy has been approved and the required Seller financial authorization has been obtained.
+
+Human Buyer QRI qualification remains independent of commercial pricing and billing activation.
 
 Post-MVP authorized AI-agent QRI may be billable when the Seller has explicitly opted into paid AI-agent discovery and the applicable qualification and billing requirements are satisfied.
 
-A qualified agent-channel QRI may consume one unit of the Seller's shared AI-agent usage allowance.
+Each independently qualified authorized AI-agent QRI consumes one regular usage unit from the Seller's shared AI-agent usage allowance when regular allowance remains available.
 
-Qualified visual-media accesses resulting from previously admitted requests may exceed the Seller's allowance. Under the approved complimentary-overage policy, such excess qualified accesses are funded by PinkCurve and are not charged to the Seller.
+After regular allowance exhaustion, additional qualified QRI arising from previously admitted and still-in-progress requests must be recorded separately as complimentary QRI.
 
-Discovery Analytics must distinguish:
+Complimentary QRI must not consume additional regular allowance units and must not generate Seller charges.
+
+PinkCurve funds complimentary QRI under the approved in-progress request completion policy.
+
+Technical retries and duplicate delivery events must not consume additional regular allowance units or create additional complimentary QRI.
+
+Discovery Analytics must distinguish and separately report:
 
 - Total Real-Time Discovery impressions.
 - Qualified Human Buyer QRI.
 - Qualified authorized AI-agent QRI.
-- Billable QRI.
-- Complimentary QRI.
+- Regular AI-agent QRI.
+- Regular AI-agent usage allowance consumption.
+- Billing-eligible Human Buyer QRI.
+- Billing-eligible AI-agent QRI.
+- Complimentary AI-agent QRI.
 - Unique Buyer reach.
 - Legitimate repeat impressions.
+
+Complimentary AI-agent QRI remains part of qualified AI-agent discovery activity but must be excluded from estimated and final Seller charges.
+
+Discovery Analytics determines impression qualification and preserves the applicable usage classification and billing lineage. Billing determines the final financial treatment according to Chapter 13 — Business Model.
 
 Pricing, discounts, usage allowances, spending limits, and final charges are governed by Chapter 13 — Business Model.
 
@@ -1153,6 +1218,12 @@ A high-performing creative should not be defined solely by viewing time or click
 
 Creative effectiveness should incorporate downstream discovery quality.
 
+Creative Studio creative effectiveness evaluation, creative recommendations, and learning-driven creative improvements must use appropriately qualified Human Buyer activity and feedback.
+
+Authorized AI-agent activity, impressions, usage statistics, and billing measurements must not influence Creative Studio creative effectiveness evaluation or creative optimization.
+
+AI-agent activity must remain separately attributable and may be used for applicable Discovery Analytics, operational evaluation, billing, fraud prevention, and Trust and Security purposes.
+
 ---
 
 # Brand Recognition Analytics
@@ -1179,36 +1250,114 @@ PinkCurve should avoid claiming causal brand lift without sufficient evidence.
 
 ## Brand Recognition Measurement and Billing
 
-Brand Recognition Discovery uses **qualified impression-based billing**.
+Brand Recognition Discovery uses Qualified Brand Impressions (QBIs) as its measurement and billing basis.
 
-A qualified Brand Recognition impression represents a verified presentation of approved Brand Recognition Discovery Media to an eligible registered Buyer that satisfies the applicable impression qualification requirements.
+### Human Buyer QBI
+
+A Human Buyer QBI represents an independently qualified presentation of approved Brand Recognition Discovery Media to an eligible registered Human Buyer.
+
+Qualification requires:
+
+- Verified registered Buyer identity.
+- Valid Human Buyer Discovery session.
+- Approved and eligible Brand Recognition Discovery Media.
+- Satisfaction of applicable visual presentation and impression qualification requirements.
+- Valid attribution to the Buyer, Seller, and Discovery Media.
+- Technical event deduplication and fraud exclusion.
+
+Each independently qualified Human Buyer QBI may generate a billable event subject to applicable Seller financial authorization, pricing, spending limits, and billing qualification requirements defined in Chapter 13 — Business Model.
+
+### Authorized AI-Agent QBI — Post-MVP
+
+An authorized AI-agent QBI represents an independently qualified visual-media access performed by an external AI agent acting under valid authorization from a registered Buyer.
+
+Qualification requires:
+
+- Valid Buyer authorization and authorized agent identity.
+- An admitted AI-agent discovery request.
+- Approved and eligible Brand Recognition Discovery Media.
+- Observable access to the actual visual Discovery Media.
+- Valid attribution to the represented Buyer, agent, request, Seller, and Discovery Media.
+- Technical event deduplication and fraud exclusion.
+- Applicable classification-specific qualification requirements.
+
+Metadata retrieval, candidate ranking, and metadata-only evaluation do not independently qualify as QBI.
+
+An authorized AI-agent QBI does not require proof that the external AI agent subsequently displayed the Discovery Media to the represented Buyer.
+
+Unobservable presentations from an AI agent's own cache do not independently generate additional QBI.
+
+### Unified QBI Event Model
+
+Human Buyer and authorized AI-agent QBI use a unified measurement model.
+
+The `actor_type` field distinguishes:
+
+- `human_buyer`
+- `authorized_ai_agent`
+
+Agent-specific attribution includes `agent_id`, `request_id`, and `authorization_id`, where applicable.
+
+Qualification rules depend on actor type. Billing eligibility and final financial treatment are determined separately.
 
 ### Repeat Impression Billing
 
-Legitimate repeat viewing by the same registered Buyer is permitted and billable when each viewing independently satisfies the qualification requirements.
+Legitimate repeat Brand Recognition impressions may qualify independently for both Human Buyer and authorized AI-agent discovery.
 
-- Each qualified impression may generate a billable event.
-- Repeat impressions from the same Buyer are eligible for billing.
-- Legitimate qualified repeat impressions are billable without a fixed 24-hour exclusion window.
-- Duplicate technical events, fraudulent impressions, and automated activity must be excluded.
-- Seller spending limits and applicable billing controls must be enforced.
+- Legitimate repeat Human Buyer viewings may generate independently qualified QBI.
+- Legitimate repeat authorized AI-agent visual-media accesses may generate independently qualified QBI.
+- Legitimate qualified repeat impressions are not subject to a fixed 24-hour exclusion window.
+- Technical retries, duplicate delivery events, unauthorized automated activity, and fraudulent impressions must be excluded.
+- Human Buyer billing remains subject to applicable Seller-authorized service-specific monetary controls.
+- Authorized AI-agent billing remains subject to the approved post-MVP shared Seller-wide usage allowance and applicable commercial policies.
+
+Each independently qualified authorized AI-agent QBI consumes one regular usage unit when regular allowance remains available.
+
+After regular allowance exhaustion, additional qualified QBI arising from previously admitted and still-in-progress requests must be recorded separately as complimentary QBI.
+
+Complimentary QBI must not consume additional regular allowance units and must not generate Seller charges.
+
+PinkCurve funds complimentary QBI under the approved in-progress request completion policy.
+
+Technical retries and duplicate delivery events must not consume additional regular allowance units or create additional complimentary QBI.
 
 ### Analytics and Billing Separation
 
-Discovery Analytics must distinguish:
+Discovery Analytics must distinguish and separately report:
 
-- Total impressions
-- Qualified impressions
-- Unique Buyers reached
-- Qualified repeat impressions
-- Billable impressions
-- Subsequent Buyer exploration and feedback
+- Total Brand Recognition impressions.
+- Qualified Human Buyer QBI.
+- Qualified authorized AI-agent QBI.
+- Regular AI-agent QBI.
+- Regular AI-agent usage allowance consumption.
+- Billing-eligible Human Buyer QBI.
+- Billing-eligible AI-agent QBI.
+- Complimentary AI-agent QBI.
+- Unique Buyer reach.
+- Legitimate qualified repeat impressions.
+- Subsequent Buyer exploration and feedback.
 
-Qualified Brand Recognition impressions must remain distinguishable from Qualified Real-Time Impressions (QRI), since the two Discovery Classifications may have different qualification and billing policies.
+Complimentary AI-agent QBI remains part of qualified AI-agent discovery activity but must be excluded from estimated and final Seller charges.
 
-The detailed qualification, pricing, and billing rules are governed by Chapter 13.
+Qualified Brand Impressions (QBIs) must remain distinguishable from Qualified Offering Impressions (QOIs) and Qualified Real-Time Impressions (QRIs), since these Discovery Classifications may have different qualification and billing policies.
 
-The Learning Engine may use Brand Recognition exposure and repeat-viewing patterns to improve discovery relevance and creative effectiveness. However, repeat exposure alone must not automatically be interpreted as positive Buyer interest.
+Discovery Analytics determines impression qualification and preserves the applicable usage classification and billing lineage.
+
+Commercial pricing, discounts, billing qualification, Seller financial controls, and final charges are governed by Chapter 13 — Business Model.
+
+### Brand Recognition and Learning
+
+Human Buyer QBI and authorized AI-agent QBI must remain distinguishable in Learning Engine inputs.
+
+The Learning Engine may use appropriately qualified Human Buyer Brand Recognition exposure, repeat-viewing patterns, subsequent Offering exploration, and explicit feedback to improve discovery relevance.
+
+Repeat exposure alone must not automatically be interpreted as positive Buyer interest.
+
+Authorized AI-agent QBI must not automatically be interpreted as direct Human Buyer exposure, engagement, or preference.
+
+Creative Studio creative effectiveness evaluation, creative recommendations, and learning-driven creative improvements must use appropriately qualified Human Buyer evidence.
+
+Authorized AI-agent activity must not influence Creative Studio creative effectiveness evaluation, creative recommendations, or creative optimization.
 
 ---
 
@@ -1612,7 +1761,7 @@ Identify corrupted or impossible event sequences.
 
 ### Bot Detection
 
-Identify automated or fraudulent interactions.
+Distinguish unauthorized automated activity from legitimate authorized AI-agent activity
 
 ### Attribution Integrity
 
@@ -1749,9 +1898,13 @@ For each participating Seller, PinkCurve must track:
 - Qualified billable and non-billable activity.
 - Estimated charges and final reconciled charges.
 
-One independently qualified authorized AI-agent visual-media access consumes one usage unit, subject to the applicable qualification and deduplication rules.
+Each independently qualified authorized AI-agent visual-media access consumes one regular usage unit when the Seller's regular allowance remains available, regardless of the applicable Discovery Service.
 
-Metadata-only retrieval does not consume usage units.
+After regular allowance exhaustion, additional qualified visual-media accesses arising from previously admitted and still-in-progress requests must be recorded separately as complimentary usage.
+
+Complimentary usage must not consume additional regular allowance units and must not generate Seller charges.
+
+Metadata-only retrieval, technical retries, duplicate delivery events, unauthorized access, and fraudulent activity must not consume regular allowance units or generate complimentary usage.
 
 ## Request Admission and Allowance Exhaustion
 
@@ -1765,9 +1918,15 @@ When the applicable Seller allowance is exhausted:
 - Qualified overage beyond the allowance is complimentary and funded by PinkCurve.
 - Human Buyer discovery remains unaffected.
 
-Reducing an allowance must not retroactively invalidate previously admitted requests.
+Only one AI-agent usage allowance configuration may be active per Seller at a time.
 
-Increasing an allowance may permit new requests to be admitted when the applicable eligibility requirements are satisfied.
+Allowance changes must take effect immediately for new request admissions without reversing previously qualified usage or valid charges.
+
+If the revised allowance is at or below the Seller's already consumed regular usage, new requests involving that Seller must not be admitted until the allowance increases or the applicable allowance period resets.
+
+Previously admitted and still-in-progress requests may complete within the applicable operational safeguards defined in Chapter 6 — Discovery Engine.
+
+Each allowance change must retain the authorized actor, previous allowance, revised allowance, effective timestamp, and applicable allowance period for audit and reconciliation.
 
 ## Usage Attribution and Reconciliation
 
@@ -1778,31 +1937,57 @@ Each qualified AI-agent visual-media access must retain sufficient evidence to s
 - Request and authorization attribution.
 - Discovery Media identification.
 - Qualification and deduplication results.
-- Applicable allowance period.
-- Allowance consumption.
-- Billable or complimentary classification.
+- Applicable allowance configuration and period.
+- Regular or complimentary usage classification.
+- Regular allowance consumption, where applicable.
+- Billing eligibility and applicable financial treatment.
+- Applicable pricing policy and discount references, where available.
 - Traceability to billing records.
 
 Analytics must distinguish usage qualification from final billing determination.
+
+Regular usage classification does not independently establish final billing eligibility.
+
+Complimentary usage must be excluded from both estimated and final Seller charges.
+
+Discovery Analytics must preserve sufficient evidence to reconcile qualified activity, regular allowance consumption, complimentary usage, billing eligibility, and final financial treatment without double counting.
 
 The billing system applies the applicable service-specific pricing, platform-wide AI-agent discount, allowance rules, and other Business Model policies.
 
 ## Seller Reporting
 
-Seller-facing reporting should provide:
+PinkCurve must provide participating Sellers with real-time visibility into:
 
-- Configured allowance and current usage.
-- Remaining allowance.
-- Usage by Discovery service and classification.
-- Qualified billable accesses.
-- Complimentary overage.
-- Estimated daily charges.
-- Final reconciled monthly charges.
+- Configured AI-agent usage allowance.
+- Applicable allowance period.
+- Regular usage consumed.
+- Remaining regular allowance.
+- Qualified complimentary usage.
+- Usage by Discovery Service and classification.
 - Allowance changes and their effective times.
 
-PinkCurve should notify participating Sellers when usage reaches 80% and 100% of the applicable allowance.
+Seller-facing estimated AI-agent charges must be updated once daily and include:
 
-Estimated charges must be clearly distinguished from final billing records.
+- Estimate as-of timestamp.
+- Daily estimated charges.
+- Cumulative estimated charges for the applicable reporting period.
+- Billing-eligible regular visual-media accesses.
+- Complimentary usage reported separately.
+- Provisional or final billing status.
+
+PinkCurve must notify participating Sellers when regular usage reaches 80% and 100% of the configured allowance.
+
+The 80% notification should prompt the Seller to consider increasing the allowance.
+
+The 100% notification must explain that new requests involving the Seller will be blocked while previously admitted and still-in-progress requests may complete, with qualified overage funded by PinkCurve.
+
+Threshold notifications must be deduplicated by threshold and allowance period. Allowance changes must not generate unnecessary repeated notifications.
+
+Estimated charges must be clearly distinguished from final billing records and must not be represented as a guaranteed maximum monetary charge.
+
+Complimentary usage must be excluded from estimated and final Seller charges.
+
+Final charges are reconciled through the regular monthly billing process defined in Chapter 13 — Business Model.
 
 ## Integrity and Privacy
 
@@ -1842,9 +2027,9 @@ Billing eligibility, pricing, spending limits, and charging rules are governed b
 
 | Discovery Classification | Human Buyer Measurement and Billing | Authorized AI-Agent Measurement and Billing (Post-MVP) |
 |---|---|---|
-| Offering | QOI is measured but not billable. Independently qualified QOV is eligible for billing, including legitimate repeat visits. | Independently qualified agent-channel QOI may be billable. Agent-originated QOV is separately measured and billable only when independently qualified under the applicable policy. |
-| Real-Time Discovery | QRI is the billing measurement. Real-Time Discovery destination visits are recorded for statistics only. | Independently qualified agent-channel QRI may be billable. Agent-originated destination navigation is statistical only. |
-| Brand Recognition | Qualified Brand Recognition impressions are eligible for billing, including legitimate qualified repeat impressions. | Independently qualified visual-media accesses may be billable under the applicable post-MVP agent-discovery policy. |
+| Offering | QOI is measured but not billable. Independently qualified QOV is eligible for billing, including legitimate repeat visits. | Independently qualified agent-channel QOI may be billable under the approved post-MVP AI-agent discovery policy. Agent-originated destination visits are measured separately and do not independently generate charges under the shared AI-agent usage allowance model. |
+| Real-Time Discovery | QRI is the measurement unit and intended billing basis. Commercial pricing and billing activation remain pending under PD-012. Destination visits are recorded for statistics only. | Independently qualified agent-channel QRI may become billable subject to approved commercial pricing, Seller authorization, and applicable AI-agent discovery policies. Destination navigation is statistical only. |
+| Brand Recognition | Qualified Brand Recognition Impressions (QBIs) are eligible for billing, including legitimate qualified repeat impressions. | Independently qualified agent-channel visual-media accesses may be billable under the applicable post-MVP AI-agent discovery policy. |
 | Community Service | Qualified discovery activity is measured; billing follows the applicable Community Service policy. | Independently qualified visual-media accesses are measured and may be billable only when the applicable post-MVP policy permits. |
 | Public Announcement | Qualified discovery activity is measured; billing follows the applicable Public Announcement policy. | Independently qualified visual-media accesses are measured and may be billable only when the applicable post-MVP policy permits. |
 
@@ -1861,7 +2046,11 @@ These controls include:
 - Technical event deduplication
 - Bot and fraud exclusion
 - Classification-specific billing qualification
-- Seller spending-limit enforcement
+- Enforcement of applicable service-specific Seller-authorized monetary spending limits for Human Buyer discovery.
+- Enforcement of the shared Seller-wide count-based usage allowance for authorized AI-agent discovery.
+- Accurate separation of regular and complimentary AI-agent usage.
+- Exclusion of complimentary AI-agent usage from estimated and final Seller charges.
+- Exclusion of authorized AI-agent QOV from Seller charges and AI-agent usage allowance consumption.
 - Immutable billing evidence
 - Reconciliation and auditability
 - Seller-visible billing explanations
@@ -1948,7 +2137,7 @@ The MVP should support the following measurements where the corresponding Discov
 
 | Discovery Classification | Initial Measurement |
 |---|---|
-|| Offering | Qualified Offering Impressions (QOI) for non-billable analytics; Qualified Offering Visits (QOV) for billing eligibility; other meaningful Buyer discovery actions |
+| Offering | Qualified Offering Impressions (QOI) for non-billable analytics; Qualified Offering Visits (QOV) for billing eligibility; other meaningful Buyer discovery actions |
 | Real-Time Discovery | Qualified Real-Time Impressions (QRI) |
 | Brand Recognition | Qualified impressions, including legitimate repeat impressions |
 | Community Service | Meaningful resource exploration and applicable Buyer actions |
@@ -2010,7 +2199,7 @@ See [Open Decisions](19-open-decisions.md) for unresolved questions and decision
 ## Billing Measurement
 
 - Classification-specific impression qualification and frequency controls
-- Real-Time Discovery impression billing units and pricing
+- Real-Time Discovery commercial pricing and billing activation policy (PD-012).
 - Brand Recognition impression pricing and spending-limit policies
 - Attribution windows for qualified Buyer actions
 - Reconciliation between analytical events and billing records
@@ -2101,3 +2290,4 @@ The MVP should capture trustworthy events first and add sophisticated metrics as
 * [Open Decisions](19-open-decisions.md)
 * [Discovery Event Schema](../schemas/discovery-event.schema.json)
 * [Discovery Score Schema](../schemas/discovery-score.schema.json)
+* [Business Model](13-business-model.md)

@@ -1738,6 +1738,14 @@ PinkCurve maintains one shared Seller-wide AI-agent usage allowance across appli
 
 The Seller may configure the allowance for a daily, monthly, or campaign-based period and adjust it during the active period.
 
+Only one AI-agent usage allowance configuration may be active per Seller at a time.
+
+Changes to the allowance must apply immediately to new request admissions without reversing previously qualified usage or valid charges.
+
+If the revised allowance is at or below the Seller's already consumed regular usage, new requests involving that Seller must not be admitted until the allowance increases or the applicable allowance period resets.
+
+Previously admitted requests remain eligible for completion under the approved in-progress request completion policy.
+
 AI-agent request admission must respect the Seller's current usage allowance and applicable authorization, Trust, Security, and service eligibility requirements.
 
 Seller usage controls determine whether an AI-agent request may be admitted. They must not influence the organic relevance or ranking of otherwise eligible Discovery Media.
@@ -1754,7 +1762,23 @@ When a Seller's AI-agent usage allowance is exhausted:
 
 Each request must have a unique request identifier. Technical retries must not create additional visits or duplicate qualified impressions.
 
-The system must coordinate concurrent request admission and usage accounting to prevent unauthorized new requests after allowance exhaustion.
+Request admission and regular allowance consumption must be atomic and concurrency-safe.
+
+Each independently qualified visual-media access consumes one regular usage unit when regular allowance remains available.
+
+After regular allowance exhaustion, additional qualified visual-media accesses from previously admitted and still-in-progress requests must be recorded separately as complimentary usage without consuming additional regular allowance units.
+
+Technical retries and duplicate delivery events must not consume additional usage units.
+
+New requests involving the Seller must not be admitted after regular allowance exhaustion until the allowance increases or the applicable allowance period resets.
+
+Each AI-agent discovery request must have a bounded operational scope and an identifiable completion state.
+
+PinkCurve must implement appropriate API, execution, timeout, idempotency, and anti-abuse safeguards to prevent a previously admitted request from being extended indefinitely or used as a substitute for multiple new requests.
+
+These operational safeguards must not establish an arbitrary fixed number of Discovery Media items per visit as a business rule.
+
+An AI-agent visit does not require an arbitrary fixed-duration session window.
 
 ## Discovery Results and Qualified Impressions
 
@@ -2158,6 +2182,20 @@ For Real-Time Discovery, temporal relevance may determine eligibility
 
 rather than merely ranking priority.
 
+Real-Time Discovery eligibility SHALL comply with the
+approved timing policy defined in PD-011 of Chapter 19.
+
+Active Discovery SHALL NOT begin before the requested
+Discovery start time or completion of required approval,
+whichever occurs later.
+
+At initial activation, Real-Time Discovery SHALL satisfy
+the applicable minimum usable Discovery period.
+
+The Discovery Engine SHALL enforce the approved Discovery
+period and applicable hard real-world expiration or
+availability deadlines.
+
 A service item should stop participating in active Discovery when its
 
 applicable validity period ends, it becomes unavailable, applicable
@@ -2255,7 +2293,37 @@ classification should not by itself create relevance or ranking priority.
 
 PinkCurve should measure brand-recognition effectiveness separately from transaction-oriented discovery.
 
-Brand Recognition uses qualified impression-based billing under Chapter 13. Each independently qualified presentation of approved Brand Recognition Discovery Media to an eligible registered Buyer may be billable, including legitimate repeat viewing by the same Buyer. There is no blanket rolling 24-hour exclusion for qualified repeat Brand Recognition impressions. Technical duplicates, automated activity, and fraudulent impressions must be excluded; Seller spending limits and other applicable billing controls remain enforceable.
+Brand Recognition uses Qualified Brand Impressions
+(QBIs) as its measurement and billing unit under
+Chapter 13.
+
+For Human Buyer Discovery, each independently
+qualified presentation of approved Brand Recognition
+Discovery Media to an eligible registered Human
+Buyer may be billable, including legitimate repeat
+viewing by the same Human Buyer.
+
+There is no blanket rolling 24-hour exclusion for
+legitimate qualified repeat Human Buyer QBIs.
+
+For post-MVP authorized AI-agent Discovery,
+independently qualified observable visual media
+accesses may generate authorized AI-agent QBIs.
+
+Authorized AI-agent QBIs SHALL NOT be represented
+as verified Human Buyer exposure.
+
+Technical duplicates, unauthorized automated
+activity, and fraudulent impressions SHALL
+be excluded.
+
+Authorized AI-agent activity SHALL NOT be
+disqualified solely because it is automated.
+
+Applicable actor-specific Seller authorization,
+allowance accounting, spending controls, and
+billing qualification requirements SHALL remain
+enforceable under Chapter 13.
 
 The Discovery Engine selects eligible Brand Recognition Discovery based on Buyer relevance, trust, quality, and appropriate diversity. It must not favor content because impressions are billable or because a Seller has a larger budget. Buyer Experience captures presentation and viewing evidence; Discovery Analytics determines qualified impression measurements; billing applies Chapter 13 policies. Total impressions, qualified impressions, unique reach, qualified repeat impressions, and billable impressions remain distinct measurements.
 
@@ -2728,7 +2796,21 @@ An observed event is not automatically qualified, and a qualified event is not a
 * **Brand Recognition Discovery:** Independently qualified impressions, including legitimate repeat impressions from the same registered Buyer, may be billable under Chapter 13 without a blanket 24-hour repeat exclusion.
 * **Community Service and Public Announcement:** Record meaningful classification-appropriate activity; any billing treatment follows the relevant Chapter 13 policy rather than being inferred from commercial QOV or impression rules.
 
-Qualification must reject duplicate technical events and fraudulent or automated activity while preserving legitimate independent repeat interactions. Suspicious activity may require validation before billing. Preserve auditability, attribution integrity, and Seller-visible reconciliation without making billing policy part of organic Discovery ranking.
+Qualification SHALL reject duplicate technical
+events, fraudulent activity, and unauthorized
+automated activity while preserving legitimate
+independently qualified repeat interactions.
+
+Authorized AI-agent activity SHALL NOT be
+disqualified solely because it is automated.
+
+Suspicious activity may require validation
+before billing.
+
+Qualification SHALL preserve actor-specific
+attribution, auditability, attribution integrity,
+and Seller-visible reconciliation without making
+billing policy part of organic Discovery ranking.
 
 See: [Discovery Analytics](07-discovery-analytics.md) and [Business Model](13-business-model.md)
 

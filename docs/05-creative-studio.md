@@ -8,11 +8,11 @@
 
 | **Status**             | Draft                                                                                        |
 
-| **Version**            | 0.6                                                                                          |
+| **Version**            | 0.8                                                                                          |
 
 | **Owner**              | PinkCurve Product Team                                                                       |
 
-| **Last Reviewed**      | 2026-10-22                                                                                   |
+| **Last Reviewed**      | 2026-12-07                                                                                   |
 
 | **Related Components** | Offering Knowledge, Discovery Engine, Discovery Analytics, Learning Engine, AI Platform,     |
 
@@ -27,6 +27,8 @@ Creative Studio helps Sellers create, enhance, adapt, and prepare Discovery Medi
 Creative Studio is responsible exclusively for creating, enhancing, adapting, and preparing Discovery Media. It does not create, modify, or manage the authoritative attributes or operational state of an associated Discovery Service. It uses applicable Approved Source Knowledge and authorized creative assets to prepare presentation content and discovery-oriented metadata. Metadata representing authoritative service facts must remain consistent with the underlying Discovery Service.
 
 For MVP, each Discovery Service entity may have **at most one associated Discovery Media**. Creative Studio can use multiple working assets or candidate drafts internally, but only one Discovery Media entity is associated with a given service entity. Creative Studio does not determine Discovery Classification, pricing, eligibility, or ranking.
+
+Discovery Media must be an image or video, including visually designed posters and feed cards. Creative Studio is optional and Seller-controlled. Sellers may provide their own suitable Discovery Media without purchasing Creative Services.
 
 Its purpose is broader than generating advertisements.
 
@@ -62,6 +64,213 @@ The objective is to help create, enhance, adapt, or prepare Discovery Media that
 
 ---
 
+# Creative Studio Access and Paid Service Authorization
+
+Creative Studio is freely accessible to registered Sellers through the Seller web interface.
+
+## Free Creative Preparation Services
+
+Creative Studio provides free creative preparation services to help Sellers develop sufficient creative production materials for creating images, posters, and videos.
+
+These materials may include:
+
+- Creative concepts
+- Creative briefs
+- Scripts
+- Storyboards
+- Headlines
+- Captions
+- Visual direction
+- Scene descriptions
+- Voice-over scripts
+- Creative asset identification
+- Creative production instructions
+
+Creative production materials should be sufficiently complete and portable to support production by PinkCurve, external creative vendors, or Sellers themselves.
+
+Sellers may export these materials and select their preferred creative production providers without being required to purchase PinkCurve Creative Services.
+
+Sellers may also upload externally produced Discovery Media, prepare and manage associated metadata, and submit Discovery Media for review and approval without purchasing PinkCurve Creative Services.
+
+## Paid Creative Production Services
+
+PinkCurve provides optional paid Creative Production Services to registered Sellers.
+
+For MVP, PinkCurve-provided paid Creative Production Services support:
+
+* Image creation and generation.
+* Poster and feed-card creation and generation.
+* Image and poster enhancement.
+* Image and poster adaptation.
+* Modification and regeneration within the applicable purchased service tier.
+
+PinkCurve-provided video production services, including video generation, enhancement, and adaptation, are deferred to post-MVP.
+
+Free Creative Preparation Services SHALL continue to support both image and video production materials during MVP.
+
+Sellers may upload self-produced or externally produced images, posters, and videos without purchasing PinkCurve Creative Production Services.
+
+The deferral of PinkCurve-provided video production services SHALL NOT restrict the use of video Discovery Media during MVP.
+
+Sellers SHALL explicitly activate the paid Creative
+Production Services feature before using PinkCurve's
+paid production capabilities.
+
+Activation SHALL be free and SHALL require the
+applicable Seller Owner financial authorization.
+
+For each new paid Creative Services entitlement,
+the Seller Owner SHALL explicitly accept the
+applicable production price.
+
+The applicable production charge SHALL be recorded
+and the Creative Services entitlement established
+before PinkCurve executes paid creative production
+operations.
+
+Immediate payment SHALL NOT be required.
+
+Creative Production Services charges SHALL be
+included in the consolidated monthly Seller invoice
+together with applicable Discovery usage charges.
+
+Creative Services entitlement is associated with the individual Discovery Media entity rather than the Seller's entire account.
+
+The backend SHALL enforce the applicable MVP production
+scope, production feature activation, financial
+authorization, authoritative production charge records,
+and valid Creative Services entitlement before
+executing any paid creative production operation.
+
+All Discovery Media SHALL satisfy the same applicable validation, Seller review, PinkCurve approval, Trust & Security, and Discovery eligibility requirements, regardless of the creative production provider.
+
+## Creative Production Pricing and Entitlement
+
+### Per-Item Pricing
+
+For MVP, PinkCurve Creative Production Services SHALL use a one-time, per-item pricing model.
+
+The applicable Creative Production Services fee is determined by the Discovery Media format and the selected creative production service tier.
+
+Creative Production Services subscriptions and optional volume pricing are post-MVP opportunities subject to commercial and operational validation.
+
+### Discovery Media-Level Entitlement
+
+A paid Creative Services entitlement SHALL be associated with an individual Discovery Media entity identified by its `discovery_media_id`.
+
+The entitlement covers:
+
+* Initial creative production.
+* Subsequent creative modifications.
+* Creative regeneration.
+* Creative enhancement and adaptation within the purchased service tier.
+
+PinkCurve SHALL NOT impose additional Creative Production Services charges merely because the Seller modifies or regenerates the same Discovery Media within its purchased service tier.
+
+The entitlement SHALL NOT automatically extend to another Discovery Media entity or become a Seller-wide production entitlement.
+
+Creating a new Discovery Media entity requires a separate paid Creative Services entitlement when PinkCurve is selected as its production provider.
+
+### Creative Production Service Tier Upgrades
+
+When a Seller requests a higher-priced creative production service tier, PinkCurve SHALL charge the applicable price difference.
+
+The upgraded entitlement SHALL become effective only
+after the required Seller Owner financial authorization,
+acceptance of the applicable price difference, and
+recording of the additional production charge.
+
+The additional production charge SHALL be included
+in the consolidated monthly Seller invoice.
+
+An unsuccessful tier upgrade authorization or charge
+recording operation SHALL NOT automatically invalidate
+an existing valid Creative Services entitlement.
+
+### Entitlement and Discovery Media Lifecycle
+
+Modifying an existing Approved Discovery Media entity SHALL retain its existing `discovery_media_id` and return the entity to Draft.
+
+The existing Creative Services entitlement remains associated with the same Discovery Media entity.
+
+Creative Services entitlement SHALL NOT override the required Seller review, PinkCurve approval, Trust & Security validation, or Discovery eligibility requirements.
+
+Creative Services entitlement and Discovery Media approval are independent.
+
+### Pricing Policy Ownership
+
+Creative Studio SHALL consume approved pricing configurations and authoritative Creative Services entitlement information.
+
+Creative Studio SHALL NOT independently establish prices, authorize financial transactions, or determine refund policies.
+
+Detailed pricing, payment, financial authorization, refund, and entitlement adjustment policies are defined in [Business Model](13-business-model.md).
+
+## Seller Owner Financial Authorization
+
+Only the verified Seller Owner may financially authorize:
+
+* Activation of paid Creative Production Services.
+* Initial purchases of paid Creative Production Services
+  for individual Discovery Media entities.
+* Creative Production Services tier upgrades requiring
+  additional production charges.
+
+Other authorized Seller users may access Free Creative Preparation Services and perform creative production activities within an existing valid Creative Services entitlement, subject to their assigned permissions.
+
+Permission to create, edit, or manage Discovery Media SHALL NOT automatically grant financial authorization.
+
+Before executing a paid Creative Production operation,
+Creative Studio SHALL validate:
+
+* Seller identity and applicable user permissions.
+* Discovery Media identity and Seller ownership.
+* Applicable MVP production capability.
+* Requested creative production service tier.
+* Active paid Creative Production Services feature.
+* Applicable financial authorization.
+* Authoritative production charge records.
+* Valid Creative Services entitlement.
+
+Creative Studio SHALL NOT execute paid production operations when the required entitlement is missing, invalid, or insufficient for the requested operation.
+
+Seller Owner financial authorization, production charge
+recording, and Creative Services entitlement SHALL NOT
+replace Discovery Media review, approval, Trust &
+Security validation, or Discovery eligibility
+requirements.
+
+## Seller Freedom of Choice
+
+PinkCurve must not require Sellers to use its paid creative production services.
+
+Regardless of the production provider, all Discovery Media must comply with PinkCurve's design principles, factual grounding, metadata, Trust & Security, Seller review, and approval requirements.
+
+Creative Services fees are independent of applicable Discovery Service charges.
+
+Detailed Creative Services pricing and payment policies are defined in [Business Model](13-business-model.md).
+
+## Creative Services Usage Monitoring and Abuse Prevention
+
+PinkCurve must monitor the usage, operating costs, and potential abuse of both free and paid Creative Services.
+
+Free Creative Preparation Services are intended to help Sellers develop sufficient creative production materials for Discovery Media, regardless of their choice of creative production provider.
+
+Usage monitoring should identify potential abuse, including:
+
+- Excessive or automated creative generation requests.
+- Use of Creative Studio for purposes unrelated to PinkCurve Discovery.
+- Attempts to circumvent paid Creative Production Services.
+- Repeated generation requests intended to exploit platform resources.
+- Unauthorized access or misuse of Creative Services entitlements.
+
+PinkCurve may apply appropriate usage controls, rate limits, and risk-based restrictions when abusive activities are detected.
+
+These controls must not unnecessarily restrict legitimate Seller activities, including reasonable creative exploration, preparation, refinement, and editing.
+
+Usage policies should evolve based on actual Seller behavior, operating costs, and observed abuse patterns.
+
+---
+
 # MVP Scope and Architectural Constraints
 
 | Area | MVP decision | Future possibility |
@@ -72,13 +281,33 @@ The objective is to help create, enhance, adapt, or prepare Discovery Media that
 | Media metadata | Governed presentation/discovery metadata with provenance | More AI-derived and learned metadata |
 | Creative campaigns | Not required as a separate platform entity | Optional campaign organization |
 | Seller authoring | Web interface only | Reconsider if justified by product requirements |
-| AI generation | Optional; use suitable existing assets first | Richer image/video generation |
+| AI generation | Optional AI-assisted preparation for images and videos; paid image and poster generation; reuse suitable existing assets first | Paid video generation and richer production capabilities |
 | Working Candidates | Optional internal alternatives; one selected media entity | More advanced candidate evaluation |
 | Trust & Security | Mandatory scanning and validation of all sources and final media | Risk-adaptive automation with retained safeguards |
 | Approval checklist | Seller self-review and PinkCurve approval, including metadata | Configurable classification-aware policies |
-| Economics | Minimize fixed costs; use cost-effective production and usage-based resources | Unit-economics optimization from measured demand |
+| Economics | Optional paid image and poster production; one-time per-media fee including subsequent modifications within the purchased service tier | Paid video production, volume pricing, optional subscription models, and unit-economics optimization |
 | Real-Time media | Rapid, low-cost, factual media with required approval | More automation under trust policy |
 | Media validity | Finite start and end date/time | No open-ended validity |
+| Creative Studio access | Free access for registered Sellers | Expanded workspace capabilities |
+| Creative preparation | Free preparation and export of image, poster, and video production materials | Enhanced creative preparation capabilities and vendor integration |
+| Creative production | Paid image and poster production; production feature activation, financial authorization, production charge recording, and media-level entitlement required before execution; monthly billing | Paid video production subject to technical and commercial validation |
+| Video Discovery Media | Seller-produced and externally produced videos supported, subject to applicable validation and approval | PinkCurve-provided paid video production |
+| Financial authorization | Only the verified Seller Owner may authorize paid Creative Production purchases and tier upgrades | Additional financial delegation subject to explicit policy approval |
+| Creative production pricing | One-time per-item pricing; subsequent modifications within the purchased service tier included; tier upgrades charged the applicable price difference | Optional volume pricing and subscription models |
+| Production provider | Seller selects PinkCurve, external vendors, or self-production | Direct external vendor integration |
+| Usage monitoring | Monitor costs, usage, and abuse of free and paid services | Risk-adaptive usage controls |
+
+The supported Discovery Media formats and PinkCurve-provided Creative Production capabilities are independent architectural concerns.
+
+The deferral of PinkCurve-provided video production services to post-MVP SHALL NOT restrict Seller-provided or externally produced video Discovery Media during MVP.
+
+Creative Studio SHALL enforce the applicable production
+capability, production feature activation, financial
+authorization, production charge recording, and valid
+Creative Services entitlement requirements before
+executing paid production operations.
+
+Detailed Creative Production Services pricing and financial policies are defined in [Business Model](13-business-model.md).
 
 Creative Studio does not define service eligibility, Discovery Classification, billing, ranking, or Buyer navigation. The Discovery Engine enforces eligibility; Discovery Analytics measures outcomes; AMN uses governed metadata to support Buyer navigation.
 
@@ -149,6 +378,8 @@ PinkCurve asks a different question:
 This distinction affects Creative Studio design.
 
 Creative Studio may help create or prepare advertising-style Discovery Media, but its primary goal is effective Discovery communication.
+
+Creative Studio must not recommend misleading headlines, exaggerated claims, deceptive imagery, or techniques designed primarily to manipulate billable impressions or clicks. Creative recommendations must follow PinkCurve design principles and factual information.
 
 Effective Discovery Media helps the Buyer quickly answer questions such as:
 
@@ -252,39 +483,63 @@ It may include:
 
 * Destination information
 
-Approved source knowledge and Discovery Media serve different purposes. Approved source knowledge provides the factual and contextual basis for representation, while Discovery Media is the visual or other media used to communicate the Discovery service to Buyers. Creative Studio may use approved source knowledge to create, enhance, adapt, or validate Discovery Media.
+Approved source knowledge and Discovery Media serve different purposes. Approved source knowledge provides the factual and contextual basis for representation, while Discovery Media is the image- or video-based media used to communicate the Discovery service to Buyers. Creative Studio may use approved source knowledge to create, enhance, adapt, or validate Discovery Media.
 
 ---
 
 ## AI-Assisted and AI-Generated Discovery Media
 
-Creative Studio may use AI to assist in creating, enhancing, adapting, or preparing Discovery Media where useful.
+Creative Studio may use AI to assist in preparing, creating, enhancing, analyzing, or adapting Discovery Media within the applicable production capability and authorization boundaries.
 
-Examples include:
+### Free AI-Assisted Creative Preparation
 
-* Creative concepts
+During MVP, AI-assisted Creative Preparation Services may include:
 
-* Briefs
+* Creative concepts.
+* Creative briefs.
+* Scripts.
+* Storyboards.
+* Headlines and captions.
+* Voice-over scripts.
+* Scene descriptions.
+* Visual direction.
+* Creative asset identification.
+* Creative production instructions.
+* Analysis of existing images and videos.
+* Recommendations for creative improvements.
 
-* Scripts
+These materials may support image, poster, and video production by PinkCurve, external creative production vendors, or Sellers themselves, subject to the applicable production capabilities.
 
-* Storyboards
+### Paid AI-Assisted Creative Production — MVP
 
-* Headlines
+During MVP, PinkCurve-provided paid AI-assisted Creative Production Services may include:
 
-* Captions
+* Image generation.
+* Poster and feed-card generation.
+* Image and poster enhancement.
+* Visual variations and working visual candidates.
+* Image and poster adaptation.
+* Image and poster regeneration.
 
-* Images
+These operations require the applicable valid Creative Services entitlement before execution.
 
-* Voice-over
+### AI-Assisted Video Production — Post-MVP
 
-* Visual variations
+PinkCurve-provided creative video production capabilities are deferred to post-MVP.
 
-* Video segments
+Future capabilities may include:
 
-* Complete short-form Discovery Media where technology, quality, and applicable policy permit
+* Video segment generation.
+* Complete video generation.
+* Generated voice-over audio.
+* Video enhancement.
+* Video adaptation.
+* Video regeneration.
+* AI-assisted video assembly and editing.
 
-AI generation is one capability available to Creative Studio. Discovery Media may originate from Sellers, existing authorized sources, Creative Studio, AI-assisted processes, or combinations of these sources.
+The deferral of these production capabilities SHALL NOT prevent Sellers from using free video preparation services or submitting self-produced or externally produced video Discovery Media during MVP.
+
+AI generation is an optional Creative Studio capability rather than a mandatory requirement for Discovery Media creation.
 
 ---
 
@@ -304,6 +559,19 @@ The supported creative-material categories include:
 8. Voice-over
 9. Visual variations
 10. Video segments
+
+The supported creative-material categories describe the materials that Creative Studio may receive, analyze, organize, prepare, or use. They do not imply that PinkCurve provides production capabilities for every material category during MVP.
+
+Creative Studio SHALL distinguish among:
+
+* Existing authorized creative materials.
+* Free AI-assisted creative preparation outputs.
+* Paid image and poster production outputs.
+* Post-MVP video production outputs.
+
+The ingestion, analysis, and organization of existing authorized video and audio materials are distinct from PinkCurve-provided creative video and audio production.
+
+Creative Studio SHALL enforce the applicable production scope and entitlement requirements when generating or materially transforming creative assets.
 
 For each category, Creative Studio should first determine whether suitable Seller-provided material already exists, whether material may be obtained from an **authorized Seller destination URL**, and whether AI assistance is actually necessary. Destination content must be accessed only within applicable permissions and usage rights; material found at a destination is **not automatically approved factual knowledge**.
 
@@ -333,11 +601,20 @@ A Seller may provide only:
 
 Creative Studio may use this information to rapidly create, enhance, or prepare simple Discovery Media such as a poster, card, image, or other feed-oriented presentation.
 
-If no factual photo is available, PinkCurve may create a
+If no factual photo is available, PinkCurve may create a visually designed poster or graphic using typography, layout, colors, icons, or other appropriate visual elements. The result must remain an image or video-based Discovery Media item, not a text-only listing.
 
-typography-based or graphic presentation, but it should not generate an
+Rapid Real-Time Discovery SHALL follow the same Creative Preparation Services and Creative Production Services boundaries as other Discovery contexts.
 
-image that falsely appears to depict the actual subject of the Real-Time Discovery.
+Sellers may use free creative preparation services and upload their own or externally produced Discovery Media.
+
+When PinkCurve creates, generates, or creatively transforms an actual image, poster, or feed card, the applicable paid Creative Services entitlement is required.
+
+The need for rapid Discovery Media preparation SHALL
+NOT bypass production feature activation, financial
+authorization, production charge recording, or
+Creative Services entitlement requirements.
+
+AI-generated or illustrative imagery must not falsely imply that it depicts the actual product, place, service, event, or other subject of the Real-Time Discovery. Where factual appearance matters, the Seller should provide suitable factual imagery or another authorized source of visual evidence.
 
 Real-Time Discovery Media should prioritize:
 
@@ -361,27 +638,61 @@ Rich scripts, storyboards, video generation, and multiple creative variants shou
 
 # Creative Workflow
 
-Creative Studio supports a lightweight path for existing Seller media and a richer optional path for media needing production. In both cases, the authoritative Discovery Service is managed separately and supplies the applicable facts and operational state.
+Creative Studio supports a lightweight path for existing Seller-provided Discovery Media and an optional creative preparation and production path for Discovery Media requiring additional creative work.
 
-```text
-Seller-provided media / Approved Source Knowledge / Authorized assets
-                              ↓
-                 Create / Select / Adapt
-                              ↓
-                    Seller reviews draft
-                              ↓
-               Discovery Media — Draft
-                              ↓
-                   Submit → Review
-                              ↓
-                  PinkCurve approval
-                              ↓
-               Discovery Media — Approved
-                              ↓
-    Discovery Engine checks service + media eligibility
-                              ↓
-                       Buyer Discovery
+In all cases, the authoritative Discovery Service is managed separately and supplies the applicable facts and operational state.
+
+Creative Studio separates free Creative Preparation Services from paid Creative Production Services.
+
+During MVP:
+
+* Sellers may freely prepare and export creative production materials for images, posters, and videos.
+* Sellers may purchase PinkCurve-provided image and poster production services.
+* Sellers may produce their own images, posters, and videos.
+* Sellers may engage external creative production vendors.
+* Sellers may upload existing suitable Discovery Media.
+* PinkCurve-provided video production services are deferred to post-MVP.
+
+Before executing any paid Creative Production operation,
+Creative Studio SHALL validate the applicable production
+capability, Seller permissions, production feature
+activation, financial authorization, authoritative
+production charge records, and Discovery Media-level
+Creative Services entitlement.
+
+All production paths SHALL converge into the same Discovery Media lifecycle, mandatory Trust & Security validation, Seller review, PinkCurve approval, and Discovery eligibility requirements.
+
+Purchasing PinkCurve Creative Production Services SHALL NOT provide preferential approval, preferential Discovery ranking, or guaranteed Discovery outcomes.
+
+
+```mermaid
+flowchart TD
+    SRC[Approved Source Knowledge and Authorized Assets]
+    SRC --> CHOICE{Seller Creative Needs}
+
+    CHOICE -->|Existing Media| EXIST[Use Existing Discovery Media]
+    CHOICE -->|Preparation Needed| PREP[Free Creative Preparation]
+
+    PREP --> MAT[Image Poster or Video Production Materials]
+    MAT --> PROVIDER{Seller Production Choice}
+
+    PROVIDER -->|PinkCurve| PAID[Authorized Paid Image or Poster Production]
+    PROVIDER -->|External Vendor| EXT[External Production]
+    PROVIDER -->|Self-Production| SELF[Seller Production]
+
+    EXIST --> DRAFT[Discovery Media Draft]
+    PAID --> DRAFT
+    EXT --> DRAFT
+    SELF --> DRAFT
+
+    DRAFT --> TS[Mandatory Trust and Security Validation]
+    TS --> SR[Seller Review and Submission]
+    SR --> REV[Discovery Media Review]
+    REV --> APP[PinkCurve Approval]
+    APP --> EL[Discovery Eligibility Checks]
+    EL --> DE[Buyer Discovery]
 ```
+
 
 Sellers create, edit, review, and submit Discovery Media through the **Seller web interface**, not the mobile app. Sellers may view their media and use Buyer-style discovery on mobile. Buyers may use the web or mobile app for Buyer functionality.
 
@@ -393,19 +704,74 @@ A Seller may use an existing suitable image or video without AI generation. Real
 
 When Discovery Media must be created or materially adapted, Creative Studio may use a structured pipeline.
 
+
 ```mermaid
-flowchart LR
-    SK[Approved Source Knowledge] --> CB[Optional Creative Brief]
-    CA[Authorized Assets] --> CB
-    OBJ[Discovery Objective] --> CB
-    CB --> PROD[Optional Concept / Script / Storyboard / Production]
+flowchart TD
+    SK[Approved Source Knowledge] --> PREP[Optional Free Creative Preparation]
+    CA[Authorized Assets] --> PREP
+    OBJ[Discovery Objective] --> PREP
+
+    PREP --> MAT[Creative Production Materials]
+    MAT --> CHOICE{Seller Production Choice}
+
+    CHOICE -->|PinkCurve| ID[Create or Retrieve Discovery Media Identity]
+    ID --> SCOPE{Supported MVP Production Capability}
+
+    SCOPE -->|Image or Poster| ACTIVE{Production Feature Active}
+    SCOPE -->|Video| DEFER[PinkCurve Video Production Deferred]
+
+    DEFER --> ALT{Alternative Production Provider}
+    ALT --> EXT
+    ALT --> SELF
+
+    ACTIVE -->|No| ACT[Verified Seller Owner Activates Production Feature]
+    ACT --> ACTIVE
+
+    ACTIVE -->|Yes| ENT{Valid Applicable Entitlement}
+
+    ENT -->|Yes| AUTH[Validate Permissions and Entitlement]
+    ENT -->|No| OWNER[Verified Seller Owner Financial Authorization and Price Acceptance]
+
+    OWNER --> BILL[Record Production Charge]
+    BILL --> REC{Charge Successfully Recorded}
+
+    REC -->|Yes| GRANT[Establish or Upgrade Entitlement]
+    REC -->|No| HOLD[Do Not Execute Paid Production]
+
+    BILL -.-> INV[Monthly Consolidated Seller Invoice]
+
+    GRANT --> AUTH
+    AUTH --> PROD[Paid Image or Poster Production]
+
+    CHOICE -->|External Vendor| EXT[External Creative Production]
+    CHOICE -->|Self-Production| SELF[Seller Creative Production]
+
     PROD --> DM[Discovery Media Draft]
-    DM --> TS[Mandatory Trust and Security Validation]\n    TS --> SR[Seller Review and Submission]
+    EXT --> DM
+    SELF --> DM
+
+    EXIST[Existing Seller Discovery Media] --> DM
+
+    DM --> TS[Mandatory Trust and Security Validation]
+    TS -->|Pass or Resolved| SR[Seller Review and Submission]
+    TS -->|Blocked or Unresolved| DM
+
     SR --> PR[PinkCurve Review]
-    PR --> ADM[Approved Discovery Media]
+    PR -->|Changes Required| DM
+    PR -->|Approved| ADM[Approved Discovery Media]
+
     ADM --> EL[Service and Media Eligibility Check]
-    EL --> DE[Discovery Engine]
+    EL -->|Eligible| DE[Discovery Engine]
+    EL -->|Ineligible| WAIT[No Buyer Delivery]
 ```
+
+For paid Creative Production Services, the associated
+Discovery Media identity SHALL be established before
+production charge recording and entitlement creation.
+
+When modifying an existing Discovery Media entity, Creative Studio SHALL reuse its existing `discovery_media_id`.
+
+Creative production outputs and working candidates SHALL remain associated with the applicable Discovery Media entity and SHALL NOT create additional independently eligible Discovery Media entities.
 
 Not every Discovery Media item or Creative Campaign must pass through every Creative Studio production stage.
 
@@ -413,33 +779,35 @@ For example:
 
 ```text
 
-Existing Seller Video
-
-        ↓
-
-PinkCurve Review / Adaptation
-
-        ↓
-
-Discovery Media
-
-        ↓
-
-Seller Review, where applicable
-
-        ↓
-
-PinkCurve Review / Approval
-
-        ↓
-
-Approved Discovery Media
-
-        ↓
-
-Discovery
+Existing Seller-Provided or Externally Produced Video
+                         ↓
+             Upload and Input Validation
+                         ↓
+          Metadata Preparation and Validation
+                         ↓
+              Discovery Media — Draft
+                         ↓
+        Mandatory Trust & Security Validation
+                         ↓
+            Seller Review and Submission
+                         ↓
+              Discovery Media — Review
+                         ↓
+                 PinkCurve Approval
+                         ↓
+             Discovery Media — Approved
+                         ↓
+              Discovery Eligibility Checks
+                         ↓
+                   Buyer Discovery
 
 ```
+
+During MVP, Creative Studio may assist Sellers in analyzing existing video Discovery Media, preparing associated metadata, identifying potential improvements, and preparing creative production instructions.
+
+PinkCurve-provided video creation, regeneration, enhancement, and creative adaptation remain post-MVP capabilities.
+
+Technical processing required for secure ingestion, validation, storage, and compatible Discovery Media delivery is distinct from paid creative video production.
 
 This avoids unnecessary generation work and preserves useful seller-created material.
 
@@ -450,6 +818,19 @@ This avoids unnecessary generation work and preserves useful seller-created mate
 Creative Studio may identify or produce several **Working Candidates** to help a Seller select an effective creative approach. A candidate may be a concept, headline, poster, visual arrangement, storyboard, or assembled media draft; candidates are production alternatives, **not separate approved Discovery Media entities**.
 
 For example, a Seller may compare a feature-focused candidate, a benefit-focused candidate, and a promotion-focused candidate. The Seller may choose one, request adjustments, or provide their own suitable media. Candidate creation is optional: a complete, effective Seller asset or a short-lived Real-Time opportunity should not incur unnecessary AI-generation cost or delay.
+
+Working Candidates may consist of free creative preparation materials or actual creative production outputs.
+
+Concepts, headlines, scripts, storyboards, visual directions, and production instructions may be prepared without purchasing Creative Production Services.
+
+PinkCurve-provided generation of actual image or poster candidates requires the applicable paid Creative Services entitlement.
+
+PinkCurve-provided production of video candidates is deferred to post-MVP.
+
+Working Candidates SHALL NOT be used to circumvent
+Creative Production Services activation, financial
+authorization, production charge recording, or
+entitlement requirements.
 
 ```mermaid
 flowchart LR
@@ -576,45 +957,67 @@ The storyboard is particularly useful when assembling Discovery Media from multi
 
 # 4. Creative Asset Production
 
-Creative production may combine several methods.
+Creative production may combine Seller-provided assets, authorized destination-sourced materials, AI-assisted preparation, PinkCurve-provided paid production, and external creative production.
 
 Creative assets are production components that may be used individually or combined to create, enhance, adapt, or prepare Discovery Media.
 
+All creative asset workflows SHALL comply with the established Creative Preparation Services, Creative Production Services, MVP capability, and financial authorization boundaries.
+
 ### Seller Assets
 
-Use existing images, videos, logos, or other media.
+Creative Studio may use existing authorized images, videos, logos, audio materials, and other suitable creative assets.
 
-### AI Assistance
+Using, analyzing, or organizing existing authorized assets does not by itself require a paid Creative Services entitlement.
 
-AI may:
+### Free AI-Assisted Preparation
 
-* Generate images
+AI may assist Sellers in:
 
-* Generate video segments
+* Developing creative concepts and production instructions.
+* Creating scripts, captions, and storyboards.
+* Suggesting scenes and visual arrangements.
+* Identifying suitable existing creative assets.
+* Analyzing existing Discovery Media.
+* Recommending creative improvements.
+* Preparing production instructions for different audiences or Discovery contexts.
 
-* Create voice-over
+Sellers may export these materials for use by their preferred creative production provider.
 
-* Create captions
+### Paid Image and Poster Production — MVP
 
-* Resize or reformat content
+Subject to the applicable Creative Services entitlement, AI may:
 
-* Suggest scenes
+* Generate images and posters.
+* Enhance existing images and posters.
+* Create working visual candidates.
+* Resize or creatively reformat images and posters.
+* Generate alternative visual presentations.
+* Adapt images and posters for different Discovery contexts.
+* Regenerate or modify existing creative outputs within the purchased service tier.
 
-* Create alternate versions
+Production of working visual candidates involving actual image or poster generation requires the applicable paid Creative Services entitlement.
 
-* Adapt content for different audiences or discovery contexts
+### Video Production — Post-MVP
+
+PinkCurve-provided creative video generation, enhancement, adaptation, regeneration, and assembly are post-MVP capabilities.
+
+Creative Studio may continue to prepare video production materials and analyze existing video Discovery Media during MVP.
+
+Routine technical processing required for secure media ingestion, validation, storage, and delivery is distinct from creative video production.
 
 ### External Creative Tools
 
-Creative Studio may integrate with specialized image, video, audio, or editing systems.
+Creative Studio may integrate with specialized image, video, audio, or editing systems according to the applicable MVP or post-MVP capability boundaries.
 
 PinkCurve should remain provider-independent where possible because creative-generation technologies change rapidly.
+
+The use of an external AI model or production provider SHALL NOT bypass PinkCurve's production authorization, entitlement, Trust & Security, or approval requirements.
 
 ---
 
 # 5. Review and Approval
 
-New or materially modified Discovery Media should not automatically become eligible for use in Discovery.
+New or modified Discovery Media must not automatically become eligible for use in Discovery.
 
 The normal workflow should support Seller review before applicable PinkCurve review and approval.
 
@@ -710,7 +1113,7 @@ flowchart TD
     J --> K[Discovery Engine]
 ```
 
-A material change to approved media or its governed metadata returns the **same Discovery Media entity** to Draft and requires resubmission, revalidation, and reapproval. Newly identified threats may cause immediate suppression even if the media was previously approved. Risk-based automation can accelerate low-risk Real-Time workflows, but may not bypass mandatory checks or required human approval.
+Any modification to an Approved Discovery Media record or its governed metadata returns the **same Discovery Media entity** to Draft and requires resubmission, revalidation, and reapproval. Newly identified threats may cause immediate suppression even if the media was previously approved. Risk-based automation can accelerate low-risk Real-Time workflows, but may not bypass mandatory checks or required human approval.
 
 ---
 
@@ -897,11 +1300,17 @@ Discovery Media may use formats such as:
 
 * Existing Seller videos
 
-* AI-generated video
+* AI-generated video provided by Sellers or external production providers; PinkCurve-provided AI video production is post-MVP
 
 * Mixed-media Discovery Media
 
-* Future interactive formats
+* Future interactive formats (post-MVP only, subject to explicit architectural approval)
+
+Support for a Discovery Media format does not imply that PinkCurve provides creative production services for that format.
+
+During MVP, PinkCurve supports eligible image and video Discovery Media regardless of whether the media was produced by Sellers, external creative production providers, or authorized AI-assisted production systems.
+
+PinkCurve-provided paid Creative Production Services are limited to image and poster production during MVP.
 
 PinkCurve's Discovery Media architecture should not depend on a single media format. Creative Studio should be able to work with applicable formats as they evolve.
 
@@ -1017,6 +1426,20 @@ The same grounding and provenance requirements should apply regardless of whethe
 
 PinkCurve should preserve sufficient Discovery Media provenance to support this distinction and downstream trust, review, and auditing.
 
+## Discovery Media Consistency with Dynamic Service Attributes
+
+Discovery Media must remain consistent with the authoritative attributes and operational state of its associated Discovery Service throughout its eligibility period.
+
+Changes to dynamic service attributes, including price, availability, quantity or capacity, promotions, and expiration, must trigger an appropriate consistency assessment when those changes could affect the accuracy of existing Discovery Media.
+
+If Approved Discovery Media contains outdated, inaccurate, or misleading information, the Discovery Engine must suppress the affected media from Buyer Discovery until the inconsistency is resolved. Approved status and an unexpired media validity period do not override this requirement.
+
+Changes to authoritative service attributes that do not affect the factual accuracy of existing Discovery Media must not automatically require media modification or reapproval.
+
+When a Seller modifies Approved Discovery Media to correct outdated information, the same Discovery Media entity returns to Draft, retaining its existing `discovery_media_id`. The modified media must undergo Seller review, resubmission, and applicable PinkCurve validation and approval before becoming eligible for Discovery again.
+
+Creative Studio may assist Sellers in preparing corrections but does not own authoritative service attributes, determine operational eligibility, or independently override Discovery Engine suppression decisions.
+
 ---
 
 # Creative Quality
@@ -1061,6 +1484,18 @@ Can it be understood on a small screen?
 
 Where appropriate, content should support capabilities such as captions, readable text, and other accessibility requirements.
 
+## Creative Quality and Effectiveness Evaluation
+
+Creative Studio distinguishes between pre-publication creative quality evaluation and post-publication creative effectiveness evaluation.
+
+**Pre-publication creative quality evaluation** assesses Discovery Media before approval, including factual accuracy, visual clarity, authenticity, accessibility, mobile suitability, technical quality, and compliance with applicable Trust & Security requirements. Evaluation may use automated checks, AI-assisted assessment, and human review where required. Creative quality evaluation supports, but does not replace, Seller review and PinkCurve approval.
+
+**Post-publication creative effectiveness evaluation** assesses whether Discovery Media helps human Buyers understand and explore relevant Discovery opportunities. This evaluation uses appropriately validated human Buyer interaction and feedback evidence provided through Discovery Analytics.
+
+AI-agent activities and statistics must be excluded from Creative Studio effectiveness evaluation, recommendations, and learning-driven optimization. The Learning Engine must preserve this separation when developing or evaluating models used by Creative Studio.
+
+Positive engagement or effectiveness results must never override factual accuracy, Trust & Security requirements, or Discovery Media approval policies.
+
 ---
 
 # Creative Performance
@@ -1093,7 +1528,17 @@ Possible signals include:
 
 Discovery Media performance should be interpreted in context.
 
-A high click-through rate alone does not prove that Discovery Media is useful or that it produced valuable Discovery.
+Creative Studio evaluates Discovery Media effectiveness across three complementary dimensions:
+
+- **Human Buyer usefulness:** Whether Discovery Media helps human Buyers understand, evaluate, and explore relevant Discovery opportunities, using validated human Buyer interactions, meaningful exploration, and positive and negative feedback.
+- **Seller value:** Whether Discovery Media contributes to meaningful Seller outcomes, using appropriately attributed Discovery Analytics evidence. High engagement volume alone does not establish Seller value.
+- **Trust and accuracy:** Whether Discovery Media remains factual, current, authentic, and compliant with applicable PinkCurve Trust & Security requirements.
+
+Creative Studio must not equate high view counts, click-through rates, or other engagement volumes with successful Discovery. Helping a human Buyer quickly determine that an Offering is not relevant may also represent a useful Discovery outcome.
+
+AI-agent activities and statistics must be excluded from Creative Studio effectiveness evaluation and learning-driven optimization. Discovery Analytics must maintain the separation between human Buyer evidence and AI-agent activity.
+
+Creative effectiveness measurements must not override factual accuracy, Trust & Security requirements, or Discovery Media approval policies.
 
 ---
 
@@ -1102,40 +1547,39 @@ A high click-through rate alone does not prove that Discovery Media is useful or
 Creative Studio participates in PinkCurve's continuous learning system.
 
 ```text
-
 Discovery Media
-
-   ↓
-
-Buyer Discovery
-
-   ↓
-
-Interaction Signals
-
-   ↓
-
+       ↓
+Human Buyer Discovery
+       ↓
+Validated Human Buyer Interaction and Feedback Signals
+       ↓
 Discovery Analytics
-
-   ↓
-
+       ↓
+Human Buyer Evidence for Creative Evaluation
+(AI-Agent Statistics Excluded)
+       ↓
 Learning Engine
-
-   ↓
-
-Learned Creative Signals / Models
-
-   ↓
-
+       ↓
+Validated Creative Signals / Models
+       ↓
 Creative Studio
-
-   ↓
-
-New / Improved Discovery Media
-
-   ↺
-
+       ↓
+New Discovery Media Drafts
+or Seller-Approved Improvements
+       ↓
+Seller Review and PinkCurve Approval
+       ↓
+Approved Discovery Media
+       ↺
 ```
+
+The Creative Studio learning loop must use appropriately validated human Buyer interaction and feedback evidence. AI-agent activities and statistics must not influence creative effectiveness evaluation, learned creative models, or recommendations to Sellers.
+
+The Learning Engine develops and evaluates creative signals and models using eligible human Buyer evidence. Creative Studio applies these capabilities when preparing new Discovery Media or proposing improvements to existing media.
+
+Learned recommendations may assist in preparing new Discovery Media Drafts. Changes to existing Approved Discovery Media require Seller acceptance and must follow the established Draft → Review → Approved lifecycle, retaining the same `discovery_media_id`.
+
+Discovery Analytics remains responsible for measurement and attribution, the Learning Engine for model development and evaluation, and Creative Studio for applying learned capabilities within its creative workflows.
 
 The Learning Engine may produce learned signals or models that help Creative Studio identify patterns such as:
 
@@ -1202,7 +1646,7 @@ For MVP, a Discovery Service entity has at most one Discovery Media entity. Mult
 | Seller-declared merchandising | Discount, special offer, free delivery, limited-time promotion | Grounded in the service's current approved promotion and validity conditions |
 | Computed discovery signals | New, Trending, popularity or freshness signals | Determined by PinkCurve systems; not freely asserted by Creative Studio or Seller |
 | Validity and timing | Media valid-from and valid-until timestamps; media duration | Media validity always has finite start and end; service availability is separately authoritative |
-| Provenance and governance | Source type/reference, extraction method, confidence if inferred, verification state, last checked time | Traceability for review, correction, and safe use |
+| Provenance and governance | Source type/reference, extraction method, confidence if inferred, internal validation state, last checked time | Traceability for review, correction, and safe use |
 
 This is an **extensible metadata framework**, not a requirement that every service populate every field. Applicable attributes vary by Discovery Service and subject type. Required fields and controlled vocabularies should be governed centrally and defined in service-specific schemas where appropriate.
 
@@ -1210,12 +1654,16 @@ This is an **extensible metadata framework**, not a requirement that every servi
 
 1. **Collect:** Read authorized Seller-provided media, Seller-entered descriptions, and applicable Approved Source Knowledge and service attributes.
 2. **Extract:** Obtain objective media properties (for example, image dimensions, video duration, file format, and supported language/caption details).
-3. **Suggest:** Use AI, where useful, to identify visible subjects and propose relevant descriptive tags or attribute values. Mark uncertain inferences rather than treating them as verified facts.
+3. **Suggest:** Use AI, where useful, to identify visually observable characteristics and propose descriptive metadata or attribute values. Distinguish directly observable characteristics, such as visible color or shape, from factual claims that cannot reliably be established from visual appearance alone, such as waterproofing, material composition, certifications, or performance capabilities. AI-inferred factual attributes must be verified against the authoritative Discovery Service, applicable Approved Source Knowledge, or Seller confirmation before approval. Model confidence alone does not establish factual authority. Preserve appropriate provenance and internal validation status for AI-generated metadata.
 4. **Reconcile:** Compare proposed factual attributes with authoritative Discovery Service information; reject or flag unsupported or conflicting claims. Dynamic conditions such as quantity, price, and availability must be read from the service at the time they matter.
 5. **Normalize:** Map accepted values to governed names, types, units, controlled vocabularies, and appropriate geographic granularity; avoid duplicate synonyms and uncontrolled tag proliferation.
 6. **Seller review:** Present the metadata alongside a media preview in the Seller **web interface**, allowing correction or confirmation of Seller-controllable values.
 7. **PinkCurve review and approval:** Validate content, metadata, provenance, and policy requirements together before the media becomes Approved.
 8. **Publish for discovery:** Make approved structured metadata available to Discovery Engine and AMN. Reconcile current service eligibility and computed signals at discovery time.
+
+## Internal Validation and Buyer-Facing Metadata
+
+PinkCurve maintains internal validation results, source provenance, and Seller confirmations as appropriate for review and governance. PinkCurve must not label Buyer-facing metadata as “Verified” or imply that it certifies the factual characteristics of an Offering. Internal validation and approval do not constitute factual certification.
 
 ## Metadata Ownership and Change Rules
 
@@ -1241,35 +1689,19 @@ Metadata types must distinguish stable taxonomy and service facts from Seller-de
 
 ## Offering Knowledge → Creative Studio
 
-For Offering Discovery, Offering Knowledge is a primary approved knowledge source for Creative Studio.
+For Offering Discovery, Offering Knowledge provides approved factual and contextual information that Creative Studio may use to create, enhance, or prepare Discovery Media. This may include:
 
-For Offering Discovery, Offering Knowledge is an approved source of applicable facts; authoritative service-specific attributes and operational state belong to the associated Discovery Service. Offering Knowledge provides:
+- Offering facts, features, and benefits
+- Approved descriptive metadata
+- Intended audiences and use cases
+- Brand context
+- Existing authorized images, videos, and creative assets
+- Destination information
+- Source provenance and verification information
 
-* Facts
+The associated Discovery Service remains authoritative for operational attributes and state, including applicable availability, quantity or capacity, service validity, expiration, freshness requirements, and Discovery-readiness status.
 
-* Features
-
-* Benefits
-
-* Metadata
-
-* Audiences
-
-* Brand context
-
-* Existing media
-
-* Destination information
-
-* Provenance and verification
-
-* Availability and quantity or capacity where applicable
-
-* Validity and expiration information
-
-* Freshness information
-
-* Discovery-readiness status where applicable
+Creative Studio may consume these authoritative operational values when preparing or validating Discovery Media, but it must not independently maintain, modify, or override them. Current operational eligibility is evaluated by the Discovery Engine when media is considered for Buyer Discovery.
 
 For time-sensitive Offerings, Creative Studio should use current Offering Knowledge when creating, enhancing, or adapting Discovery Media rather than relying only on information that was accurate when the Discovery Media was originally produced.
 
@@ -1305,15 +1737,29 @@ Creative Studio may use these performance signals to evaluate and propose improv
 
 This allows Creative Studio to move from assumptions toward measured improvement.
 
+For Creative Studio performance evaluation, recommendations, and learning-driven improvements, only appropriately validated human Buyer interaction and feedback signals may be used. AI-agent activities, including metadata retrieval, visual Discovery Media access, and agent-generated recommendations, must not influence Creative Studio optimization or creative effectiveness measurements.
+
+Discovery Analytics must maintain a clear separation between human Buyer statistics and AI-agent statistics. AI-agent activity may be measured for its applicable operational, billing, security, and analytics purposes, but must not be incorporated into Creative Studio's performance signals or learning inputs.
+
+The Learning Engine and Creative Studio must preserve this separation when developing, evaluating, or applying creative improvement models and recommendations.
+
 See: [Discovery Analytics](07-discovery-analytics.md)
 
 ---
 
 ## Learning Engine → Creative Studio
 
-Learning Engine may provide learned creative signals or models that Creative Studio can use to evaluate and propose improvements to Discovery Media.
+The Learning Engine develops and evaluates learned creative signals and models using appropriately validated human Buyer evidence, excluding AI-agent activities and statistics. Creative Studio may consume these signals and models to improve Discovery Media creation, preparation, adaptation, and recommendations.
 
-Creative Studio remains responsible for deciding how learned signals or models are applied to Discovery Media production and adaptation, subject to applicable Seller controls and PinkCurve trust, safety, and approval requirements.
+When creating new Discovery Media, Creative Studio may automatically apply appropriate learned recommendations while preparing a Draft, subject to Seller review and applicable PinkCurve validation and approval.
+
+For existing Approved Discovery Media, learned recommendations must not automatically modify the media. The Seller must first accept the proposed improvement. Creative Studio may then assist in implementing the accepted changes.
+
+Any modification to Approved Discovery Media returns the same Discovery Media entity to Draft, retaining its existing `discovery_media_id`. The modified media must undergo Seller review, resubmission, and applicable PinkCurve validation and approval before becoming eligible for Discovery again.
+
+Creative Studio remains responsible for applying learned capabilities within its creative workflows. The Learning Engine does not directly modify Discovery Media, approve creative content, or determine Discovery eligibility.
+
+## Seller Intelligence → Creative Studio
 
 See: [Learning Engine](08-learning-engine.md)
 
@@ -1335,7 +1781,13 @@ Seller Intelligence may surface Discovery Media insights, opportunities, and rec
 
 * Refresh outdated Discovery Media
 
-Seller Intelligence provides Seller-facing guidance; it does not directly modify Discovery Media or determine which Discovery Media is presented to Buyers.
+Seller Intelligence provides Seller-facing recommendations and guidance based on Discovery performance evidence. It does not directly modify Discovery Media or determine which Discovery Media is presented to Buyers.
+
+The Seller decides whether to accept a recommendation. When accepted, Creative Studio may assist the Seller in implementing the selected improvement.
+
+Any modification to Approved Discovery Media returns the same Discovery Media entity to Draft, retaining its existing `discovery_media_id`. The modified media must undergo Seller review, resubmission, and applicable PinkCurve validation and approval before becoming eligible for Discovery again.
+
+Seller Intelligence recommendations must not automatically alter approved Discovery Media or bypass Seller control and PinkCurve approval requirements.
 
 See: [Seller Intelligence](09-seller-intelligence.md)
 
@@ -1363,11 +1815,94 @@ AI Platform provides shared AI capabilities that Creative Studio may use to crea
 
 * Model routing
 
+The availability of an AI Platform capability does not independently authorize its use for Creative Production Services.
+
+During MVP, Creative Studio may consume AI capabilities for free creative preparation, existing media analysis, and authorized paid image and poster production.
+
+PinkCurve-provided creative video production and generated voice-over audio remain post-MVP capabilities.
+
+Creative Studio SHALL enforce the applicable production
+scope, Seller permissions, production feature activation,
+financial authorization, authoritative production charge
+records, and valid Creative Services entitlement before
+invoking AI capabilities for paid creative production.
+
 Creative Studio determines how these capabilities are applied within its workflows. The AI Platform does not determine Discovery Media purpose, Seller representation, approval, or Discovery eligibility.
 
 Creative Studio should not depend permanently on one AI provider or model.
 
 See: [AI Platform](10-ai-platform.md)
+
+---
+
+## Billing → Creative Studio
+
+Billing provides authoritative financial authorization,
+production charge records, and Creative Services
+entitlement information to Creative Studio.
+
+Creative Studio and Billing maintain separate
+responsibilities.
+
+### Creative Studio Responsibilities
+
+* Identify the requested creative production capability.
+* Identify the associated Discovery Media entity.
+* Determine the required creative production service tier.
+* Present applicable approved pricing information to the Seller.
+* Request production feature activation where required.
+* Request Seller Owner financial authorization and
+  acceptance of the applicable production price.
+* Request production charge recording and entitlement
+  establishment through the applicable Billing workflow.
+* Validate the applicable Creative Services entitlement
+  before executing paid production operations.
+* Enforce production scope and entitlement restrictions.
+
+### Billing Responsibilities
+
+* Apply approved Creative Production Services pricing policies.
+* Validate Seller Owner financial authorization.
+* Maintain authoritative production feature activation records.
+* Record authorized production charges.
+* Establish or upgrade the applicable Creative Services entitlement.
+* Prevent duplicate production charges resulting from
+  retries or repeated processing.
+* Include Creative Production Services charges in the
+  consolidated monthly Seller invoice.
+* Maintain separate identification of Creative Production
+  Services charges and Discovery usage charges.
+* Coordinate monthly payment processing through the
+  approved payment processor.
+* Maintain authoritative billing, payment, and financial records.
+* Apply approved refund, dispute, and entitlement adjustment policies.
+
+Activation of paid Creative Production Services SHALL
+NOT itself generate a Seller charge.
+
+Creative Production Services SHALL follow a monthly
+billing model consolidated with applicable Discovery
+usage charges.
+
+Immediate payment SHALL NOT be required before
+paid creative production begins.
+
+Creative Studio SHALL NOT directly manage payment
+credentials, independently authorize financial
+transactions, or establish paid Creative Services
+entitlements without authoritative Billing confirmation.
+
+An unsuccessful financial authorization or production
+charge recording operation SHALL NOT establish a new
+paid entitlement or activate an upgraded service tier.
+
+Creative Studio SHALL enforce the current authoritative
+entitlement state when executing paid creative
+production operations.
+
+See: [Business Model](13-business-model.md).
+
+---
 
 ---
 
@@ -1435,53 +1970,118 @@ See: [Security, Privacy, and Trust](12-security-privacy-and-trust.md)
 
 ---
 
-## Planned
+## Planned — MVP
 
-* Seller Discovery Media upload and submission workflows
+### Creative Preparation Services
 
-* Seller image and video upload workflows
+* Free Creative Preparation Services.
+* AI-assisted creative briefs, concepts, scripts, and storyboards.
+* Image, poster, and video production material preparation.
+* Creative production material export.
+* URL-assisted Discovery Media understanding.
+* Existing image and video analysis.
+* Creative improvement recommendations.
 
-* URL-assisted Discovery Media understanding
+### Paid Image and Poster Production
 
-* Discovery Media and creative asset library
+* Image-generation integrations.
+* Poster and feed-card generation.
+* Image and poster enhancement and adaptation.
+* Working visual candidate generation.
+* Creative regeneration and modification within purchased service tiers.
+* Rapid Real-Time Discovery Media production workflow.
 
-* Discovery Media approval workflow integration
+### Seller-Provided and Externally Produced Discovery Media
 
-* Discovery Media provenance tracking
+* Seller image and video upload workflows.
+* External vendor-produced Discovery Media support.
+* Discovery Media and creative asset library.
+* Media ingestion and technical validation.
+* Video metadata extraction and preparation.
 
-* Discovery Media lifecycle management
+### Discovery Media Management and Governance
 
-* Multi-variant Discovery Media support (post-MVP only)
+* Discovery Media architecture integration.
+* Discovery Media lifecycle management.
+* Discovery Media metadata preparation and governance.
+* Discovery Media provenance tracking.
+* Seller review and submission workflows.
+* PinkCurve approval workflow integration.
+* Trust & Security integration.
+* Human review workflows.
+* Time-sensitive Discovery Media freshness handling.
 
-* Discovery Media performance analytics
+### Discovery Presentation Support
 
-* Learning-based creative signals and models
+* Brand Recognition presentation support.
+* Offering Discovery presentation support.
+* Promotion presentation support.
+* Real-Time Discovery presentation support.
+* Community Service and Public Announcement presentation support.
+* Feed-oriented Discovery Media formats.
 
-* Seller-facing Discovery Media insights and recommendations
+### Creative Services Financial Integration
 
-* Brand-recognition presentation support
+* Per-item Creative Production Services pricing.
+* Free activation of paid Creative Production Services.
+* Verified Seller Owner financial authorization.
+* Explicit acceptance of applicable production prices.
+* Authoritative production charge recording.
+* Consolidated monthly Seller invoicing.
+* Monthly payment-processing integration.
+* Discovery Media-level Creative Services entitlement management.
+* Backend authorization for paid Creative Production Services.
+* Creative Production Services tier upgrade support.
+* Duplicate production charge and payment prevention.
+* Creative Services usage and operating cost monitoring.
+* Creative Services abuse detection and prevention.
 
-* Promotion presentation support
+### Creative Quality and Learning
 
-* Feed-oriented Discovery Media formats
+* Pre-publication creative quality evaluation.
+* Discovery Media performance analytics.
+* Human Buyer-based creative effectiveness evaluation.
+* Learning-based creative signals and models.
+* Seller-facing Discovery Media insights and recommendations.
+* Explicit exclusion of AI-agent activities and statistics from Creative Studio evaluation, recommendations, and learning.
 
-* Rapid Real-Time Discovery Media workflow
+## Planned — Post-MVP
 
-* Poster and feed-card generation
+The following capabilities are deferred to post-MVP and remain subject to technical, operational, architectural, and commercial validation:
 
-* Time-sensitive Discovery Media freshness handling
+* PinkCurve-provided paid video production.
+* AI video-generation integrations.
+* Video enhancement, adaptation, and regeneration.
+* Generated voice-over audio.
+* AI-assisted video assembly and editing.
+* Advanced creative production provider integrations.
+* Optional Creative Production Services volume pricing.
+* Optional Creative Production Services subscription models.
+* Multiple approved Discovery Media variants per Discovery Service entity.
+* Automated creative variant selection.
+* Creative A/B testing.
+* Platform-level Creative Campaign organizational capabilities.
 
-* Image-generation integrations
+Post-MVP capabilities SHALL NOT be treated as MVP implementation dependencies.
 
-* Video-generation integrations
-
-* Creative quality evaluation
-
-* Trust and verification integration
-
-* Human review workflows
+The deferral of PinkCurve-provided video production SHALL NOT restrict Seller-provided or externally produced video Discovery Media during MVP.
 
 ---
+
+## Implementation Status Governance
+
+The implementation status documented in this chapter SHALL distinguish among:
+
+* Implemented capabilities.
+* Capabilities currently in development.
+* Approved MVP capabilities awaiting implementation.
+* Post-MVP capabilities awaiting further validation or implementation.
+
+Approval of an architectural or business policy does not establish that the associated capability has been implemented.
+
+Implementation status should be updated based on actual development, integration, testing, and validation evidence.
+
+MVP implementation priorities should minimize unnecessary dependencies on post-MVP capabilities while preserving the architectural flexibility required for future expansion.
 
 The implemented capabilities reflect the current Creative Studio implementation and may still contain relationships based on the earlier Offering-centered architecture.
 
@@ -1493,73 +2093,91 @@ For Offering Discovery, Creative Studio may use Offering Knowledge as an approve
 
 ---
 
-# AI Video Generation
+# AI Video Generation — Post-MVP Capability
 
-Creative Studio may use AI video generation as one capability for creating, enhancing, or adapting video-based Discovery Media. AI-generated video is not required for Discovery Media, and Discovery Media may instead be provided directly by Sellers or created through other authorized methods.
+PinkCurve recognizes AI-assisted video production as a potentially valuable future Creative Studio capability.
 
-Video-generation technology continues to evolve in:
+However, PinkCurve-provided video creation, generation, enhancement, adaptation, regeneration, and creative assembly are deferred to post-MVP.
 
-* Quality
+## MVP Video Support
 
-* Reliability
+During MVP, Creative Studio SHALL support:
 
-* Cost
+* Free video creative concepts and briefs.
+* Free video scripts and storyboards.
+* Free voice-over scripts.
+* Free video production instructions.
+* Export of video production materials.
+* Analysis of existing authorized video materials.
+* Seller-produced video Discovery Media.
+* Externally produced video Discovery Media.
+* Video metadata extraction and preparation.
+* Video validation, review, and approval workflows.
 
-* Latency
+Sellers remain free to select external video production vendors or produce their own videos.
 
-* Control
+PinkCurve-provided video production is not a prerequisite for video Discovery Media participation in Discovery.
 
-* Brand consistency
+## Future Video Production Capabilities
 
-PinkCurve can therefore use a hybrid strategy:
+Post-MVP Creative Production Services may include:
 
-```text
+* AI-assisted video generation.
+* Video segment generation.
+* Complete video production.
+* Video enhancement and adaptation.
+* Generated voice-over audio.
+* AI-assisted video assembly.
+* Video regeneration and modification.
 
-Seller Information / Approved Source Knowledge / Creative Assets
+The introduction of these capabilities SHALL depend on technical, operational, and commercial readiness.
 
-                         ↓
+## Video Production Readiness
 
-                  Creative Studio
+PinkCurve should evaluate video production technologies according to:
 
-                         ↓
+* Visual quality.
+* Temporal consistency.
+* Factual accuracy.
+* Reliability.
+* Production cost.
+* Modification and regeneration cost.
+* Production latency.
+* Creative controllability.
+* Brand consistency.
+* Audio and visual synchronization.
+* Trust, safety, and intellectual-property considerations.
+* Seller demand.
+* Commercial sustainability.
 
-             AI-Assisted Video Creation
+PinkCurve SHALL NOT introduce paid video production merely because video generation technology becomes available.
 
-                         ↓
+The introduction of paid video production requires approved production service tiers, pricing policies, financial authorization, entitlement management, and applicable operational controls.
 
-                  Discovery Media
+## Architectural Independence
 
-                         ↓
+PinkCurve should remain independent of individual video generation providers and models.
 
-                  Seller Review
+Future video production capabilities should integrate into the existing Creative Studio architecture without requiring fundamental changes to:
 
-                         ↓
+* Discovery Media identity.
+* Discovery Service relationships.
+* Discovery Media metadata.
+* Creative Services entitlement management.
+* Discovery Media lifecycle.
+* Seller review and PinkCurve approval.
+* Trust & Security validation.
+* Discovery Engine eligibility and delivery.
 
-             PinkCurve Review / Approval
+AI-generated video SHALL satisfy the same applicable grounding, provenance, Seller-control, validation, review, approval, and lifecycle requirements as Discovery Media created through other methods.
 
-                         ↓
+Video should not become the default Discovery Media format merely because it can be generated.
 
-            Approved Discovery Media
+Long-lived Discovery Services may justify richer creative production involving scripts, storyboards, and multiple working assets.
 
-                         ↓
+Short-lived Discovery Services, especially Real-Time Discovery, should generally favor simpler, faster, and lower-cost Discovery Media formats when those formats communicate the Discovery opportunity effectively.
 
-                    Discovery
-
-```
-
-AI-generated video should follow the same Discovery Media grounding, provenance, Seller-control, review, approval, and lifecycle requirements as Discovery Media created through other methods.
-
-As video-generation quality improves, PinkCurve can increase its use without changing the core architecture.
-
-Video should not become the default Discovery Media format merely because it
-
-can be generated.
-
-Long-lived Discovery services may justify richer internal creative work involving strategy, scripts, storyboards, and multiple working assets; multiple simultaneously active Discovery Media variants are post-MVP.
-
-Short-lived Discovery services, especially Real-Time Discovery, should generally favor simpler, faster, and lower-cost Discovery Media formats when those formats communicate the Discovery service and its subject matter effectively.
-
-\> **The richness of Discovery Media should be proportional to the lifetime and purpose of the Discovery service.**
+**The richness of Discovery Media should be proportional to the lifetime and purpose of the Discovery Service.**
 
 ---
 
@@ -1585,7 +2203,7 @@ Seller-provided Discovery Media combined with AI assistance may often outperform
 
 ### Hypothesis 5
 
-Discovery Media performance learning can improve future Discovery and Seller outcomes.
+Discovery Media performance learning based on validated human Buyer evidence can improve future Discovery and Seller outcomes. AI-agent activities and statistics are excluded from Creative Studio learning.
 
 These hypotheses should be tested through actual platform data.
 
@@ -1611,15 +2229,159 @@ The service's approval-dependent start, minimum duration, extension, and expirat
 
 # Cost-Efficient, Revenue-Aligned Creative Operations
 
-PinkCurve should minimize fixed operating costs and align variable expenses with actual usage and revenue-generating activities while maintaining healthy contribution margins. Creative Studio should use suitable existing Seller materials first, perform only necessary transformations, and select economical AI models and infrastructure when generation is justified.
+PinkCurve should minimize fixed operating costs and align variable expenses with actual usage while maintaining economically sustainable Creative Studio operations.
 
-- Avoid mandatory AI generation, candidate proliferation, or expensive video production when simpler media is effective.
-- Prefer lightweight templates and bounded compute for short-lived Real-Time opportunities.
-- Use managed or usage-based infrastructure where economically appropriate, while evaluating minimum commitments and per-use fees.
-- Preserve mandatory security and approval checks; cost optimization must not bypass them.
-- Track per-item generation, storage, validation, approval, and delivery-related costs against applicable Seller revenue and Buyer/Seller outcomes.
+Creative Studio SHALL distinguish the operating economics of Free Creative Preparation Services from those of Paid Creative Production Services.
 
-A low fixed-cost architecture is not sufficient on its own: each revenue-generating workflow should aim for a sustainable contribution margin after its incremental costs, including payment processing and trust controls.
+## Free Creative Preparation Economics
+
+Free Creative Preparation Services provide value to Sellers regardless of whether Sellers subsequently purchase PinkCurve Creative Production Services.
+
+PinkCurve should monitor:
+
+* AI model inference costs.
+* Creative preparation request volumes.
+* Existing media analysis costs.
+* Creative production material preparation and export costs.
+* Infrastructure and storage costs.
+* Seller usage patterns.
+* Excessive or abusive usage.
+* Seller adoption and continued participation.
+* Seller conversion to paid Creative Production Services.
+
+The economic value of Free Creative Preparation Services SHALL NOT be evaluated solely according to conversion to paid Creative Production Services.
+
+PinkCurve should preserve meaningful free preparation capabilities while implementing reasonable operating cost and abuse-prevention controls.
+
+## Paid Creative Production Economics
+
+PinkCurve's one-time, per-item Creative Production Services pricing model requires evaluation of production costs throughout the lifetime of each purchased Discovery Media entitlement.
+
+PinkCurve should monitor:
+
+* Initial creative production costs.
+* Working visual candidate production costs.
+* Subsequent modification and regeneration costs.
+* Creative enhancement and adaptation costs.
+* AI model and external production provider costs.
+* Payment processing costs.
+* Applicable storage and infrastructure costs.
+* Applicable validation and operational support costs.
+* Cumulative production costs associated with each Discovery Media entitlement.
+* Revenue from initial purchases and service tier upgrades.
+* Contribution margins by creative production service tier.
+
+Production cost monitoring SHALL NOT independently create additional Seller charges for modifications covered by an existing valid Creative Services entitlement.
+
+## Cost Optimization Principles
+
+Creative Studio should:
+
+* Reuse suitable existing authorized creative assets.
+* Avoid unnecessary AI generation and regeneration.
+* Avoid unnecessary proliferation of working visual candidates.
+* Select economically appropriate AI models and infrastructure.
+* Prefer lightweight templates and bounded compute for short-lived Real-Time Discovery opportunities.
+* Perform only necessary creative transformations.
+* Monitor external production provider costs.
+* Use managed or usage-based infrastructure where economically appropriate.
+* Preserve mandatory Trust & Security, Seller review, and PinkCurve approval requirements.
+
+Cost optimization SHALL NOT compromise factual accuracy, Seller control, Buyer usefulness, or mandatory platform governance.
+
+## Economic Sustainability Evaluation
+
+PinkCurve should evaluate Creative Production Services using observed production costs, Seller usage patterns, lifetime entitlement costs, and contribution margins.
+
+Future pricing and service tier adjustments should be based on validated economic evidence and approved business policies.
+
+Creative Studio SHALL NOT independently modify approved pricing policies or purchased entitlement terms.
+
+PinkCurve-provided paid video production SHALL remain deferred until technical, operational, and commercial sustainability requirements have been evaluated.
+
+Detailed pricing policies, financial projections, and commercial sustainability requirements are defined in [Business Model](13-business-model.md).
+
+---
+
+# Creative Services and Pricing
+
+Creative Studio provides Free Creative Preparation Services and optional Paid Creative Production Services to registered Sellers.
+
+Sellers may develop and export creative production materials, produce Discovery Media themselves, or use external creative production vendors without purchasing PinkCurve Creative Production Services.
+
+## MVP Pricing Model
+
+During MVP, PinkCurve-provided paid Creative Production Services SHALL be limited to image and poster production.
+
+The following pricing principles apply:
+
+* Activation of paid Creative Production Services is free.
+* Only the verified Seller Owner may financially authorize
+  production feature activation, initial purchases,
+  and paid service tier upgrades.
+* Each purchased Creative Services entitlement is associated
+  with an individual Discovery Media entity.
+* The applicable fee is determined by the selected
+  creative production service tier.
+* Creative Production Services use a one-time,
+  per-item pricing model.
+* The Seller Owner SHALL explicitly accept the applicable
+  production price before a new paid entitlement is established.
+* Subsequent modifications and regeneration within the
+  purchased service tier are included in the original entitlement.
+* The number of modifications does not independently
+  trigger additional Creative Production Services charges.
+* An upgrade to a higher-priced service tier incurs
+  the applicable price difference.
+* A separate Discovery Media entity requires a separate
+  paid entitlement when PinkCurve is selected as its
+  production provider.
+* Production feature activation, applicable financial
+  authorization, production charge recording, and a valid
+  entitlement are required before paid production execution.
+* Immediate payment is not required.
+* Creative Production Services charges SHALL be included
+  in the consolidated monthly Seller invoice.
+
+Creative Production Services charges are calculated
+independently of Discovery Service usage-based charges.
+
+Both categories of charges SHALL remain separately
+identifiable within the consolidated monthly Seller invoice.
+
+## Post-MVP Pricing Opportunities
+
+PinkCurve may evaluate the following commercial opportunities after MVP:
+
+* Paid video production.
+* Video production pricing based on duration, quality, and applicable production service tiers.
+* Optional volume pricing.
+* Optional subscription models.
+
+These opportunities remain subject to technical, operational, and commercial validation.
+
+## Seller Control and Approval
+
+Regardless of the production provider, all Discovery Media SHALL satisfy the same applicable factual grounding, validation, Seller review, PinkCurve approval, Trust & Security, and Discovery eligibility requirements.
+
+Purchasing Creative Production Services SHALL NOT
+guarantee approval, Discovery eligibility, preferential
+ranking, impressions, or Seller outcomes.
+
+Every modification to Approved Discovery Media SHALL retain the existing Discovery Media identity, return the entity to Draft, and require resubmission, validation, and approval.
+
+Lifetime editing entitlement does not imply unlimited Discovery Media validity or exemption from applicable Discovery Service operational rules.
+
+## Pricing Policy Ownership
+
+Creative Studio SHALL enforce approved production
+capabilities and consume authoritative pricing,
+production feature activation, financial authorization,
+production charge records, and entitlement information.
+
+Detailed fee schedules, pricing tiers, payment policies, refund policies, and financial controls are defined in [Business Model](13-business-model.md).
+
+Creative Studio SHALL monitor incremental production and lifetime modification costs to support the evaluation of economically sustainable Creative Production Services.
 
 ---
 
@@ -1627,7 +2389,7 @@ A low fixed-cost architecture is not sufficient on its own: each revenue-generat
 
 ### Visual Discovery Comes First
 
-Discovery Media should communicate visually whenever visual presentation helps Buyers understand the Discovery service or its subject matter quickly and naturally.
+Discovery Media must be visual: an image or video, including visually designed posters and feed cards. Text, captions, narration, and structured metadata may supplement visual Discovery Media but must not constitute standalone Discovery Media.
 
 Visual-first does not mean video-first or production-heavy. Images, posters, cards, short video, Seller-provided media, and other appropriate formats may all support effective visual Discovery.
 
@@ -1669,7 +2431,7 @@ Creative Studio must continue to work regardless of which AI generation technolo
 
 ### Learn From Performance
 
-Discovery Media and Creative Studio practices should improve from real Discovery evidence, including Buyer interactions, usefulness signals, negative feedback, and other applicable performance evidence.
+Discovery Media and Creative Studio practices should improve from appropriately validated human Buyer evidence, including interactions, usefulness signals, and negative feedback. AI-agent activities and statistics must not influence creative effectiveness evaluation, recommendations, or learning-driven improvements.
 
 ### Do Not Optimize for Clicks Alone
 
@@ -1698,6 +2460,10 @@ Discovery Media must accurately and honestly represent the applicable Discovery 
 * [AI Platform](10-ai-platform.md)
 
 * [Security, Privacy, and Trust](12-security-privacy-and-trust.md)
+
+* [Business Model](13-business-model.md)
+
+* [Open Decisions](19-open-decisions.md)
 
 * [Buyer Experience](20-buyer-experience.md)
 

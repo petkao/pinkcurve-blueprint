@@ -7,7 +7,7 @@
 | **Status** | Draft |
 | **Version** | 0.3 |
 | **Owner** | PinkCurve Product Team |
-| **Last Reviewed** | 2026-10-19 |
+| **Last Reviewed** | 2026-12-13 |
 | **Related Components** | All platform components |
 
 ---
@@ -145,6 +145,17 @@ Future PinkCurve team members should be able to understand:
 - Whether the result worked
 - Whether the decision was later changed
 
+When an approved decision is superseded, PinkCurve SHALL preserve
+the original decision record and identify the subsequent approved
+decision that replaces it.
+
+Superseded decisions SHALL NOT remain authoritative for future
+implementation.
+
+Where only part of a previous decision is superseded, PinkCurve
+SHALL identify the affected requirements and preserve the remaining
+applicable requirements.
+
 ---
 
 ## How to Use This Document
@@ -243,6 +254,7 @@ ADRs should primarily be used for significant architectural and technical decisi
 | **Implementing** | Decision is being implemented |
 | **Validated** | Implementation results support the decision |
 | **Reopened** | New evidence or circumstances require reconsideration |
+| **Superseded** | A previously approved decision has been replaced by a subsequent approved decision |
 
 ---
 
@@ -447,6 +459,16 @@ PinkCurve must also be able to reconstruct meaningful portions of a Buyer Discov
 - Define how direct human Buyer events remain distinguishable from
   agent-mediated or other automated events
 - Define delegation and attribution requirements where applicable
+- Support the approved Human Buyer and authorized AI-agent
+  Discovery measurement boundaries defined in Chapter 7.
+- Preserve request identity, authorization context, and
+  actor-specific attribution for Post-MVP AI-agent Discovery.
+- Support regular and complimentary AI-agent usage classification,
+  deduplication, and financial reconciliation requirements.
+- Preserve the separation between Discovery Event measurement,
+  qualification, usage accounting, and Billing Qualification.
+- Keep Post-MVP AI-agent processing requirements from creating
+  unnecessary implementation complexity for MVP.
 
 **Evidence Required:**
 
@@ -1038,94 +1060,166 @@ only as static completeness attributes.
 
 ## PD-002: Multiple Offering Knowledge Versions
 
-**Status:** Tentative
+**Status:** Decided
 
-**Question:** Should PinkCurve support multiple active Offering Knowledge versions for the same Offering?
+**Question:**
 
-**Potential Benefits:**
+Should PinkCurve support multiple simultaneously active
+Offering Knowledge versions for the same Offering?
 
-- A/B testing
-- Alternative positioning
-- Different audiences
-- Seasonal variations
+**Final Decision:**
 
-**Complexities:**
+PinkCurve SHALL NOT support multiple simultaneously
+approved Offering Knowledge versions for MVP.
 
-- Discovery matching
-- Seller user experience
-- Analytics attribution
-- Learning Engine interpretation
+Offering Knowledge SHALL follow the established lifecycle:
 
-**Tentative Direction:**
+Draft → Review → Approved
 
-Do not support multiple simultaneously active versions for Alpha unless testing demonstrates a clear requirement.
+Modification of approved Offering Knowledge SHALL return
+the existing Offering Knowledge entity to Draft.
 
-**Decision Needed By:**
+The modified Offering Knowledge SHALL require resubmission
+and approval before becoming eligible for Discovery.
 
-After initial Alpha discovery workflow is validated.
+The existing Offering identity SHALL be preserved.
+
+PinkCurve SHALL NOT maintain separate approved Offering
+Knowledge versions solely for audit or rollback purposes.
+
+Applicable audit and approval records SHALL remain
+subject to PinkCurve governance requirements.
 
 **Decision Owner:**
 
-Product
+Product / Engineering
 
-**Final Decision:** TBD
+**Decision Rationale:**
 
-**Decision Rationale:** TBD
+A single authoritative Offering Knowledge record reduces
+implementation complexity, Seller confusion, Discovery
+inconsistency, and analytical attribution complexity.
+
+Multiple active versions may be reconsidered through a
+future formal decision if actual operating evidence
+demonstrates sufficient Buyer or Seller value.
+
+**Affected Chapters:**
+
+- 03-product-architecture.md
+- 04-offering-knowledge.md
+- 06-discovery-engine.md
+- 07-discovery-analytics.md
+- 08-learning-engine.md
+- 11-data-architecture.md
 
 **Validation Result:** TBD
 
 ---
 
-## PD-003: Free Seller Tier Limits
+## PD-003: Seller Free Allowances and Free Service Boundaries
 
 **Status:** Open
 
-**Question:** What limits should apply to PinkCurve's free Seller tier,
-including the number of Offerings and qualified Buyer actions or
-discoveries available before the Seller must upgrade or pause?
+**Question:**
 
-**Why This Matters:**
+What free allowances and free Service boundaries should
+PinkCurve establish to provide meaningful Seller value
+while maintaining sustainable operating economics?
 
-The free tier must provide enough value for Sellers to understand PinkCurve without creating unsustainable operating costs.
+**Established Policy:**
 
-**Considerations:**
+PinkCurve SHALL NOT require a mandatory Seller subscription
+or free-to-paid subscription tier upgrade during MVP.
 
-- Number of Offerings permitted in the free tier
-- Number of qualified Buyer actions or discoveries included
-- How free-tier usage is counted and tracked
-- Seller notification as limits are approached
-- Seller options when a limit is reached
-- Pause behavior when the free-tier limit is reached
-- Upgrade path to a paid tier
-- Creative generation limits where applicable
-- Seller analytics and insights available in the free tier
-- AI and infrastructure costs
-- Support costs
-- Abuse-prevention controls
+Human Buyer Discovery Services may provide applicable
+Service-specific free USD allowances under the approved
+commercial policies defined in Chapter 13.
+
+Creative Preparation Services SHALL be available without
+production charges.
+
+Activation of the paid Creative Studio production
+feature SHALL be free and SHALL NOT create a
+subscription obligation.
+
+Paid Creative Production Services SHALL require
+applicable Seller Owner financial authorization,
+production price acceptance, authoritative production
+charge recording, and a valid Creative Services
+entitlement.
+
+Immediate payment SHALL NOT be required.
+
+Applicable production charges SHALL be included
+in the consolidated monthly Seller invoice.
+
+Subsequent modifications within the purchased
+Creative Services entitlement SHALL NOT generate
+additional production charges.
+
+Seller Intelligence SHALL initially be available without
+additional charges.
+
+Post-MVP authorized AI-agent Discovery SHALL follow its
+independent commercial participation, shared count-based
+usage allowance, and complimentary usage policies.
 
 **Work Required:**
 
-- Determine sustainable free-tier limits
-- Measure actual operating costs
-- Study early Seller usage and behavior
-- Determine appropriate Offering limits
-- Determine appropriate qualified Buyer action or discovery limits
-- Define free-tier usage tracking
-- Define Seller notifications and limit enforcement
-- Test the upgrade and pause experience
-- Measure Seller conversion from free to paid tiers
+- Determine sustainable Service-specific free USD allowances.
+- Evaluate Seller adoption and actual Seller value.
+- Measure AI, infrastructure, and operational costs.
+- Evaluate free Creative Preparation Services usage.
+- Define appropriate abuse-prevention controls.
+- Evaluate Seller Intelligence operating costs.
+- Validate Seller understanding of free and paid Services.
+- Evaluate conversion from free Discovery usage to paid usage.
+- Establish appropriate Seller notifications and controls.
+
+Real-Time Discovery commercial pricing and applicable
+financial allowances remain subject to PD-012.
+
+**Evidence Required:**
+
+- Actual Seller usage.
+- Seller feedback.
+- Qualified Discovery activity.
+- Seller value evidence.
+- Service-level operating costs.
+- Abuse and fraud observations.
+- Free-to-paid usage conversion.
 
 **Decision Needed By:**
 
-Before paid Seller Beta or commercial launch.
+Before activation of the applicable paid Seller Services.
 
 **Decision Owner:**
 
-Product / Business
+Product / Business / Operations
 
-**Final Decision:** TBD
+**Affected Chapters:**
 
-**Decision Rationale:** TBD
+- 05-creative-studio.md
+- 09-seller-intelligence.md
+- 13-business-model.md
+- 14-success-metrics.md
+- 22-pricing-strategy.md
+
+**Final Decision:**
+
+The established commercial model is defined in Chapter 13.
+
+Specific free allowance amounts and applicable operational
+limits remain open pending evidence and commercial approval.
+
+**Decision Rationale:**
+
+Sellers should be able to experience PinkCurve value without
+being required to purchase a subscription.
+
+Free allowances and free Services must nevertheless remain
+economically sustainable.
 
 **Validation Result:** TBD
 
@@ -1248,6 +1342,27 @@ Build the Buyer Discovery Profile progressively through:
 
 Buyers should be able to view, modify, or reset appropriate discovery preferences.
 
+**Established Registration Requirements:**
+
+- Only Human Buyers may register as Buyers.
+- Buyer registration is required before Discovery participation.
+- Buyer registration SHALL include phone number verification
+  using a One-Time Password (OTP).
+- Initial registration should minimize unnecessary information
+  collection and Buyer friction.
+- Buyer Intelligence should develop progressively through
+  permitted Buyer information, preferences, Discovery
+  interactions, and feedback.
+- External AI agents SHALL NOT register as Buyers.
+- Post-MVP authorized AI-agent access SHALL require separate
+  PinkCurve provider approval and explicit Buyer-specific
+  delegation.
+
+Detailed registration information requirements, authentication
+implementation, privacy controls, and progressive Buyer
+Intelligence development remain subject to further design
+and validation.
+
 **Work Required:**
 
 - Define minimum required Buyer registration information
@@ -1334,10 +1449,40 @@ AMN is a central part of PinkCurve's approach to helping Buyers navigate large n
 
 The first implementation must be useful enough to test the fundamental hypothesis without becoming unnecessarily complex.
 
+**Established AMN Design Principles:**
+
+Adaptive Metadata Navigation (AMN) SHALL support
+PinkCurve's visual-first Discovery experience.
+
+AMN SHALL NOT require Buyers to follow a predetermined
+category hierarchy or fixed navigation path.
+
+Buyers SHALL be able to select one or multiple applicable
+metadata values to guide their Discovery.
+
+Buyers SHALL be able to add, remove, or modify selected
+metadata values as their Discovery Journey progresses.
+
+PinkCurve should adapt available metadata choices according
+to the applicable Discovery context and Buyer selections.
+
+Discovery results SHALL remain visual Discovery Media,
+including images, posters, and videos.
+
+Metadata choices support navigation and Discovery refinement
+rather than replacing visual Discovery Media.
+
+The detailed AMN interaction design, metadata selection
+logic, presentation, ranking behavior, and implementation
+requirements remain subject to prototyping and Buyer
+validation.
+
 **Work Required:**
 
 - Define metadata sources
-- Define metadata hierarchy
+- Define adaptive metadata selection, combination, removal,
+  and refinement behavior without requiring a predetermined
+  hierarchical navigation path.
 - Define AI role in generating navigation choices
 - Define Buyer control
 - Define interaction design
@@ -1466,6 +1611,28 @@ The review should determine, where applicable:
 - Whether the Offering presents fraud, safety, trust, or regulatory risk
 - Whether additional human review is required
 
+**Established Content Approval Lifecycle:**
+
+Offering Knowledge and Discovery Media SHALL follow
+the established lifecycle:
+
+Draft → Review → Approved
+
+Modification of approved Offering Knowledge or Discovery
+Media SHALL return the applicable entity to Draft and
+require resubmission and approval.
+
+The applicable entity identity SHALL be preserved.
+
+Risk-proportional review may determine the depth,
+method, and processing time of the approval process,
+but SHALL NOT bypass mandatory approval requirements.
+
+Creative Production Services authorization, production
+charges, or Creative Services entitlements SHALL NOT
+constitute content approval or guarantee Discovery
+eligibility.
+
 **Material Change Principle:**
 
 PinkCurve should distinguish between routine changes and material
@@ -1483,8 +1650,13 @@ Examples of potentially material changes may include:
 - Changes affecting trust or safety
 - Changes to previously verified information
 
-Material changes may require reverification or additional approval before
-the changed Offering participates in Discovery.
+Material changes SHALL receive the applicable required
+review, reapproval, and reverification before the changed
+content becomes eligible for Discovery.
+
+Routine changes may qualify for a faster review path,
+but SHALL remain subject to the established content
+approval lifecycle.
 
 Routine changes may qualify for a faster review path when risk remains
 low.
@@ -1705,6 +1877,8 @@ PinkCurve should define and enforce destination controls including:
 - Destination legitimacy
 - URL integrity
 - Redirect behavior
+- Enforcement of the established destination URL
+  requirement permitting zero or one redirect.
 - Change detection
 - Reverification after material URL changes
 - Detection of suspicious redirect behavior
@@ -2340,6 +2514,53 @@ Buyer may visit Seller destination
 
 Authorized agents may also initiate discovery proactively within the scope of valid Buyer authorization, without a new Buyer request for every discovery operation.
 
+**Established AI-Agent Discovery Policies:**
+
+Post-MVP authorized AI-agent Discovery SHALL comply with
+the approved measurement, commercial, and operational
+policies defined in Chapters 6, 7, and 13.
+
+Seller participation SHALL require explicit opt-in and
+applicable Seller Owner financial authorization.
+
+Seller authorization SHALL remain independent of
+PinkCurve provider approval and Buyer-specific
+agent authorization.
+
+Qualified AI-agent visual access SHALL remain
+distinguishable from verified Human Buyer exposure.
+
+The applicable AI-agent commercial measurement units are:
+
+- Offering Discovery: Qualified Offering Impressions (QOIs).
+- Brand Recognition: Qualified Brand Impressions (QBIs).
+- Real-Time Discovery: Qualified Real-Time Impressions (QRIs),
+  subject to commercial approval under PD-012.
+
+Authorized AI-agent Qualified Offering Visits (QOVs)
+and Real-Time Discovery destination visits SHALL be
+measured for statistical and analytical purposes only.
+
+Metadata-only retrieval, unauthorized activity, technical
+duplicates, and unverified cached media presentation
+SHALL NOT generate Seller charges.
+
+Authorized AI-agent Discovery SHALL use the approved
+shared Seller-wide count-based usage allowance,
+Service-specific pricing, and uniform AI-agent discount.
+
+Regular and complimentary qualified usage SHALL remain
+separately identifiable.
+
+Complimentary usage SHALL NOT consume additional regular
+usage allowance or generate Seller charges.
+
+Human Buyer Discovery and authorized AI-agent Discovery
+SHALL remain financially independent.
+
+The detailed commercial policies are established through
+AG-010 through AG-017 and Chapter 13.
+
 **Work Required:**
 
 - Define Delegated Buyer Agent identity
@@ -2351,11 +2572,27 @@ Authorized agents may also initiate discovery proactively within the scope of va
 - Define privacy and consent requirements
 - Define Discovery Event attribution
 - Separate agent-mediated signals from direct human Buyer signals
-- Determine how agent-mediated signals may be used by the Learning Engine
+- Determine permitted Learning Engine uses of agent-mediated
+  signals while preserving actor-specific attribution.
+- Ensure authorized AI-agent activity does not influence
+  Creative Studio creative recommendations, creative
+  effectiveness evaluation, or learning-driven creative
+  improvements.
 - Determine what Offering Knowledge agents may access
 - Determine Seller visibility into agent-mediated Discovery
-- Determine whether agent-referred Seller value requires a distinct
-  measurement or billing model
+- Implement and validate the approved actor-specific
+  measurement and commercial policies.
+- Validate qualified visual access measurement.
+- Validate shared usage allowance accounting, request
+  admission, concurrency safety, and complimentary usage.
+- Validate applicable Service pricing and the uniform
+  AI-agent discount.
+- Validate daily estimated charges and monthly financial
+  reconciliation.
+- Evaluate actor-specific Seller value and Return on
+  Discovery (ROD).
+- Validate economic sustainability before commercial
+  activation.
 - Define monitoring, audit, suspension, and incident-response requirements
 - Evaluate emerging agent protocols and industry standards before
   implementation
@@ -2418,11 +2655,31 @@ Product / AI Platform / Security / Trust
 
 **Final Decision:**
 
-TBD — The remaining delegated-agent policies, implementation details, and rollout requirements are not yet finalized.
+PinkCurve has approved Post-MVP support for authorized
+external AI agents acting on behalf of registered
+Human Buyers.
 
-**Approved Direction:** AG-018 establishes post-MVP support for authorized external AI agents through secure, structured Discovery APIs, subject to PinkCurve provider approval and explicit Buyer-specific authorization.
+AG-018 establishes the secure, structured AI-Agent
+Discovery API architecture and two-level authorization
+requirements.
+
+AG-010 through AG-017 establish the applicable shared
+usage allowance, pricing, estimated charges, allowance
+adjustment, notification, complimentary usage, and
+request admission policies.
+
+Chapters 6, 7, and 13 establish the applicable Discovery,
+measurement, usage accounting, and commercial boundaries.
 
 Delegated Buyer Agents remain outside MVP scope.
+
+Detailed technical implementation, commercial parameter
+values, operational readiness, economic sustainability,
+and rollout timing remain subject to Post-MVP design,
+testing, and validation.
+
+Real-Time Discovery commercial pricing and billing
+activation remain pending under PD-012.
 
 **Decision Rationale:**
 
@@ -2521,8 +2778,15 @@ Offerings.
 
 **Seller Submission Direction:**
 
-PinkCurve should make Real-Time Offering submission simple enough to be
-practical from a mobile device.
+PinkCurve SHALL support Seller creation, submission,
+editing, and management of Real-Time Discovery Media
+through the Seller web browser experience.
+
+Seller mobile application access SHALL remain consistent
+with the established Seller access policies.
+
+The Real-Time Discovery submission experience should
+minimize Seller effort and unnecessary complexity.
 
 A Seller may provide information such as:
 
@@ -2538,10 +2802,40 @@ A Seller may provide information such as:
 PinkCurve may use Creative Studio capabilities to transform Seller-
 provided information into clear visual discovery media.
 
+Creative Preparation Services and Creative Production
+Services SHALL remain subject to the established
+Creative Studio policies defined in Chapters 5 and 13.
+
+Free Creative Preparation Services SHALL NOT include
+paid visual media production.
+
+PinkCurve-produced images and posters SHALL require
+explicit activation of the paid Creative Studio
+production feature, applicable Seller Owner financial
+authorization, production price acceptance,
+authoritative production charge recording, and
+a valid Creative Services entitlement.
+
+Activation of the production feature SHALL be free.
+
+Immediate payment SHALL NOT be required.
+
+Applicable Creative Production Services charges
+SHALL be included in the consolidated monthly
+Seller invoice together with applicable
+Discovery Services charges.
+
+Seller-provided or externally produced visual Discovery
+Media may be submitted without purchasing PinkCurve
+Creative Production Services.
+
+PinkCurve-provided video production remains outside
+MVP scope.
+
 A possible workflow is:
 
 ```text
-Seller phone
+Seller web browser
     ↓
 Photo + essential Offering facts
     ↓
@@ -2794,10 +3088,12 @@ The MVP should measure at least:
 - Human review time and cost
 - Total approval cost per published Real-Time Offering
 - Real-Time Offering lifetime
-- Qualified Buyer reach
+- Qualified Real-Time Impressions (QRIs)
+- Qualified Human Buyer reach
+- Post-MVP authorized AI-agent qualified visual access
 - Buyer interactions
 - Qualified positive Buyer actions
-- Qualified Offering Visits where applicable
+- Real-Time Discovery destination visits where applicable
 - Time to first meaningful Buyer response
 - Seller early termination because availability ended
 - Automatic expiration
@@ -2806,8 +3102,24 @@ The MVP should measure at least:
 - Seller repeat use
 - Seller-perceived value
 
-Qualified Offering Visits remain useful measurements for Real-Time
-Discovery even if they are not the primary billing unit.
+Qualified Real-Time Impression (QRI) is the established
+Real-Time Discovery measurement unit.
+
+Human Buyer and Post-MVP authorized AI-agent QRIs SHALL
+remain separately identifiable.
+
+Real-Time Discovery destination visits SHALL be measured
+for statistical and analytical purposes only.
+
+Real-Time Discovery destination visits SHALL NOT generate
+Qualified Offering Visit (QOV) charges or consume
+AI-agent usage allowance.
+
+QRI measurement SHALL NOT independently authorize
+Seller charges.
+
+Commercial pricing and billing activation remain subject
+to PD-012.
 
 **Work Required:**
 
@@ -2815,7 +3127,7 @@ Discovery even if they are not the primary billing unit.
 - Define minimum required Offering Knowledge
 - Define Real-Time Offering lifecycle
 - Define freshness and expiration semantics
-- Define Seller mobile submission experience
+- Define efficient Seller web browser submission experience
 - Define Creative Studio quick-presentation workflow
 - Define Seller approval requirements
 - Define risk-proportional PinkCurve approval
@@ -2936,9 +3248,16 @@ Standard Discovery.
 Its purpose is to help relevant Buyers discover a time-sensitive
 Offering while the Offering is still useful, available, and actionable.
 
-Qualified Offering Visits and other Buyer actions should still be
-measured, but they may not be the appropriate primary billing unit for
-Real-Time Discovery.
+Real-Time Discovery destination visits and other
+applicable Buyer actions should be measured for
+statistical and analytical purposes.
+
+Real-Time Discovery destination visits SHALL NOT
+constitute independently billable events.
+
+Qualified Real-Time Impression (QRI) remains the
+established measurement unit and the intended basis
+for evaluating Real-Time Discovery commercial pricing.
 
 PinkCurve therefore needs a pricing model that is simple for Sellers to
 understand, reflects measurable value, supports Seller-controlled
@@ -2988,7 +3307,9 @@ Seller or platform value to justify the added complexity.
 - Determine an initial unit price for MVP validation.
 - Define Seller-controlled spending limits and related notifications.
 - Measure Real-Time Discovery operating cost, including approval, AI, infrastructure, and monitoring costs.
-- Measure Buyer response and meaningful Buyer actions, including Qualified Offering Visits where applicable.
+- Measure Buyer response and meaningful Buyer actions,
+  including Real-Time Discovery destination visits
+  where applicable.
 - Measure Seller-perceived value, willingness to pay, and repeat Real-Time Discovery usage.
 - Validate whether a nationally consistent unit price remains practical across representative Real-Time Discovery use cases.
 - Validate whether the pricing model can remain simple for Sellers while supporting sustainable PinkCurve unit economics.
@@ -2996,7 +3317,8 @@ Seller or platform value to justify the added complexity.
 **Evidence Required:**
 
 - Buyer response to representative Real-Time Discovery Offerings
-- Qualified positive Buyer actions and Qualified Offering Visits where applicable
+- Qualified positive Buyer actions and Real-Time
+  Discovery destination visits where applicable
 - Seller-perceived value of Real-Time Discovery
 - Seller willingness to pay through actual or simulated pricing tests
 - Seller repeat usage and retention
@@ -3043,6 +3365,34 @@ PinkCurve's tentative commercial direction is simple, nationally consistent, uni
 
 QRI measurement may operate before commercial billing is enabled. No QRI-derived Seller charges are permitted until the commercial policy is approved and the applicable Seller Owner financial authorization requirements are satisfied.
 
+**Commercial Activation Requirements:**
+
+Real-Time Discovery SHALL NOT generate Billable Events
+or Seller charges until:
+
+- The applicable commercial pricing policy is approved.
+- Applicable Seller Owner financial authorization
+  requirements are satisfied.
+- Required measurement and Billing Qualification
+  controls are implemented and validated.
+- Applicable spending, usage accounting, notification,
+  and financial reconciliation controls are operational.
+
+Post-MVP authorized AI-agent Real-Time Discovery SHALL
+follow the approved shared usage allowance and uniform
+AI-agent discount policies.
+
+Regular qualified AI-agent QRI usage may be accounted
+for under the applicable authorized usage allowance
+without independently establishing Billing Qualification.
+
+Complimentary AI-agent QRIs SHALL NOT generate Seller
+charges or consume additional regular usage allowance.
+
+Real-Time Discovery destination visits SHALL NOT
+generate separate Seller charges for either Human
+Buyer or authorized AI-agent activity.
+
 **Decision Rationale:**
 
 Real-Time Discovery creates value differently from Standard Discovery,
@@ -3074,8 +3424,20 @@ TBD
 
 **Scope:**
 
-This decision applies to Offering Discovery, where the established
-measurement and billing unit is the Qualified Offering Visit (QOV).
+This decision applies to Human Buyer Offering Discovery,
+where the established billing unit is the Qualified
+Offering Visit (QOV).
+
+Human Buyer Qualified Offering Impressions (QOIs)
+are measured but are not billable.
+
+Post-MVP authorized AI-agent Offering Discovery follows
+the separate QOI-based measurement, usage allowance,
+and commercial policies defined in Chapters 7 and 13.
+
+AI-agent QOVs are measured for statistical and analytical
+purposes only and SHALL NOT generate Seller charges
+or consume AI-agent usage allowance.
 
 BD-001 determines how QOVs should be priced and packaged commercially.
 It does not reopen QOV qualification rules or the eligibility of
@@ -3087,9 +3449,14 @@ Offering expires rather than only a subsequent Buyer action.
 
 Real-Time Discovery pricing is intentionally not decided by BD-001.
 
-Qualified Offering Visits and other Buyer actions should still be measured
-for Real-Time Discovery where applicable, even when they are not the
-billing unit.
+Real-Time Discovery uses Qualified Real-Time Impressions
+(QRIs) as its established measurement unit.
+
+Real-Time Discovery destination visits are measured
+for statistical and analytical purposes only.
+
+Real-Time Discovery commercial pricing and billing
+activation remain subject to PD-012.
 
 PinkCurve should not assume that a single billing unit is appropriate for
 all forms of Discovery.
@@ -3108,22 +3475,33 @@ Although QOV is the established Offering Discovery billing unit, the
 economic value of a qualified visit may vary across Offering categories,
 Seller businesses, and market contexts.
 
-PinkCurve should validate whether a uniform QOV price, differentiated
-pricing, subscription packaging, or a combination provides the best
-balance of Seller value, pricing simplicity, and sustainable economics.
+PinkCurve should validate QOV unit pricing based on
+Seller value, willingness to pay, pricing simplicity,
+and sustainable unit economics.
+
+The MVP commercial model SHALL follow the established
+service-specific free monetary allowance, per-unit
+pricing, and Seller-controlled spending policies
+defined in Chapter 13.
+
+Mandatory Seller subscriptions and subscription-tier
+upgrades are not part of the established MVP
+commercial model.
 
 **Variables:**
 
 - QOV unit price
-- Subscription tier
-- Included QOV volume
-- Optional per-QOV pricing
-- QOV volume
+- Service-specific free monetary allowance
+- Seller-controlled spending limit
+- Independently qualified Human Buyer QOV volume
+- Billable QOV volume
 - Offering category
 - Geography
 - Seller size
 - QOV quality and qualification evidence
+- Seller conversion and estimated monetary value
 - PinkCurve operating cost
+- Seller Return on Discovery (ROD)
 
 **Work Required:**
 
@@ -3131,13 +3509,22 @@ balance of Seller value, pricing simplicity, and sustainable economics.
 - Measure Seller-perceived value from Qualified Offering Visits (QOVs), including legitimate repeat visits, and assess how that value varies by Offering category and Seller business
 - Estimate conversion and Seller-value economics
 - Compare alternative Seller acquisition and discovery costs
-- Test Seller subscription tiers and included QOV volumes to determine commercially viable pricing and packaging
-- Test optional per-QOV pricing where appropriate, including Seller willingness to pay, pricing simplicity, and compatibility with subscription tiers
-- Validate independent QOV qualification and billing eligibility for legitimate repeat Buyer visits, including visits within 24 hours, while excluding technical duplicates, automated activity, and fraud
+- Validate commercially sustainable QOV unit pricing
+- Validate service-specific free monetary allowances
+- Evaluate Seller willingness to pay after applicable
+  free monetary allowances are consumed
+- Validate pricing simplicity and Seller-controlled
+  spending effectiveness
+- Validate independent QOV qualification and billing
+  eligibility for legitimate repeat Human Buyer visits,
+  including visits within 24 hours, while excluding
+  technical duplicates, unauthorized automation,
+  invalid activity, and fraud
 - Test pricing during Beta
 - Measure PinkCurve cost per billable QOV
 - Measure PinkCurve revenue per billable QOV
-- Measure free-to-paid Seller conversion
+- Measure Seller adoption of paid Offering Discovery
+  after applicable free monetary allowances
 - Measure invalid and fraudulent QOV attempts, technical duplicate events, and duplicate QOV-derived Billable Event attempts, while distinguishing these from legitimate independently qualified repeat visits
 - Test Seller willingness to pay using actual paid behavior where practical
 - Evaluate Seller-controlled spending and budget limits
@@ -3149,7 +3536,8 @@ balance of Seller value, pricing simplicity, and sustainable economics.
 - Actual paid usage where available
 - Seller renewal and retention
 - Total independently qualified QOV volume, QOV-derived Billable Event volume, and the proportion of qualified QOVs that become billable
-- Free-to-paid Seller conversion
+- Seller adoption of paid Offering Discovery after
+  applicable free monetary allowances
 - Seller acquisition or conversion outcomes where measurable
 - Invalid and fraudulent QOV attempt rates, technical duplicate event rates, and duplicate QOV-derived Billable Event prevention effectiveness
 - PinkCurve cost per QOV-derived Billable Event
@@ -3178,6 +3566,22 @@ Business / Product
 **Status:** Open
 
 **Question:** How should Enterprise Sellers be priced?
+
+**Scope:**
+
+This decision concerns future Enterprise-specific
+commercial pricing and packaging.
+
+Enterprise-specific pricing and packaging are not
+required for MVP.
+
+Enterprise Sellers participating in MVP SHALL follow
+the applicable established Seller commercial policies
+defined in Chapter 13.
+
+Future Enterprise pricing decisions SHALL NOT
+automatically change the established MVP commercial
+model.
 
 **Options:**
 
@@ -3219,17 +3623,39 @@ Although Alpha primarily validates whether PinkCurve's approach to Meaningful Di
 
 MVP Seller billing includes:
 
-- Paid Seller tiers for Offering Discovery based on Qualified Offering Visits (QOVs), subject to approved pricing policies and Seller authorization
-- Independent QOV accounting by Buyer, Offering, and qualified visit, with a unique `qov_id` for each independently qualified QOV
-- Eligibility of legitimate repeat QOVs, including repeat visits within 24 hours, without an arbitrary time-based billing exclusion
-- Technical duplicate prevention, fraud controls, and idempotent QOV-derived Billable Event creation based on `qov_id`
-- Brand Recognition billing based on Qualified Brand Impressions (QBIs), under its separately approved billing policy
-- Ability to support additional PinkCurve billing models without requiring fundamental redesign of the billing architecture
-- Free-tier usage and limits tracked separately from paid usage
-- Seller notification when applicable usage or spending limits are approached or reached
-- Seller upgrade or pause behavior when applicable limits are reached
-- Optional per-QOV pricing for Offering Discovery where applicable
-- Seller-controlled spending limits where applicable
+- Human Buyer Offering Discovery billing based on
+  Qualified Offering Visits (QOVs), subject to approved
+  pricing policies and Seller financial authorization
+- Independent QOV accounting by Buyer, Offering, and
+  qualified visit, with a unique `qov_id` for each
+  independently qualified QOV
+- Eligibility of legitimate repeat QOVs, including
+  repeat visits within 24 hours, without an arbitrary
+  time-based billing exclusion
+- Technical duplicate prevention, fraud controls,
+  and idempotent QOV-derived Billable Event creation
+  based on `qov_id`
+- Human Buyer Brand Recognition billing based on
+  Qualified Brand Impressions (QBIs), under its
+  separately approved billing policy
+- Service-specific free monetary allowance accounting
+- Seller-controlled spending limits
+- Seller notification when applicable allowances
+  or spending limits are approached or reached
+- Applicable spending-limit and Discovery pause
+  behavior as defined in Chapter 13
+- Verified Seller Owner financial authorization
+- Monthly reconciliation of Discovery usage and
+  Creative Studio production charges
+- Automatic payment processing
+- Per-Discovery-Media production charge accounting
+  for paid Creative Studio image and poster production
+- Consolidated monthly invoicing of Discovery usage
+  and Creative Studio production charges
+- Creative Studio production entitlement accounting
+- Consolidated Seller financial reporting
+- Ability to support additional PinkCurve billing
+  models without requiring fundamental redesign
 - Credits
 - Adjustments
 - Refunds
@@ -3237,9 +3663,21 @@ MVP Seller billing includes:
 - Invoices
 - Payment records and history
 
-Real-Time Discovery may eventually use a billing basis different from Offering Discovery QOVs or Brand Recognition QBIs.
+Qualified Real-Time Impressions (QRIs) are the
+established Real-Time Discovery measurement unit
+and intended commercial billing basis.
 
-Qualified Real-Time Impressions (QRIs) are a Real-Time Discovery measurement unit. The Real-Time Discovery billing unit, unit price, budget rules, duplicate treatment, and other commercial rules remain unresolved under PD-012 and SHALL NOT be implicitly determined by the initial Offering Discovery or Brand Recognition billing implementations.
+Real-Time Discovery pricing and commercial activation
+requirements remain subject to PD-012.
+
+Real-Time Discovery SHALL NOT generate Billable Events
+or Seller charges until the applicable commercial
+policies, Seller financial authorization, and billing
+controls are approved and operational.
+
+Real-Time Discovery destination visits are measured
+for statistical and analytical purposes only and
+SHALL NOT generate independent Seller charges.
 
 The Seller billing architecture should therefore separate general billing capabilities from the qualification, pricing, and billability rules used by each Discovery billing model.
 
@@ -3253,15 +3691,46 @@ Stripe has previously been configured but is not actively used.
 
 PinkCurve will use Stripe as the MVP payment processor.
 
-PinkCurve retains responsibility for its Seller billing model, including billable-usage determination, pricing and subscription-tier application, free-tier usage and limits, Seller-controlled spending limits where applicable, invoice calculation, billing records, adjustments, credits, refunds, and billing auditability.
+PinkCurve retains responsibility for its Seller billing
+model, including:
 
-For Offering Discovery, this includes independent Qualified Offering Visit (QOV) accounting, with each legitimate independently qualified Buyer visit eligible for billing, including repeat visits within 24 hours.
+- Billable-usage determination
+- Service-specific pricing
+- Free monetary allowance accounting
+- Seller-controlled spending limits
+- Verified Seller Owner financial authorization
+- Monthly Discovery usage reconciliation
+- Monthly Creative Studio production charge reconciliation
+- Consolidated monthly Seller invoice generation
+- Invoice calculation
+- Creative Studio production feature activation
+- Creative Studio financial authorization and price acceptance
+- Creative Studio production charge accounting
+- Creative Studio production entitlement management
+- Consolidated Seller financial reporting
+- Billing records
+- Adjustments
+- Credits
+- Refunds
+- Billing auditability
+
+These responsibilities SHALL comply with the established
+commercial and financial policies defined in Chapter 13.
+
+For Human Buyer Offering Discovery, this includes
+independent Qualified Offering Visit (QOV) accounting,
+with each legitimate independently qualified Human
+Buyer visit eligible for billing, including repeat
+visits within 24 hours.
 
 Each independently qualified QOV SHALL have a unique `qov_id`. QOV-derived Billable Event creation SHALL be idempotent by `qov_id`, preventing duplicate charges from retries or repeated processing of the same QOV.
 
 A single QOV may produce zero or one QOV-derived Billable Event. Actual billing remains subject to applicable Seller authorization, approved pricing policies, spending limits, and billing integrity controls.
 
-Baseline QOV qualification and billing do not require confirmation that the Seller's website successfully loaded or that the Buyer engaged with Seller-side content.
+Baseline Human Buyer QOV qualification and billing
+do not require confirmation that the Seller's website
+successfully loaded or that the Human Buyer engaged
+with Seller-side content.
 
 For Brand Recognition, Qualified Brand Impressions (QBIs) are governed by their own qualification and billing rules, as defined in Chapter 13 and BD-004.
 
@@ -3269,16 +3738,138 @@ The billing architecture SHALL allow additional Discovery billing models to defi
 
 Stripe provides the external payment-processing capability, including payment-method handling, payment execution, processor-side retry behavior, and refund execution.
 
+**Creative Studio Payment Processing:**
+
+Sellers SHALL explicitly activate the paid Creative
+Studio production feature and provide the applicable
+financial authorization before using paid production
+services.
+
+Activation of the production feature SHALL NOT itself
+generate a Seller charge or subscription obligation.
+
+Sellers SHALL explicitly accept the applicable
+production price for each Discovery Media item
+before paid production begins.
+
+PinkCurve SHALL record the applicable production
+charge and grant the corresponding production
+entitlement before production begins.
+
+Immediate payment SHALL NOT be required.
+
+Free Creative Preparation Services and Seller-provided
+or externally produced Discovery Media SHALL NOT
+generate Creative Studio production charges.
+
+Edits to the same Discovery Media within its purchased
+production entitlement SHALL NOT generate additional
+production charges.
+
+Creative Studio production charges SHALL be included
+in the consolidated monthly Seller invoice together
+with applicable Discovery usage charges.
+
+Creative Studio production charges and Discovery
+usage charges SHALL remain separately identifiable
+within the consolidated monthly invoice.
+
+Applicable credits, refunds, and financial adjustments
+SHALL be included in monthly financial reconciliation.
+
+PinkCurve-provided video production remains outside
+the MVP scope.
+
+**Post-MVP Authorized AI-Agent Discovery Billing:**
+
+Authorized AI-agent Discovery commercial participation
+SHALL remain outside MVP implementation scope.
+
+The billing architecture SHALL support future
+authorized AI-agent Discovery without requiring
+fundamental redesign of the underlying financial
+and payment-processing architecture.
+
+Authorized AI-agent Discovery SHALL require explicit
+Seller commercial opt-in and applicable verified
+Seller Owner financial authorization.
+
+Authorized AI-agent Discovery SHALL use an independent
+shared Seller-wide count-based usage allowance rather
+than Human Buyer free monetary allowances and
+spending limits.
+
+Applicable billing-eligible regular qualified visual
+accesses may generate Seller charges based on:
+
+- Qualified Offering Impressions (QOIs).
+- Qualified Brand Impressions (QBIs).
+- Qualified Real-Time Impressions (QRIs), subject
+  to commercial approval under PD-012.
+
+Authorized AI-agent QOVs and Real-Time Discovery
+destination visits SHALL be measured for statistical
+and analytical purposes only.
+
+Metadata-only retrieval, technical duplicates,
+unauthorized activity, unverified cached access,
+and complimentary qualified usage SHALL NOT
+generate Seller charges.
+
+Regular and complimentary qualified usage SHALL
+remain separately identifiable.
+
+AI-agent billing records SHALL preserve the applicable
+Buyer, AI-agent, request, authorization, Seller,
+Discovery Service, and qualified visual access
+attribution.
+
+Applicable AI-agent Discovery charges SHALL be
+included in the consolidated monthly Seller invoice
+while remaining separately identifiable from Human
+Buyer Discovery and Creative Production charges.
+
+Detailed AI-agent commercial policies SHALL comply
+with AG-010 through AG-017 and Chapter 13.
+
+Post-MVP commercial implementation and validation
+SHALL NOT become prerequisites for MVP billing
+implementation or Alpha validation.
+
 **Work Required:**
 
 - Define Alpha Seller billing requirements
-- Define Seller billing-account model
-- Define invoice data model
+- Define Seller billing-account
+- Define verified Seller Owner financial authorization
+  requirements and financial authorization records
+- Define free Creative Studio production feature
+  activation
+- Define per-Discovery-Media production price
+  acceptance and production charge accounting
+- Define Creative Services entitlement establishment
+  and applicable service tier upgrade handling
+- Define monthly reconciliation of Discovery usage
+  and Creative Production Services charges
+- Define consolidated monthly Seller invoice
+  generation with separately identifiable charges
+- Define automatic payment of finalized consolidated
+  monthly Seller invoices through Stripe
+- Define monthly billing visibility and financial
+  reporting requirements
+- Define enforcement of the approved monthly
+  financial hard-close policy
 - Define independent QOV accounting and qualification-to-billing requirements
 - Define unique `qov_id` assignment and idempotent QOV-derived Billable Event creation, including legitimate repeat visits and technical duplicate prevention
 - Define Brand Recognition QBI billing integration under its separately approved policy
-- Define free-tier usage, limit, and upgrade handling
-- Define optional per-QOV pricing support where applicable
+- Define Service-specific free monetary allowance
+  accounting for Human Buyer Discovery Services
+- Define free allowance exhaustion and transition
+  to authorized paid Discovery usage
+- Define applicable allowance and spending-limit
+  notifications, grace amounts, and Discovery
+  pause behavior
+- Define Human Buyer Offering Discovery per-QOV
+  pricing under approved commercial policies
 - Define promotional-credit handling where applicable
 - Define credits, adjustments, and refund handling
 - Define payment-failure handling
@@ -3295,6 +3886,18 @@ Stripe provides the external payment-processing capability, including payment-me
 - Define Seller-controlled budget and spending-limit enforcement
 - Define billing-policy versioning and historical traceability
 - Define how future Real-Time Discovery billing rules can be introduced without changing the underlying payment-processing architecture
+- Ensure the billing architecture can accommodate
+  future authorized AI-agent Discovery commercial
+  participation without fundamental redesign
+- Preserve architectural separation between Human
+  Buyer monetary allowance accounting and future
+  authorized AI-agent count-based usage accounting
+- Preserve extensibility for actor-specific pricing,
+  financial attribution, reconciliation, and
+  consolidated monthly invoicing
+- Defer authorized AI-agent commercial implementation
+  and validation until the applicable post-MVP
+  development phase
 
 **Evidence Required:**
 
@@ -3304,10 +3907,43 @@ Stripe provides the external payment-processing capability, including payment-me
 - No duplicate QOV-derived Billable Events for the same `qov_id`
 - Correct separation between qualified QOVs and QOV-derived Billable Events
 - Accurate Brand Recognition QBI billing under its approved policy
-- Accurate free-tier usage and limit accounting
-- Accurate invoice generation
+- Accurate Service-specific free monetary allowance
+  accounting for Human Buyer Discovery Services
+- Correct transition from free allowance usage to
+  authorized paid Discovery usage
+- Correct allowance and spending-limit notifications,
+  grace enforcement, and Discovery pause behavior
+- Verified Seller Owner financial authorization
+  enforcement
+- Correct free Creative Studio production feature
+  activation without generating Seller charges
+- Correct per-Discovery-Media production price
+  acceptance and charge recording
+- Correct Creative Services entitlement establishment
+  without requiring immediate payment
+- No additional production charges for modifications
+  covered by an existing valid entitlement
+- Accurate service tier upgrade charge accounting
+- Prevention of duplicate Creative Production charges
+- Correct monthly reconciliation of Discovery usage
+  and Creative Production Services charges
+- Accurate consolidated monthly Seller invoice
+  generation
+- Correct financial separation of Discovery Services
+  and Creative Production Services charges within
+  the consolidated monthly invoice
+- Complete financial lineage from invoice line items
+  to authoritative underlying charge records
+- Correct month-to-date billing visibility
+- Correct enforcement of the monthly financial
+  hard-close policy
 - Correct credits and adjustments
-- Successful test payment processing through Stripe
+- Successful automatic payment processing of
+  consolidated monthly Seller invoices through
+  Stripe test mode
+- Correct payment-result handling and reconciliation
+- Accurate Seller payment records and receipts
+- Prevention of duplicate payment collection
 - Seller billing usability feedback
 - Billing auditability
 - Cost assessment
@@ -3316,6 +3952,19 @@ Stripe provides the external payment-processing capability, including payment-me
 - Correct enforcement of Seller-controlled spending limits
 - Evidence that billing rules can change without corrupting historical billing records
 - Evidence that multiple billing models can be supported without changing the underlying payment-processing integration
+- Architectural evidence that future authorized
+  AI-agent Discovery billing can be accommodated
+  without fundamental redesign
+
+Authorized AI-agent commercial implementation and
+operational validation SHALL remain post-MVP
+requirements and SHALL NOT be required for Alpha
+or MVP billing validation.
+
+Real-Time Discovery commercial billing validation
+SHALL remain subject to the applicable approved
+pricing and commercial activation requirements
+under PD-012.
 
 **Decision Needed By:**
 
@@ -3323,7 +3972,16 @@ The initial Seller billing architecture and Stripe integration requirements must
 
 A minimum end-to-end billing workflow should be implemented and tested during Alpha.
 
-Production charging, final pricing rules, tax handling, and broader commercial billing capabilities must be ready before paid Beta.
+Applicable MVP production charging, approved pricing
+rules, tax handling, consolidated monthly invoicing,
+automatic payment processing, and required financial
+controls must be ready before paid Beta.
+
+Real-Time Discovery commercial billing readiness
+remains subject to PD-012.
+
+Authorized AI-agent commercial implementation and
+validation remain outside MVP scope.
 
 **Decision Owner:**
 
@@ -3347,9 +4005,29 @@ Business / Finance / Engineering
 - Idempotent QOV-derived Billable Event creation
 - Legitimate repeat QOV handling and technical duplicate prevention
 - Brand Recognition QBI billing integration
-- Free-tier usage and limit accounting
-- Invoice generation
-- Stripe payment-processing integration
+- Service-specific Human Buyer free monetary
+  allowance accounting
+- Free allowance exhaustion and authorized paid
+  Discovery usage transition
+- Allowance and spending-limit notifications
+- Spending-limit, grace, and Discovery pause enforcement
+- Verified Seller Owner financial authorization
+- Creative Studio production feature activation
+- Per-Discovery-Media production price acceptance
+- Creative Production Services charge accounting
+- Creative Services entitlement management
+- Creative Production service tier upgrade accounting
+- Production charge duplicate prevention
+- Monthly Discovery usage and Creative Production
+  charge reconciliation
+- Consolidated monthly Seller invoice generation
+- Separately identifiable Discovery Services and
+  Creative Production Services invoice line items
+- Invoice-to-charge financial lineage
+- Automatic monthly Stripe payment processing
+- Payment-result handling and receipt generation
+- Month-to-date Seller billing visibility
+- Monthly financial hard-close enforcement
 - Credits and adjustments
 - Seller billing history
 - Financial reporting
@@ -3362,12 +4040,62 @@ Business / Finance / Engineering
 - Seller spending controls
 - Separation of Discovery Events, qualified measurements, Billable Events, and financial billing records
 - Support for multiple Discovery billing models
+- Architectural extensibility for future authorized
+  AI-agent Discovery billing
+- Extensibility for independent actor-specific
+  usage accounting, pricing, financial attribution,
+  and monthly reconciliation
+
+Authorized AI-agent commercial implementation
+remains outside MVP scope.
+
+Real-Time Discovery commercial billing implementation
+remains subject to the approved requirements
+under PD-012.
 
 **Final Decision:**
 
 PinkCurve will use Stripe as the MVP payment processor.
 
-PinkCurve owns the Seller billing model and financial records. Stripe provides payment-processing capabilities and handles sensitive payment-method information and payment execution.
+PinkCurve SHALL retain authoritative ownership of
+its Seller billing model, commercial policies,
+usage accounting, production charge accounting,
+Creative Services entitlements, invoices, financial
+records, and billing auditability.
+
+Stripe SHALL provide external payment-processing
+capabilities, including sensitive payment-method
+handling, payment execution, processor-side retry
+behavior, and refund execution.
+
+PinkCurve SHALL generate one consolidated monthly
+invoice per Seller covering applicable Discovery
+Services and Creative Production Services charges.
+
+Creative Production Services SHALL follow the
+approved per-Discovery-Media production charging
+and entitlement model without requiring immediate
+payment before production.
+
+Automatic payment of finalized consolidated monthly
+Seller invoices SHALL be processed through Stripe.
+
+Human Buyer Discovery billing SHALL follow the
+applicable Service-specific qualification, pricing,
+free monetary allowance, spending-limit, and
+financial authorization policies defined in Chapter 13.
+
+Real-Time Discovery commercial billing activation
+remains subject to PD-012.
+
+Authorized AI-agent Discovery commercial participation
+SHALL remain outside MVP scope and follow the
+independent commercial policies established in
+AG-010 through AG-017 and Chapter 13.
+
+The underlying billing and payment-processing
+architecture SHALL accommodate future commercial
+models without requiring fundamental redesign.
 
 **Decision Rationale:**
 
@@ -3375,7 +4103,30 @@ Stripe has already been configured and represents an existing investment. It is 
 
 While PinkCurve will implement its own Seller billing model and financial logic, offloading the complexity of payment-method handling, payment execution, and processor-side retry behavior to Stripe is a sensible architectural choice for MVP.
 
-Separating service-specific billing policies from payment processing also allows PinkCurve to support Offering Discovery QOV billing, Brand Recognition QBI billing, and future Real-Time Discovery billing without redesigning the payment-processing architecture.
+Separating Service-specific billing policies from
+payment processing allows PinkCurve to support
+Human Buyer Offering Discovery QOV billing,
+Brand Recognition QBI billing, Creative Production
+Services charges, and future approved Real-Time
+Discovery billing without redesigning the
+payment-processing architecture.
+
+Consolidated monthly invoicing simplifies the
+Seller financial experience while preserving
+independent Service-level charge accounting,
+financial attribution, and auditability.
+
+Separating Creative Production authorization,
+charge accounting, and entitlement establishment
+from payment execution allows Sellers to use
+authorized production capabilities without
+requiring an individual payment transaction
+for each production purchase.
+
+Architectural extensibility also allows PinkCurve
+to introduce authorized AI-agent Discovery billing
+after MVP without prematurely implementing
+post-MVP commercial capabilities.
 
 **Validation Result:**
 
@@ -3393,9 +4144,32 @@ What measurement, qualification, and billing model should PinkCurve use for Bran
 
 **Final Decision:**
 
-PinkCurve will use the **Qualified Brand Impression (QBI)** as the measurement and billing unit for Brand Recognition Discovery.
+PinkCurve will use the **Qualified Brand Impression
+(QBI)** as the measurement and billing unit for
+Brand Recognition Discovery.
 
-A QBI represents a verified presentation of approved Brand Recognition Discovery Media to a registered human Buyer that satisfies PinkCurve's applicable visibility, quality, Trust, Security, and fraud-prevention requirements.
+QBI qualification SHALL distinguish between Human
+Buyer Discovery and post-MVP authorized AI-agent
+Discovery.
+
+For Human Buyer Discovery, a QBI represents a
+verified presentation of approved Brand Recognition
+Discovery Media to a registered Human Buyer that
+satisfies PinkCurve's applicable visibility, quality,
+Trust, Security, and fraud-prevention requirements.
+
+For post-MVP authorized AI-agent Discovery, a QBI
+represents an independently qualified, observable
+visual media access by an authorized AI agent
+acting on behalf of a registered Human Buyer.
+
+An authorized AI-agent QBI SHALL NOT be represented
+as verified visual exposure to a Human Buyer.
+
+Human Buyer and authorized AI-agent QBIs SHALL
+remain separately identifiable throughout measurement,
+qualification, usage accounting, billing, and
+Seller Intelligence.
 
 A QBI does not require:
 
@@ -3407,17 +4181,35 @@ A QBI does not require:
 
 Brand Recognition measures qualified exposure to approved Discovery Media, not verified brand awareness, brand recall, or purchase intent.
 
+For Human Buyer Discovery, qualified exposure
+represents verified presentation to a Human Buyer.
+
+For authorized AI-agent Discovery, qualified
+visual access represents verified access by the
+authorized AI agent, not verified Human Buyer
+exposure.
+
+Neither measurement SHALL independently establish
+brand awareness, brand recall, purchase intent,
+or downstream commercial outcomes.
+
 ### QBI Qualification and Repeat Impressions
 
-Each independently qualified Brand Recognition presentation may generate a QBI.
+Each independently qualified Human Buyer Brand
+Recognition presentation may generate a QBI.
 
-Legitimate repeated presentations to the same registered Buyer may qualify independently, including presentations within 24 hours.
+Legitimate repeated presentations to the same
+registered Human Buyer may qualify independently,
+including presentations within 24 hours.
 
-PinkCurve SHALL NOT impose an arbitrary rolling 24-hour exclusion on legitimate repeated QBIs.
+PinkCurve SHALL NOT impose an arbitrary rolling
+24-hour exclusion on legitimate repeated Human
+Buyer QBIs.
 
 However, repeated technical events do not automatically establish new qualified impressions.
 
-The qualification process must distinguish between:
+The Human Buyer QBI qualification process must
+distinguish between:
 
 - A genuinely new qualified presentation
 - Continuous visibility during the same presentation
@@ -3432,9 +4224,54 @@ Discovery Analytics owns QBI qualification using applicable presentation, visibi
 
 The detailed qualification thresholds and event-processing rules are defined by the applicable Discovery Analytics and Brand Recognition policies.
 
+For post-MVP authorized AI-agent Discovery, each
+independently qualified visual access to approved
+Brand Recognition Discovery Media may generate
+an authorized AI-agent QBI.
+
+Qualification SHALL require:
+
+- Valid AI-agent provider authorization.
+- Valid Buyer-specific AI-agent authorization.
+- Applicable Discovery Media eligibility.
+- Applicable Seller commercial participation
+  and Service authorization.
+- Valid request admission.
+- Actual observable visual media access.
+- Applicable Trust, Security, quality, and
+  fraud-prevention requirements.
+
+Legitimate repeated authorized AI-agent visual
+accesses may qualify independently without an
+arbitrary rolling 24-hour exclusion.
+
+Metadata-only retrieval, candidate retrieval,
+technical duplicates, unauthorized activity,
+and unverified cached access SHALL NOT
+independently generate qualified AI-agent QBIs.
+
+Authorized AI-agent activity SHALL NOT be
+disqualified solely because it is automated.
+
+Discovery Analytics SHALL distinguish Human
+Buyer presentation evidence from authorized
+AI-agent visual access evidence.
+
 ### QBI Billing Integrity
 
 Each independently qualified QBI SHALL have a unique `qbi_id`.
+
+This requirement applies to both Human Buyer
+QBIs and post-MVP authorized AI-agent QBIs.
+
+QBI records SHALL preserve the applicable actor
+type and measurement provenance.
+
+Authorized AI-agent QBI records SHALL additionally
+preserve the applicable Buyer identity, AI-agent
+identity, Buyer-specific authorization reference,
+request identifier, and qualified visual access
+lineage.
 
 A single QBI may produce zero or one QBI-derived Billable Event.
 
@@ -3444,15 +4281,45 @@ Retries, duplicate event delivery, or repeated processing of the same QBI SHALL 
 
 Separate legitimate qualified presentations must retain distinct `qbi_id` values and remain independently eligible for billing.
 
-Actual Billable Event creation remains subject to:
+For Human Buyer Discovery, actual QBI-derived
+Billable Event creation remains subject to:
 
-- Approved Brand Recognition pricing policy
-- Applicable Seller Owner authorization
-- Free allowance and free-tier rules where applicable
-- Seller-controlled spending limits
-- Billing Qualification
-- Trust, Security, and fraud-prevention controls
-- Applicable financial and billing integrity requirements
+- Approved Brand Recognition pricing policy.
+- Applicable verified Seller Owner financial
+  authorization.
+- Service-specific free monetary allowance accounting.
+- Seller-controlled spending limits and applicable
+  authorized grace amounts.
+- Billing Qualification.
+- Trust, Security, and fraud-prevention controls.
+- Applicable financial and billing integrity
+  requirements.
+
+For post-MVP authorized AI-agent Discovery, actual
+QBI-derived Billable Event creation remains subject to:
+
+- Explicit Seller commercial opt-in.
+- Applicable verified Seller Owner financial
+  authorization.
+- Applicable Brand Recognition Service authorization.
+- Approved Service unit pricing.
+- Applicable uniform AI-agent discount.
+- Shared Seller-wide count-based usage allowance.
+- Regular qualified usage classification.
+- Billing Qualification.
+- Applicable Trust, Security, fraud-prevention,
+  and financial integrity requirements.
+
+Only billing-eligible regular qualified AI-agent
+QBIs may generate Billable Events.
+
+Complimentary qualified AI-agent QBIs SHALL NOT
+generate Billable Events or consume additional
+regular usage allowance units.
+
+Human Buyer monetary allowance accounting and
+authorized AI-agent count-based usage accounting
+SHALL remain financially independent.
 
 QBI qualification establishes an eligible measurement unit. It does not, by itself, guarantee that a charge will be created.
 
@@ -3460,21 +4327,82 @@ QBI qualification establishes an eligible measurement unit. It does not, by itse
 
 Brand Recognition uses a billing policy separate from Offering Discovery.
 
-Offering Discovery uses Qualified Offering Visits (QOVs), while Brand Recognition uses Qualified Brand Impressions (QBIs).
+For Human Buyer Discovery, Offering Discovery
+uses Qualified Offering Visits (QOVs), while
+Brand Recognition uses Qualified Brand
+Impressions (QBIs).
+
+For post-MVP authorized AI-agent Discovery,
+Brand Recognition uses independently qualified
+AI-agent QBIs under the applicable AI-agent
+commercial policy.
+
+Authorized AI-agent QOVs remain statistical
+measurements and SHALL NOT generate charges
+or consume regular AI-agent usage allowance units.
 
 A QBI does not become a QOV merely because the Buyer subsequently visits an Offering.
 
 Likewise, an Offering Discovery QOV does not automatically establish a QBI.
 
-Any applicable free Brand Recognition allowance, approved pricing, spending limits, and billing authorization must be enforced before QBI-derived charges are created.
+For Human Buyer Discovery, the applicable
+Brand Recognition free monetary allowance,
+approved unit pricing, Seller-controlled
+spending limits, applicable grace amounts,
+and verified Seller Owner financial
+authorization SHALL be enforced in accordance
+with Chapter 13.
+
+For post-MVP authorized AI-agent Discovery,
+Brand Recognition commercial participation
+SHALL require explicit Seller opt-in and
+applicable verified Seller Owner financial
+authorization.
+
+Authorized AI-agent Brand Recognition usage
+SHALL participate in the shared Seller-wide
+count-based usage allowance established
+in AG-010 through AG-017.
+
+Billing-eligible regular qualified AI-agent
+QBIs SHALL use the approved Brand Recognition
+unit price and applicable uniform AI-agent
+discount.
+
+Complimentary qualified AI-agent QBIs SHALL
+NOT generate Seller charges.
+
+Human Buyer and authorized AI-agent commercial
+authorization, allowance accounting, and
+charge calculation SHALL remain independent.
+
+Applicable charges from both actor types
+SHALL be separately identifiable within
+the consolidated monthly Seller invoice.
 
 Brand Recognition pricing does not purchase preferential Discovery ranking.
 
 The Brand Recognition billing model SHALL NOT automatically determine the commercial treatment of Real-Time Discovery, Community Service Discovery, or Public Announcement Discovery.
 
+Human Buyer Brand Recognition billing is
+within the MVP commercial scope.
+
+Authorized AI-agent Brand Recognition billing
+is outside MVP scope and SHALL remain subject
+to the approved post-MVP policies defined
+in AG-010 through AG-017 and Chapter 13.
+
+The MVP architecture SHALL preserve appropriate
+extensibility for future actor-specific
+measurement, usage accounting, and billing
+without requiring implementation of post-MVP
+AI-agent commercial capabilities.
+
 ### Measurement and Seller Intelligence
 
-PinkCurve should provide Sellers with meaningful, auditable Brand Recognition measurements, including where applicable:
+PinkCurve SHALL provide Sellers with meaningful,
+auditable Human Buyer Brand Recognition
+measurements, including where applicable:
 
 - Qualified Brand Impression volume
 - Independently qualified repeat impression volume
@@ -3484,7 +4412,58 @@ PinkCurve should provide Sellers with meaningful, auditable Brand Recognition me
 - Billing usage against authorized allowances and spending limits
 - Historical qualified exposure and billing records
 
-Seller Intelligence must distinguish qualified exposure from actual brand awareness, recall, consideration, or downstream commercial outcomes.
+For post-MVP authorized AI-agent Discovery,
+Seller Intelligence SHALL separately report
+applicable Brand Recognition measurements,
+including:
+
+- Qualified AI-agent QBI volume.
+- Independently qualified repeat AI-agent QBI volume.
+- Regular qualified AI-agent QBI volume.
+- Billing-eligible regular AI-agent QBI volume.
+- Complimentary qualified AI-agent QBI volume.
+- QBI-derived AI-agent Billable Event volume.
+- Invalid or rejected AI-agent access attempts.
+- Brand Recognition contribution to shared
+  Seller-wide regular usage allowance consumption.
+- Applicable estimated and reconciled
+  Brand Recognition charges.
+
+Shared Seller-wide AI-agent usage allowance
+consumption and remaining allowance SHALL
+be reported in accordance with AG-010 through
+AG-017 and Chapter 13.
+
+Human Buyer and authorized AI-agent measurements
+SHALL remain separately identifiable.
+
+Complimentary qualified AI-agent QBIs SHALL
+be reported separately without representing
+additional Seller charges or regular usage
+allowance consumption.
+
+Authorized AI-agent QBIs SHALL NOT be included
+in Human Buyer qualified exposure measurements.
+
+Seller Intelligence SHALL distinguish between:
+
+- Verified Human Buyer qualified exposure.
+- Qualified authorized AI-agent visual access.
+- Actual brand awareness, recall, or consideration.
+- Independently supported downstream commercial
+  outcomes.
+
+Qualified authorized AI-agent visual access
+SHALL NOT be represented as verified Human
+Buyer exposure.
+
+Authorized AI-agent Brand Recognition activity
+and statistics SHALL NOT influence Creative
+Studio creative recommendations, effectiveness
+evaluation, or learning-driven improvements.
+
+Creative Studio SHALL use applicable Human
+Buyer evidence for these purposes.
 
 PinkCurve SHALL NOT represent a QBI as proof that a Buyer remembered the brand, developed purchase intent, visited the Seller's website, or completed a transaction.
 
@@ -3498,19 +4477,77 @@ That decision has been superseded by the QBI-based Brand Recognition billing mod
 
 The original concern about charging Sellers for unverified or low-quality exposure remains addressed through QBI qualification, Seller authorization, spending controls, and billing integrity requirements.
 
+The subsequent approved post-MVP authorized
+AI-agent Discovery policies extend the QBI
+measurement and billing model to independently
+qualified AI-agent visual media accesses.
+
+This extension does not supersede the established
+Human Buyer QBI measurement and billing model.
+
+Human Buyer monetary allowances and authorized
+AI-agent count-based usage allowances remain
+independent under the commercial policies
+established in Chapter 13 and AG-010 through
+AG-017.
+
+Authorized AI-agent commercial implementation
+remains outside MVP scope.
+
 ### Decision Rationale
 
 Brand Recognition can create measurable Seller value through qualified exposure even when a Buyer does not intentionally visit an Offering.
 
 Requiring a Buyer click or outbound visit would incorrectly make Brand Recognition dependent on the Offering Discovery billing model.
 
-PinkCurve therefore uses a separate QBI qualification and billing model that recognizes independently qualified presentations while excluding technical duplicates, automated refreshes, and fraudulent impressions.
+PinkCurve therefore uses a separate Human Buyer
+QBI qualification and billing model that recognizes
+independently qualified presentations while
+excluding technical duplicates, automated
+refreshes, unauthorized automated traffic,
+and fraudulent impressions.
+
+For post-MVP authorized AI-agent Discovery,
+independently qualified visual media accesses
+may generate AI-agent QBIs under the applicable
+authorization, qualification, and integrity
+requirements.
+
+Authorized AI-agent activity SHALL NOT be
+considered invalid solely because it is automated.
 
 Allowing legitimate repeat impressions preserves the value of repeated brand exposure without assuming that every technical presentation event deserves a charge.
 
 The separation of QBI qualification from Billable Event creation protects Seller financial authorization and supports auditable billing.
 
+Separating Human Buyer qualified exposure from
+authorized AI-agent qualified visual access
+preserves measurement integrity and prevents
+unsupported claims of Human Buyer exposure.
+
+Separating Human Buyer and authorized AI-agent
+commercial accounting protects Seller financial
+control and supports independent evaluation
+of Seller value and economic sustainability.
+
+The distinction between regular and complimentary
+qualified AI-agent usage allows previously
+admitted requests to complete under the approved
+usage allowance policies without creating
+unauthorized Seller charges.
+
+Deferring authorized AI-agent commercial
+implementation until after MVP allows PinkCurve
+to prioritize actual Human Buyer and Seller
+feedback while preserving architectural
+extensibility.
+
 ### Implementation Requirements
+
+#### MVP — Human Buyer Brand Recognition
+
+Before paid Human Buyer Brand Recognition
+operation, PinkCurve SHALL verify:
 
 - Discovery Analytics owns QBI qualification.
 - Buyer Experience supplies presentation and visibility evidence.
@@ -3519,33 +4556,161 @@ The separation of QBI qualification from Billable Event creation protects Seller
 - QBI qualification distinguishes legitimate repeat presentations from continuous visibility and technical duplicates.
 - Billing uses `qbi_id` for idempotent QBI-derived Billable Event creation.
 - Each QBI produces no more than one QBI-derived Billable Event.
-- Billing enforces approved Brand Recognition pricing, Seller authorization, free allowances, and spending controls.
+- Billing enforces approved Brand Recognition
+  pricing, verified Seller Owner financial
+  authorization, service-specific free monetary
+  allowances, spending limits, and applicable
+  authorized grace amounts.
 - Qualification and billing records preserve traceable lineage.
 - Seller Intelligence reports qualified exposure without asserting unverified brand awareness or Seller-side outcomes.
 - QBI-based billing remains independent of QOV-based Offering Discovery billing.
 - Real-Time Discovery billing remains governed by its separately approved commercial policy.
 
+#### Post-MVP — Authorized AI-Agent Brand Recognition
+
+Future authorized AI-agent Brand Recognition
+implementation SHALL support:
+
+- Actor-specific QBI qualification.
+- AI-agent provider and Buyer-specific authorization.
+- Applicable Seller commercial participation
+  and Service authorization.
+- Qualified observable visual media access.
+- Independent qualification of legitimate
+  repeated visual accesses.
+- Unique QBI identity and request-level attribution.
+- Idempotent usage accounting and billing.
+- Shared Seller-wide count-based usage allowances.
+- Concurrency-safe request admission and
+  allowance consumption.
+- Separate regular and complimentary qualified
+  usage classification.
+- Approved Service pricing and applicable
+  uniform AI-agent discount.
+- Applicable usage notifications and allowance
+  adjustment controls.
+- Daily estimated charges and monthly
+  financial reconciliation.
+- Separately identifiable charges within
+  the consolidated monthly Seller invoice.
+- Actor-specific Seller Intelligence reporting.
+
+These capabilities SHALL comply with AG-010
+through AG-017 and Chapters 6, 7, and 13.
+
+The MVP architecture SHALL preserve appropriate
+extensibility without requiring implementation
+of these post-MVP capabilities.
+
 ### Validation Requirements
 
-Before paid Brand Recognition operation, PinkCurve should verify:
+#### Post-MVP — Authorized AI-Agent Brand Recognition
+
+Future authorized AI-agent Brand Recognition
+implementation SHALL support:
+
+- Actor-specific QBI qualification.
+- AI-agent provider and Buyer-specific authorization.
+- Applicable Seller commercial participation
+  and Service authorization.
+- Qualified observable visual media access.
+- Independent qualification of legitimate
+  repeated visual accesses.
+- Unique QBI identity and request-level attribution.
+- Idempotent usage accounting and billing.
+- Shared Seller-wide count-based usage allowances.
+- Concurrency-safe request admission and
+  allowance consumption.
+- Separate regular and complimentary qualified
+  usage classification.
+- Approved Service pricing and applicable
+  uniform AI-agent discount.
+- Applicable usage notifications and allowance
+  adjustment controls.
+- Daily estimated charges and monthly
+  financial reconciliation.
+- Separately identifiable charges within
+  the consolidated monthly Seller invoice.
+- Actor-specific Seller Intelligence reporting.
+
+These capabilities SHALL comply with AG-010
+through AG-017 and Chapters 6, 7, and 13.
+
+The MVP architecture SHALL preserve appropriate
+extensibility without requiring implementation
+of these post-MVP capabilities.
 
 - Correct QBI qualification using approved presentation and visibility criteria
 - Independent qualification of legitimate repeat presentations
 - Exclusion of continuous visibility and technical duplicates from additional QBI creation
-- Rejection of invalid, automated, or fraudulent impressions
+- Rejection of invalid impressions, automated
+  refreshes, unauthorized automated traffic,
+  and fraudulent impressions
 - Unique `qbi_id` assignment
 - Idempotent Billable Event creation
 - Correct enforcement of Seller authorization
-- Correct application of free allowances and spending limits
+- Correct application of service-specific free
+  monetary allowances, spending limits, and
+  applicable authorized grace amounts
 - Accurate billing records and audit lineage
 - Consistency between Discovery Analytics, Billing, and Seller Intelligence
 - Accurate Seller-facing descriptions of qualified exposure
 
+#### Post-MVP — Authorized AI-Agent Brand Recognition
+
+Before commercial activation of authorized
+AI-agent Brand Recognition, PinkCurve SHALL
+validate:
+
+- Correct provider and Buyer-specific authorization.
+- Correct Seller commercial opt-in and applicable
+  verified Seller Owner financial authorization.
+- Correct qualification of observable visual
+  media accesses.
+- Independent qualification of legitimate
+  repeated visual accesses.
+- Exclusion of metadata-only retrieval,
+  technical duplicates, unauthorized activity,
+  and unverified cached accesses.
+- Accurate actor-specific QBI attribution.
+- Idempotent usage accounting and billing.
+- Correct shared allowance consumption.
+- Concurrency-safe request admission.
+- Correct regular and complimentary usage
+  classification.
+- Correct allowance adjustments and notifications.
+- Prevention of charges for complimentary usage.
+- Correct Service pricing and AI-agent discount.
+- Accurate daily estimates and monthly reconciliation.
+- Accurate consolidated invoice attribution.
+- Financial independence between Human Buyer
+  and authorized AI-agent Discovery.
+- Accurate Seller Intelligence reporting without
+  unsupported claims of Human Buyer exposure.
+- Exclusion of AI-agent activity from Creative
+  Studio effectiveness evaluation and
+  learning-driven improvements.
+
+Post-MVP authorized AI-agent implementation
+and operational validation SHALL NOT constitute
+MVP, Alpha, or Beta release prerequisites.
+
 **Decision Needed By:**
 
-Decided for the current MVP business model.
+Human Buyer Brand Recognition billing is decided
+for the current MVP business model.
 
-Implementation and validation must be completed before paid Brand Recognition operation.
+Applicable Human Buyer implementation and
+validation SHALL be completed before paid
+Human Buyer Brand Recognition operation.
+
+Authorized AI-agent Brand Recognition policies
+are established for post-MVP implementation.
+
+Applicable authorized AI-agent implementation
+and validation SHALL be completed before
+commercial activation of authorized AI-agent
+Brand Recognition.
 
 **Decision Owner:**
 
@@ -3553,6 +4718,7 @@ Business / Product
 
 **Affected Chapters:**
 
+- 05-creative-studio.md
 - 06-discovery-engine.md
 - 07-discovery-analytics.md
 - 09-seller-intelligence.md
@@ -3563,11 +4729,55 @@ Business / Product
 
 **Final Decision:**
 
-Brand Recognition uses independently qualified QBIs as its measurement and billing unit under the approved, Seller-authorized Brand Recognition pricing model defined in Chapter 13.
+Brand Recognition uses independently qualified
+QBIs as its measurement and billing unit under
+the approved actor-specific commercial policies
+defined in Chapter 13.
 
-Legitimate repeat QBIs remain independently eligible for billing without a rolling 24-hour exclusion.
+Human Buyer QBIs represent verified qualified
+presentations of approved Brand Recognition
+Discovery Media to registered Human Buyers.
 
-Each QBI is uniquely identified by `qbi_id`, and QBI-derived Billable Event creation is idempotent.
+Legitimate repeat Human Buyer QBIs remain
+independently eligible for billing without
+a rolling 24-hour exclusion.
+
+Post-MVP authorized AI-agent QBIs represent
+independently qualified observable visual
+media accesses, not verified Human Buyer
+exposure.
+
+Legitimate repeat authorized AI-agent QBIs
+may qualify independently under the applicable
+authorization, qualification, and integrity
+requirements.
+
+Each QBI SHALL be uniquely identified by
+`qbi_id`, and QBI-derived Billable Event
+creation SHALL be idempotent.
+
+Human Buyer monetary allowances and authorized
+AI-agent count-based usage allowances SHALL
+remain financially independent.
+
+Only billing-eligible regular qualified
+AI-agent QBIs may generate Seller charges.
+
+Complimentary qualified AI-agent QBIs SHALL
+NOT generate Seller charges or consume
+additional regular usage allowance units.
+
+Applicable Human Buyer and authorized AI-agent
+Brand Recognition charges SHALL remain
+separately identifiable within the consolidated
+monthly Seller invoice.
+
+Human Buyer Brand Recognition billing is
+within MVP scope.
+
+Authorized AI-agent Brand Recognition billing
+remains outside MVP scope and SHALL comply
+with AG-010 through AG-017 and Chapter 13.
 
 **Validation Result:**
 
@@ -3575,50 +4785,32 @@ TBD
 
 ---
 
-## BD-005: Cold-Start Strategy and Initial Acquisition Budget
-
-**Status:** Open
-
-**Question:** How should PinkCurve obtain enough initial Sellers, Offerings, and Buyers to create a useful discovery ecosystem without unsustainable acquisition spending?
-
-**Why This Matters:**
-
-PinkCurve faces a two-sided cold-start problem.
-
-Without enough worthwhile Offerings, Buyers may not return.
-
-Without enough Buyers, Sellers may not see sufficient value.
-
-Awareness of PinkCurve itself must also be created.
-
-**Work Required:**
-
-- Define initial U.S. launch geography and geographic concentration
-- Define initial Offering categories
-- Identify early Seller segments
-- Define Seller recruitment strategy
-- Define Buyer acquisition strategy
-- Estimate advertising requirements
-- Explore referrals and partnerships
-- Determine Alpha and Beta acquisition budgets
-- Measure acquisition economics
-
-**Evidence Required:**
-
-- Seller acquisition cost
-- Buyer acquisition cost
-- Buyer return behavior
-- Seller activation
-- Offering density
-- Discovery quality
-- Qualified Offering Visit (QOV) volume for Offering Discovery, Qualified Brand Impression (QBI) volume for Brand Recognition, and Qualified Real-Time Impression (QRI) volume for Real-Time Discovery, where each classification is included in Alpha
-- Retention
-
 **Decision Needed By:**
 
-Initial strategy must be defined before external Alpha recruitment.
+The initial Seller recruitment strategy, Human
+Buyer acquisition strategy, and applicable
+Alpha acquisition budget SHALL be established
+before external Alpha recruitment.
 
-Larger acquisition-budget decisions should follow Alpha evidence.
+Alpha SHALL prioritize validation of PinkCurve's
+approach to discovery through actual Human
+Buyer and Seller participation.
+
+Beta acquisition strategy and budget decisions
+SHALL incorporate applicable Alpha evidence.
+
+Beta SHALL validate applicable product,
+commercial, operational, and scalability
+requirements before the public MVP launch.
+
+Public MVP launch readiness SHALL be determined
+using the applicable Alpha and Beta validation
+requirements established in Chapter 19.
+
+Larger acquisition commitments SHALL be supported
+by demonstrated discovery quality, Buyer retention,
+Seller participation, Seller value, and sustainable
+acquisition economics.
 
 **Decision Owner:**
 
@@ -3634,6 +4826,286 @@ Business / Product
 **Final Decision:** TBD
 
 **Decision Rationale:** TBD
+
+**Validation Result:** TBD
+
+---
+
+## BD-005: Cold-Start Strategy and Initial Acquisition Budget
+
+**Status:** Open
+
+**Question:**
+
+How should PinkCurve obtain enough initial Sellers,
+Offerings, Discovery Media, and Human Buyers to
+create a useful discovery ecosystem without
+unsustainable acquisition spending?
+
+**Why This Matters:**
+
+PinkCurve faces a two-sided cold-start problem.
+
+Without enough worthwhile Offerings and Discovery
+Media, Buyers may not return.
+
+Without enough Buyers, Sellers may not see
+sufficient value.
+
+Awareness of PinkCurve itself must also be created.
+
+**Cold-Start Strategic Principles:**
+
+PinkCurve should prioritize establishing a useful
+and worthwhile discovery experience before
+committing to large-scale Buyer acquisition.
+
+Initial Seller recruitment and Buyer acquisition
+should be coordinated to establish sufficient
+Discovery Media availability and meaningful
+Human Buyer activity within selected launch markets.
+
+Initial acquisition efforts should prioritize:
+
+- Worthwhile and relevant Discovery Media.
+- Sufficient local discovery density where applicable.
+- Meaningful diversity of discovery opportunities.
+- Active Seller participation.
+- Actual Human Buyer discovery behavior.
+- Buyer and Seller feedback.
+- Buyer return behavior and Seller retention.
+- Sustainable acquisition economics.
+
+Alpha should prioritize product learning and
+validation rather than maximizing registration
+volume or short-term revenue.
+
+Acquisition spending should increase progressively
+based on demonstrated discovery quality, Buyer
+retention, Seller participation, and Seller value.
+
+Post-MVP authorized AI-agent Discovery SHALL NOT
+be treated as a prerequisite for resolving the
+MVP cold-start problem.
+
+The United States is the initial geographic
+market for PinkCurve.
+
+The initial launch SHALL focus on the following
+Discovery Services:
+
+- Offering Discovery.
+- Real-Time Discovery.
+- Brand Recognition Discovery.
+
+Creative Studio SHALL support initial Seller
+participation through free creative preparation
+services and paid visual poster production.
+
+Creative Studio production feature activation
+SHALL be free of charge.
+
+Sellers may also provide their own or externally
+produced Discovery Media, subject to applicable
+approval and eligibility requirements.
+
+PinkCurve-produced video production remains
+outside MVP scope.
+
+Initial Seller recruitment and Buyer acquisition
+strategies SHALL support these initial services.
+
+Real-Time Discovery commercial pricing and
+billing activation remain subject to PD-012.
+
+Specific geographic concentration of initial
+Seller recruitment and Buyer acquisition within
+the United States remains open.
+
+Initial Offering categories, Seller recruitment
+methods, Buyer acquisition channels, and
+acquisition budgets remain open pending further
+planning and validation.
+
+**Work Required:**
+
+- Define initial geographic concentration within
+  the United States.
+- Define initial Offering categories and
+  representative discovery opportunities.
+- Identify early Seller segments for Offering
+  Discovery, Real-Time Discovery, and Brand
+  Recognition Discovery.
+- Define Seller recruitment and onboarding
+  strategies.
+- Evaluate whether Creative Studio reduces
+  Discovery Media preparation effort and
+  Seller participation barriers.
+- Define Human Buyer acquisition strategies.
+- Establish sufficient Discovery Media
+  availability, relevance, quality, and diversity.
+- Evaluate advertising requirements.
+- Explore referrals and partnerships.
+- Establish mechanisms for obtaining actual
+  Buyer and Seller feedback.
+- Determine Alpha and Beta acquisition budgets.
+- Define evidence requirements for progressively
+  increasing acquisition spending.
+- Evaluate Buyer and Seller acquisition economics.
+- Align acquisition activities with applicable
+  Alpha and Beta validation objectives.
+
+**Evidence Required:**
+
+- Seller acquisition cost.
+- Human Buyer acquisition cost.
+- Buyer activation and return behavior.
+- Seller activation and continued participation.
+- Offering and Discovery Media density.
+- Discovery Media availability, diversity,
+  relevance, and quality.
+- Creative Studio adoption.
+- Visual poster production usage.
+- Seller Discovery Media preparation effort.
+- Qualified Human Buyer Offering Visits (QOVs).
+- Qualified Human Buyer Brand Impressions (QBIs).
+- Qualified Human Buyer Real-Time Impressions (QRIs).
+- Actual Buyer and Seller feedback.
+- Buyer and Seller retention.
+- Seller-perceived value.
+- Acquisition economics by acquisition channel
+  and geographic concentration where applicable.
+
+Service-specific evidence SHALL be collected
+where the applicable service is included in
+the relevant Alpha or Beta validation scope.
+
+QRI measurement and evaluation SHALL remain
+independent of commercial billing activation
+under PD-012.
+
+Authorized AI-agent activity SHALL NOT substitute
+for actual Human Buyer evidence when evaluating
+the MVP cold-start strategy.
+
+**Decision Needed By:**
+
+The initial Seller recruitment strategy, Human
+Buyer acquisition strategy, and applicable
+Alpha acquisition budget SHALL be established
+before external Alpha recruitment.
+
+Alpha SHALL prioritize validation of PinkCurve's
+approach to discovery through actual Human
+Buyer and Seller participation.
+
+Beta acquisition strategy and budget decisions
+SHALL incorporate applicable Alpha evidence.
+
+Beta SHALL validate applicable product,
+commercial, operational, and scalability
+requirements before the public MVP launch.
+
+Public MVP launch readiness SHALL be determined
+using the applicable Alpha and Beta validation
+requirements established in Chapter 19.
+
+Larger acquisition commitments SHALL be supported
+by demonstrated discovery quality, Buyer retention,
+Seller participation, Seller value, and sustainable
+acquisition economics.
+
+**Decision Owner:**
+
+Business / Product
+
+**Affected Chapters:**
+
+- 13-business-model.md
+- 14-success-metrics.md
+- 15-product-roadmap.md
+- 16-competitive-positioning.md
+
+**Final Decision:**
+
+The following initial launch decisions have
+been established:
+
+- Initial geographic market: United States.
+- Offering Discovery.
+- Real-Time Discovery.
+- Brand Recognition Discovery.
+- Creative Studio with free creative preparation
+  and paid visual poster production.
+
+Real-Time Discovery commercial pricing and
+billing activation remain subject to PD-012.
+
+PinkCurve SHALL conduct Alpha and Beta validation
+before the public MVP launch.
+
+Initial acquisition efforts SHALL prioritize
+establishing worthwhile discovery experiences
+and obtaining actual Human Buyer and Seller
+feedback.
+
+Alpha and Beta acquisition activities SHALL
+support their respective validation objectives.
+
+The following decisions remain open:
+
+- Geographic concentration within the United States.
+- Initial Offering categories.
+- Initial Seller segments.
+- Seller recruitment and onboarding strategies.
+- Human Buyer acquisition strategies.
+- Advertising, referral, and partnership strategies.
+- Alpha and Beta acquisition budgets.
+- Criteria for progressive acquisition expansion.
+
+The overall cold-start strategy remains open
+pending further planning and validation.
+
+Detailed Alpha and Beta scope, success criteria,
+and release readiness requirements SHALL be
+established under the Alpha and Beta Validation
+Decisions in Chapter 19.
+
+**Decision Rationale:**
+
+PinkCurve must establish sufficient worthwhile
+Discovery Media and meaningful Human Buyer
+participation to create a sustainable
+two-sided discovery ecosystem.
+
+Offering Discovery, Real-Time Discovery, and
+Brand Recognition Discovery provide complementary
+discovery opportunities.
+
+Creative Studio can potentially reduce Seller
+participation barriers by facilitating visual
+Discovery Media preparation and poster production.
+
+The effectiveness of these services in resolving
+the cold-start problem must be evaluated through
+actual Buyer and Seller experience.
+
+Alpha should prioritize product learning and
+validation rather than maximizing registration
+volume or short-term revenue.
+
+Beta should build upon Alpha evidence and
+validate PinkCurve's readiness for public
+MVP operation.
+
+Progression from Alpha to Beta and from Beta
+to the public MVP launch should be supported
+by applicable validation evidence rather than
+scheduled dates alone.
+
+Progressive acquisition spending based on
+observed evidence reduces the risk of premature
+large-scale acquisition investment.
 
 **Validation Result:** TBD
 
@@ -5577,6 +7049,8 @@ Resolved, implemented, and validated decisions should remain traceable.
 | ID | Decision | Outcome | Status / Date | Permanent Record |
 |----|----------|---------|---------------|------------------|
 | TD-000 | Separate Blueprint repository | Separate repository adopted | Completed | [ADR-0001](../decisions/ADR-0001-separate-blueprint-repository.md) |
+| BD-003 | Creative Production advance payment | Successful payment required before paid production | Superseded in part / 2026-12-13 | Superseded by the revised BD-003 Creative Studio commercial policy |
+| BD-003 | Creative Production consolidated monthly billing | Free feature activation, Seller Owner financial authorization, per-item price acceptance, production charge recording, and entitlement establishment before production; settlement through consolidated monthly Seller invoicing | Decided / 2026-12-13 | [Chapter 5](05-creative-studio.md), [Chapter 13](13-business-model.md), BD-003 |
 
 Additional decisions should be added as they are completed.
 
@@ -5588,6 +7062,8 @@ The Decision History should distinguish between:
 - Decided: The decision has been formally approved.
 - Implemented: The decision has been reflected in the relevant system or process.
 - Validated: Implementation evidence supports the decision.
+- Superseded: A subsequent approved decision has replaced all or
+  part of the previous decision.
 
 A decision should not be marked Implemented or Validated solely
 because its policy has been documented.
