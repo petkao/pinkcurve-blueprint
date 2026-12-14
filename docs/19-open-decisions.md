@@ -2388,131 +2388,28 @@ worthwhile Offerings.
 Allowing delegated agents in the future would not by itself change
 PinkCurve into an autonomous purchasing or transaction platform.
 
-**Approved Architectural Decision — AG-018: Structured AI-Agent Discovery API**
+**Approved Architectural Decision:**
 
-**Status:** Decided
+The authoritative architectural decision for
+post-MVP authorized external AI-agent Discovery
+is established in
+[AG-018: Structured AI-Agent Discovery API](#ag-018-structured-ai-agent-discovery-api).
 
-**Scope:** Post-MVP
+AG-018 establishes:
 
-PinkCurve will provide secure, authenticated, structured Discovery APIs for authorized external AI agents acting on behalf of registered Buyers.
+- Secure, authenticated, structured Discovery APIs.
+- Two-level AI-agent authorization.
+- Buyer-specific authorization and revocation.
+- Structured Discovery request requirements.
+- Two-stage metadata and visual-media retrieval.
+- Proactive Discovery within valid Buyer authorization.
+- Security, privacy, and data-access boundaries.
+- Actor-specific Discovery attribution.
 
-**Core Principles:**
+AG-018 remains outside MVP implementation scope.
 
-- External AI agents are responsible for interpreting Human Buyer requests and converting them into structured discovery attributes.
-- PinkCurve's external AI-Agent Discovery API accepts structured discovery requests only.
-- PinkCurve will not accept free-form natural-language discovery inquiries or provide conversational LLM services through this API.
-- Structured discovery attributes must remain flexible and extensible, consistent with PinkCurve's Adaptive Metadata Navigation principles.
-- PinkCurve's Discovery Engine remains responsible for candidate retrieval, filtering, ranking, and discovery eligibility.
-- Discovery follows a two-stage approach: compact structured metadata retrieval, followed by authorized retrieval of selected visual Discovery Media.
-- Discovery Media remains visual-first: images and videos, not text-only listings.
-- Metadata-only retrieval is not billable. Qualified visual-media access may be billable according to approved AI-agent discovery policies.
-- Every request must satisfy applicable agent authentication, Buyer consent, authorization scope, Seller eligibility, Trust, privacy, and abuse-prevention requirements.
-- Agent activity must remain distinguishable from direct Human Buyer activity for analytics, learning, and billing.
-- PinkCurve will not grant external agents direct access to internal databases, Learning Engine models, or unrestricted Buyer Intelligence.
-
-**Two-Level AI-Agent Authorization:**
-
-PinkCurve requires two distinct levels of authorization before an external AI agent may perform Discovery on behalf of a registered Buyer.
-
-**Level 1 — External AI-Agent Provider Approval**
-
-- PinkCurve must approve and register each external AI-agent provider before permitting access to the AI-Agent Discovery API.
-- Provider approval establishes the provider's eligibility to integrate with PinkCurve.
-- Provider approval does not grant access to individual Buyer accounts or Buyer Discovery Profiles.
-
-**Level 2 — Buyer-Specific Agent Authorization**
-
-- Each registered Buyer must explicitly authorize each external AI agent to represent them within PinkCurve.
-- Authorization granted to an agent outside PinkCurve does not automatically establish PinkCurve authorization.
-- Authorization must identify the registered Buyer, authorized agent, permitted capabilities, and validity period.
-- Buyers may grant authorization for a fixed period or until revoked.
-- Buyers must be able to revoke authorization.
-- An agent may perform proactive Discovery without a new Buyer request only while valid authorization permits it.
-
-**Authorization Enforcement:**
-
-- Every AI-Agent API request must authenticate the agent and validate the represented Buyer's authorization.
-- An agent cannot obtain access merely by supplying a Buyer ID.
-- Each discovery request must operate within one represented Buyer's authorization context.
-- PinkCurve must prevent unauthorized access and information leakage between Buyers.
-- Authorization does not bypass Seller eligibility, Trust, security, privacy, or AI-agent usage-allowance requirements.
-
-**Core Security Principle:**
-
-Approval of an AI-agent provider and authorization to represent a particular Buyer are separate permissions. Both must be valid before PinkCurve permits delegated Discovery.
-
-**Security Rationale:**
-
-Structured APIs reduce the external attack surface by limiting requests to validated data and explicitly authorized operations.
-
-They also support deterministic validation, access control, rate limiting, request attribution, monitoring, and billing integrity.
-
-Structured requests do not eliminate security risks. PinkCurve must continue to enforce authentication, authorization, input validation, resource limits, fraud detection, and operational security controls.
-
-**Implementation Direction:**
-
-The initial implementation should use a defined structured API contract. The exact endpoints, schemas, authentication mechanisms, and protocols will be determined during System Design.
-
-An MCP-compatible interface may be evaluated later but must preserve the same authorization and security boundaries.
-
-**Affected Chapters:**
-
-- Chapter 3 — Product Architecture
-- Chapter 6 — Discovery Engine
-- Chapter 7 — Discovery Analytics
-- Chapter 8 — Learning Engine
-- Chapter 10 — AI Platform
-- Chapter 11 — Data Architecture
-- Chapter 12 — Security, Privacy, and Trust
-- Chapter 13 — Business Model
-
-**Validation Result:** Pending post-MVP implementation and testing.
-
-**Post-MVP Authorized AI-Agent Discovery Flow:**
-
-```text
-PinkCurve approves external AI-agent provider
-                    ↓
-Registered Buyer authorizes that specific agent
-                    ↓
-External AI agent acts within authorization scope
-                    ↓
-Agent constructs structured discovery attributes
-                    ↓
-PinkCurve Secure AI-Agent Discovery API
-                    ↓
-Authenticate agent and validate Buyer authorization
-                    ↓
-Discovery Engine retrieves and ranks candidates
-                    ↓
-PinkCurve returns structured candidate metadata
-                    ↓
-AI agent selects relevant candidates
-                    ↓
-Agent requests selected visual Discovery Media
-                    ↓
-PinkCurve validates Seller eligibility,
-authorization, usage allowance, and media access
-                    ↓
-PinkCurve returns authorized images / videos
-                    ↓
-AI agent may recommend media to represented Buyer
-                    ↓
-Buyer may visit Seller destination
-```
-
-**Discovery Flow Principles:**
-
-- The external AI agent handles natural-language interaction with the Human Buyer.
-- PinkCurve accepts structured discovery attributes, not conversational inquiries.
-- PinkCurve controls discovery eligibility, ranking, authorization, and visual-media access.
-- Metadata retrieval and visual-media access are separate API operations.
-- Visual-media access must follow applicable Seller opt-in, usage allowance, and billing policies.
-- Agent retrieval does not establish that the Human Buyer viewed the media.
-- The Human Buyer remains the beneficiary of Discovery.
-- PinkCurve does not conduct purchases or transactions on behalf of the Buyer.
-
-Authorized agents may also initiate discovery proactively within the scope of valid Buyer authorization, without a new Buyer request for every discovery operation.
+Applicable commercial and operational policies
+are established in AG-010 through AG-017.
 
 **Established AI-Agent Discovery Policies:**
 
@@ -5111,6 +5008,2443 @@ large-scale acquisition investment.
 
 ---
 
+# Authorized AI-Agent Discovery Decisions
+
+## Overview
+
+This section records the architectural, commercial,
+usage management, and operational decisions governing
+post-MVP authorized AI-agent Discovery.
+
+The AG decision identifier prefix represents
+AI-Agent Discovery decisions.
+
+Authorized AI-agent Discovery remains outside the
+scope of Alpha, Beta, and the public MVP launch.
+
+PinkCurve SHALL preserve architectural extensibility
+for future authorized AI-agent Discovery without
+introducing unnecessary MVP implementation complexity.
+
+Authorized AI-agent Discovery SHALL operate under
+explicit authorization, applicable Seller participation
+requirements, trust and security controls, and
+actor-specific measurement and commercial policies.
+
+Human Buyer Discovery and authorized AI-agent
+Discovery SHALL remain distinguishable in measurement,
+analytics, usage accounting, commercial authorization,
+and billing.
+
+## Decision Scope and Governance
+
+The decisions recorded in this section establish
+approved policies for future authorized AI-agent
+Discovery.
+
+Approval of a decision does not establish that its
+implementation, operational validation, or commercial
+activation has been completed.
+
+Applicable implementation, validation, security,
+privacy, financial authorization, and operational
+readiness requirements SHALL be satisfied before
+authorized AI-agent Discovery is commercially activated.
+
+These decisions SHALL be interpreted consistently
+with the applicable policies established in:
+
+- Chapter 6 — Discovery Engine.
+- Chapter 7 — Discovery Analytics.
+- Chapter 12 — Security, Privacy, and Trust.
+- Chapter 13 — Business Model.
+- PD-010 — Delegated Buyer Agent Access.
+- PD-012 — Real-Time Discovery Pricing Model.
+
+## Decision Responsibilities
+
+AG-010 through AG-017 establish the approved
+commercial, usage management, and operational
+policies for authorized AI-agent Discovery.
+
+AG-018 establishes the approved structured
+AI-agent Discovery API architecture, two-level
+authorization requirements, and applicable
+security and data-access boundaries.
+
+AG-018 also establishes the two-stage metadata
+and visual-media retrieval approach and permits
+proactive Discovery within valid Buyer authorization.
+
+PD-010 establishes the overarching product
+direction for Delegated Buyer Agent Access.
+
+The authoritative AG-010 through AG-018 decision
+records are maintained within this section.
+
+Real-Time Discovery commercial pricing and billing
+activation remain subject to approval under PD-012.
+
+---
+
+## AG-010: Shared Seller-Wide AI-Agent Usage Allowance
+
+**Status:** Decided
+
+**Scope:** Post-MVP authorized AI-agent Discovery.
+
+**Question:**
+
+How should PinkCurve manage Seller-authorized
+AI-agent Discovery usage across eligible
+Discovery Services?
+
+**Why This Matters:**
+
+Authorized AI-agent Discovery introduces a
+different usage pattern from Human Buyer
+Discovery.
+
+Sellers require a simple and understandable
+mechanism for controlling authorized AI-agent
+Discovery usage across eligible services.
+
+PinkCurve must also preserve service-specific
+measurement, pricing, billing attribution,
+and financial accountability.
+
+**Final Decision:**
+
+A Seller explicitly opting into paid authorized
+AI-agent Discovery SHALL configure one shared
+Seller-wide count-based usage allowance across
+eligible and authorized Discovery Services.
+
+The shared allowance SHALL apply to independently
+qualified AI-agent visual-media accesses
+associated with:
+
+- Offering Discovery — QOI.
+- Brand Recognition Discovery — QBI.
+- Real-Time Discovery — QRI.
+
+Each regular qualified AI-agent visual-media
+access SHALL consume one usage allowance unit,
+regardless of the applicable Discovery Service.
+
+Regular usage allowance consumption SHALL remain
+distinct from commercial Billing Qualification.
+
+Real-Time Discovery commercial pricing and
+billing activation remain subject to PD-012.
+
+The following SHALL NOT consume regular
+AI-agent usage allowance units:
+
+- Metadata-only retrieval.
+- Candidate selection without qualified
+  visual-media access.
+- Technical retries.
+- Duplicate delivery events.
+- Invalid or unauthorized accesses.
+- Unverified cached-media presentations.
+- Complimentary qualified AI-agent accesses
+  permitted under AG-016 and AG-017.
+- AI-agent Qualified Offering Visits.
+- AI-agent Real-Time Discovery destination visits.
+
+Usage allowance consumption SHALL be enforced
+atomically and SHALL remain concurrency-safe.
+
+PinkCurve SHALL preserve service-specific
+measurement, attribution, qualification,
+usage accounting, pricing, and audit evidence.
+
+Human Buyer monetary allowances, spending
+controls, and applicable monetary grace
+policies SHALL remain independent of the
+authorized AI-agent usage allowance.
+
+Exhaustion of the authorized AI-agent usage
+allowance SHALL NOT independently suspend
+eligible Human Buyer Discovery.
+
+The applicable allowance period, estimated
+charges, allowance adjustments, notifications,
+complimentary usage, and request admission
+policies SHALL comply with AG-011 through
+AG-017.
+
+**Decision Rationale:**
+
+A shared Seller-wide allowance simplifies
+Seller configuration and usage management
+across eligible Discovery Services.
+
+Count-based usage control provides a consistent
+measurement unit without requiring separate
+allowances for each Discovery Service.
+
+Service-specific attribution preserves
+commercial pricing flexibility, billing
+integrity, and financial transparency.
+
+Separating Human Buyer and authorized AI-agent
+usage policies preserves the established
+MVP Human Buyer commercial model.
+
+**Work Required:**
+
+- Implement Seller opt-in and applicable
+  financial authorization controls.
+- Implement shared Seller-wide allowance
+  configuration.
+- Implement atomic usage accounting.
+- Implement actor-specific and service-specific
+  measurement and attribution.
+- Implement technical retry and duplicate
+  suppression.
+- Implement regular and complimentary usage
+  classification.
+- Preserve independent Human Buyer monetary
+  allowance and spending controls.
+- Integrate applicable policies established
+  in AG-011 through AG-017.
+- Implement Seller usage visibility and
+  auditable usage records.
+
+**Evidence Required:**
+
+- Correct shared allowance consumption across
+  eligible Discovery Services.
+- Correct service-specific attribution.
+- Correct concurrent usage accounting.
+- No duplicate allowance consumption.
+- No allowance consumption for metadata-only
+  retrieval.
+- No allowance consumption for invalid or
+  unauthorized accesses.
+- Correct regular and complimentary usage
+  classification.
+- Correct separation of usage accounting
+  and Billing Qualification.
+- Correct independence from Human Buyer
+  monetary allowances and spending controls.
+- Accurate Seller usage visibility and
+  audit records.
+
+**Decision Needed By:**
+
+Policy established.
+
+Applicable implementation and validation
+SHALL be completed before post-MVP authorized
+AI-agent Discovery commercial activation.
+
+This implementation SHALL NOT be a prerequisite
+for Alpha, Beta, or the public MVP launch.
+
+**Decision Owner:**
+
+Product / Business Model / Discovery Engine /
+Discovery Analytics / Finance
+
+**Affected Chapters:**
+
+- 06-discovery-engine.md
+- 07-discovery-analytics.md
+- 11-data-architecture.md
+- 12-security-privacy-and-trust.md
+- 13-business-model.md
+
+**Related Decisions:**
+
+- PD-010
+- PD-012
+- AG-011 through AG-018
+
+**Validation Result:** TBD
+
+---
+
+## AG-011: AI-Agent Usage Allowance Period
+
+**Status:** Decided
+
+**Scope:** Post-MVP authorized AI-agent Discovery.
+
+**Question:**
+
+How should PinkCurve define and manage the
+applicable usage allowance period for
+Seller-authorized AI-agent Discovery?
+
+**Why This Matters:**
+
+Different Sellers may have different business
+objectives, operating schedules, and Discovery
+campaign requirements.
+
+Sellers require flexibility in determining
+the period over which their authorized
+AI-agent usage allowance applies.
+
+PinkCurve must also ensure predictable
+allowance boundaries, accurate usage accounting,
+and reliable financial reconciliation.
+
+**Final Decision:**
+
+A participating Seller SHALL select one of
+the following AI-agent usage allowance periods:
+
+- Daily.
+- Monthly.
+- Campaign-based.
+
+Only one shared AI-agent usage allowance
+configuration SHALL be active per Seller
+at any given time.
+
+The applicable usage allowance SHALL be
+shared across eligible and authorized
+Discovery Services under AG-010.
+
+Daily and monthly usage allowances SHALL
+reset at their applicable period boundaries.
+
+Campaign-based usage allowances SHALL have
+explicit start and end boundaries.
+
+A new campaign allowance period SHALL be
+established explicitly rather than through
+an automatic reset of an expired campaign.
+
+The applicable time zone, period boundaries,
+and reset behavior SHALL be defined and
+communicated clearly to the Seller.
+
+Regular usage consumption SHALL NOT reset
+merely because:
+
+- The Seller increases or decreases the
+  configured allowance.
+- Authorized AI-agent Discovery is paused.
+- Authorized AI-agent Discovery is resumed.
+- Authorized AI-agent Discovery is stopped
+  and subsequently reactivated within the
+  same applicable allowance period.
+
+Allowance adjustments SHALL comply with
+AG-014.
+
+Usage allowance exhaustion and previously
+admitted request completion SHALL comply
+with AG-016 and AG-017.
+
+The selected AI-agent usage allowance period
+SHALL remain independent of the monthly
+Seller financial billing period.
+
+Applicable AI-agent charges SHALL be
+reconciled through the consolidated monthly
+Seller invoice regardless of the selected
+usage allowance period.
+
+Historical allowance configurations,
+applicable period boundaries, usage records,
+and financial attribution SHALL remain
+auditable.
+
+Human Buyer monetary allowances and spending
+controls SHALL remain independent of the
+authorized AI-agent usage allowance period.
+
+**Decision Rationale:**
+
+Daily, monthly, and campaign-based allowance
+periods provide flexibility for different
+Seller business requirements.
+
+Maintaining only one active configuration
+per Seller simplifies usage management,
+enforcement, and Seller visibility.
+
+Explicit period boundaries prevent unintended
+usage resets and preserve reliable usage
+accounting.
+
+Separating the usage allowance period from
+the financial billing period preserves
+consistent monthly financial reconciliation
+and consolidated Seller invoicing.
+
+**Work Required:**
+
+- Implement daily allowance periods.
+- Implement monthly allowance periods.
+- Implement campaign-based allowance periods.
+- Enforce one active allowance configuration
+  per Seller.
+- Define applicable time-zone behavior.
+- Define period start and end boundaries.
+- Implement reliable allowance reset behavior.
+- Define campaign expiration and subsequent
+  campaign activation behavior.
+- Define period transition behavior for
+  previously admitted requests.
+- Prevent unauthorized or unintended
+  allowance resets.
+- Integrate mid-period allowance adjustments
+  under AG-014.
+- Preserve historical allowance configurations
+  and usage attribution.
+- Implement Seller visibility of applicable
+  allowance periods and boundaries.
+- Integrate monthly financial reconciliation
+  independently of allowance period selection.
+
+**Evidence Required:**
+
+- Correct daily allowance period behavior.
+- Correct monthly allowance period behavior.
+- Correct campaign-based allowance behavior.
+- Enforcement of one active configuration
+  per Seller.
+- Correct time-zone and period boundary
+  handling.
+- Correct allowance reset behavior.
+- No unintended resets following allowance
+  adjustments, pauses, or reactivation.
+- Correct handling of previously admitted
+  requests across applicable period boundaries.
+- Accurate historical usage attribution.
+- Accurate Seller visibility of applicable
+  allowance periods.
+- Correct monthly financial reconciliation
+  across different usage allowance periods.
+
+**Decision Needed By:**
+
+Policy established.
+
+Applicable implementation and validation
+SHALL be completed before post-MVP authorized
+AI-agent Discovery commercial activation.
+
+This implementation SHALL NOT be a prerequisite
+for Alpha, Beta, or the public MVP launch.
+
+**Decision Owner:**
+
+Product / Business Model / Discovery Engine /
+Discovery Analytics / Finance
+
+**Affected Chapters:**
+
+- 06-discovery-engine.md
+- 07-discovery-analytics.md
+- 11-data-architecture.md
+- 13-business-model.md
+
+**Related Decisions:**
+
+- AG-010
+- AG-012
+- AG-013
+- AG-014
+- AG-015
+- AG-016
+- AG-017
+
+**Validation Result:** TBD
+
+---
+
+## AG-012: Estimated Charges and Final Reconciliation
+
+**Status:** Decided
+
+**Scope:** Post-MVP authorized AI-agent Discovery.
+
+**Question:**
+
+How should PinkCurve calculate, communicate,
+and reconcile Seller charges for authorized
+AI-agent Discovery under a shared count-based
+usage allowance?
+
+**Why This Matters:**
+
+Authorized AI-agent Discovery uses a shared
+Seller-wide usage allowance across eligible
+Discovery Services.
+
+Different Discovery Services may have different
+applicable unit prices.
+
+Consequently, the configured usage allowance
+does not directly establish a fixed maximum
+monetary charge.
+
+Sellers must clearly understand the relationship
+between usage allowance consumption, estimated
+charges, and final financial obligations.
+
+**Final Decision:**
+
+The authorized AI-agent usage allowance SHALL
+be a count-based usage control rather than
+a guaranteed maximum monetary charge.
+
+PinkCurve SHALL clearly communicate this
+distinction before obtaining Seller opt-in
+and applicable Seller Owner financial
+authorization.
+
+Authorized AI-agent Discovery charges SHALL
+be calculated using:
+
+- Independently qualified regular AI-agent
+  visual-media accesses.
+- Applicable service-specific Billing
+  Qualification requirements.
+- Applicable service-specific unit prices.
+- The approved uniform AI-agent discount.
+
+The uniform AI-agent discount SHALL apply
+consistently across eligible and commercially
+authorized Discovery Services.
+
+The applicable effective AI-agent unit price
+SHALL be calculated as:
+
+Effective AI-agent Unit Price =
+Service-specific Unit Price x
+(1 - Uniform AI-agent Discount Rate)
+
+Estimated charges SHALL be calculated from
+billing-eligible regular qualified AI-agent
+visual-media accesses and their applicable
+effective AI-agent unit prices.
+
+Regular usage allowance consumption SHALL
+remain distinguishable from commercial
+Billing Qualification.
+
+The following SHALL NOT generate Seller
+AI-agent Discovery charges:
+
+- Metadata-only retrieval.
+- Candidate selection without qualified
+  visual-media access.
+- Technical retries and duplicate events.
+- Invalid or unauthorized accesses.
+- Unverified cached-media presentations.
+- Complimentary qualified AI-agent accesses.
+- AI-agent Qualified Offering Visits.
+- AI-agent Real-Time Discovery destination visits.
+
+Real-Time Discovery commercial pricing and
+billing activation SHALL remain subject
+to PD-012.
+
+Applicable QRI measurement and regular usage
+accounting SHALL NOT independently authorize
+Seller charges.
+
+Seller-facing estimated charges SHALL be
+updated under AG-013.
+
+Estimated charges SHALL remain provisional
+until applicable qualification review,
+financial adjustments, and monthly
+reconciliation have been completed.
+
+PinkCurve SHALL reconcile applicable authorized
+AI-agent Discovery charges through the
+consolidated monthly Seller invoice.
+
+Authorized AI-agent Discovery charges SHALL
+remain separately identifiable by applicable
+Discovery Service.
+
+PinkCurve SHALL preserve applicable:
+
+- Qualified access identifiers.
+- Seller and Buyer attribution.
+- AI-agent and authorization attribution.
+- Discovery Service attribution.
+- Regular or complimentary classification.
+- Billing Qualification status.
+- Applicable unit price.
+- Applicable discount rate.
+- Effective AI-agent unit price.
+- Pricing policy attribution.
+- Financial adjustments.
+- Invoice attribution.
+
+Complimentary qualified AI-agent accesses
+SHALL be excluded from both estimated
+Seller charges and final Seller charges.
+
+Human Buyer monetary allowances, spending
+limits, and applicable monetary grace
+policies SHALL remain independent of
+authorized AI-agent Discovery usage
+allowances and estimated charges.
+
+Creative Production charges SHALL remain
+independent of authorized AI-agent Discovery
+usage allowances and discounts.
+
+Applicable Human Buyer Discovery charges,
+authorized AI-agent Discovery charges,
+and Creative Production charges SHALL
+remain separately identifiable within
+the consolidated monthly Seller invoice.
+
+**Superseded Policy:**
+
+The earlier AG-005 requirement for a
+mandatory hard monetary spending cap
+for authorized AI-agent Discovery is
+superseded by the approved count-based
+usage allowance and estimated billing
+model established under AG-010 through
+AG-017.
+
+This supersession applies specifically
+to the mandatory monetary spending cap
+requirement for authorized AI-agent Discovery.
+
+It SHALL NOT supersede applicable Human
+Buyer monetary spending controls or
+other independently established
+authorization and financial safeguards.
+
+**Decision Rationale:**
+
+A shared count-based usage allowance
+provides Sellers with a consistent
+mechanism for controlling authorized
+AI-agent Discovery usage.
+
+Service-specific unit prices preserve
+the commercial characteristics of
+individual Discovery Services.
+
+A uniform AI-agent discount simplifies
+the authorized AI-agent commercial model.
+
+Estimated charge visibility provides
+Sellers with financial transparency
+without incorrectly representing a
+usage allowance as a guaranteed
+monetary spending cap.
+
+Monthly reconciliation preserves
+financial accuracy, billing integrity,
+and consolidated Seller invoicing.
+
+**Work Required:**
+
+- Implement explicit Seller opt-in and
+  Seller Owner financial authorization.
+- Communicate the distinction between
+  count-based usage control and monetary
+  spending control.
+- Establish applicable service-specific
+  unit prices.
+- Establish the uniform AI-agent
+  discount rate.
+- Implement effective AI-agent unit
+  price calculation.
+- Implement actor-specific Billing
+  Qualification.
+- Implement estimated charge calculation.
+- Preserve applicable pricing and
+  discount policy attribution.
+- Exclude complimentary qualified
+  accesses from Seller charges.
+- Implement qualification review and
+  financial adjustment processing.
+- Integrate monthly financial reconciliation.
+- Integrate consolidated monthly
+  Seller invoicing.
+- Preserve independent Human Buyer
+  and Creative Production financial
+  policies.
+- Ensure authorized AI-agent Discovery
+  implementation follows the approved
+  count-based usage allowance and
+  estimated billing model rather than
+  the superseded AG-005 mandatory
+  monetary spending cap requirement.
+- Preserve applicable Human Buyer
+  monetary spending controls and
+  independently established financial
+  safeguards.
+
+**Evidence Required:**
+
+- Correct service-specific pricing.
+- Correct uniform discount application.
+- Correct effective AI-agent unit
+  price calculation.
+- Correct distinction between regular
+  usage consumption and Billing
+  Qualification.
+- Accurate estimated charge calculation.
+- No charges for complimentary accesses.
+- No charges for metadata-only retrieval,
+  duplicate events, or unauthorized accesses.
+- No charges for AI-agent Qualified
+  Offering Visits or Real-Time Discovery
+  destination visits.
+- No QRI-derived charges before applicable
+  commercial activation under PD-012.
+- Accurate pricing and discount attribution.
+- Accurate monthly financial reconciliation.
+- Accurate consolidated Seller invoice
+  line items.
+- Correct handling of financial adjustments.
+- No duplicate financial charges.
+- Correct independence from Human Buyer
+  and Creative Production financial policies.
+- Seller understanding of the distinction
+  between usage allowances and estimated
+  monetary charges.
+
+**Decision Needed By:**
+
+Policy established.
+
+Applicable service-specific prices,
+the uniform AI-agent discount rate,
+financial authorization requirements,
+implementation, and validation SHALL
+be established before post-MVP authorized
+AI-agent Discovery commercial activation.
+
+This implementation SHALL NOT be a prerequisite
+for Alpha, Beta, or the public MVP launch.
+
+**Decision Owner:**
+
+Product / Business Model / Discovery Analytics /
+Finance
+
+**Affected Chapters:**
+
+- 06-discovery-engine.md
+- 07-discovery-analytics.md
+- 11-data-architecture.md
+- 13-business-model.md
+
+**Related Decisions:**
+
+- PD-010
+- PD-012
+- BD-001
+- BD-003
+- BD-004
+- AG-005
+- AG-010
+- AG-011
+- AG-013
+- AG-014
+- AG-016
+- AG-017
+
+**Validation Result:** TBD
+
+---
+
+## AG-013: Daily Seller Billing Visibility
+
+**Status:** Decided
+
+**Scope:** Post-MVP authorized AI-agent Discovery.
+
+**Question:**
+
+How should PinkCurve provide Sellers with
+visibility into authorized AI-agent Discovery
+usage and estimated financial charges?
+
+**Why This Matters:**
+
+The shared AI-agent usage allowance controls
+usage rather than establishing a guaranteed
+maximum monetary charge.
+
+Sellers require sufficient visibility into
+their usage consumption and estimated charges
+to make informed business decisions.
+
+PinkCurve must distinguish real-time usage
+accounting from estimated financial charges
+and final reconciled financial obligations.
+
+**Final Decision:**
+
+PinkCurve SHALL provide participating Sellers
+with visibility into authorized AI-agent
+Discovery usage and estimated charges.
+
+Regular usage allowance consumption SHALL
+be tracked in real time.
+
+Seller-facing estimated AI-agent Discovery
+charges SHALL be updated once daily.
+
+Seller-facing usage and financial visibility
+SHALL include:
+
+- Applicable allowance period.
+- Configured usage allowance.
+- Regular allowance units consumed.
+- Remaining regular allowance units.
+- Allowance utilization percentage.
+- Daily estimated AI-agent Discovery charges.
+- Month-to-date estimated AI-agent Discovery
+  charges.
+- Service-specific usage and estimated charges.
+- Complimentary qualified AI-agent accesses.
+- Estimated charge as-of timestamp.
+- Applicable provisional or final financial
+  status.
+
+Real-time usage allowance consumption SHALL
+remain distinguishable from daily estimated
+financial charges.
+
+The daily financial update SHALL NOT delay
+real-time allowance enforcement, request
+admission controls, or applicable usage
+threshold notifications.
+
+Estimated charges SHALL be calculated in
+accordance with AG-012.
+
+Only billing-eligible regular qualified
+AI-agent visual-media accesses SHALL
+contribute to estimated Seller charges.
+
+Complimentary qualified AI-agent accesses
+SHALL be reported separately and SHALL NOT
+contribute to estimated or final Seller
+charges.
+
+Estimated charges MAY change following:
+
+- Qualification review.
+- Invalid event identification.
+- Duplicate event reconciliation.
+- Applicable financial corrections.
+- Credits and adjustments.
+- Monthly financial reconciliation.
+
+PinkCurve SHALL clearly identify estimated
+charges as provisional financial information.
+
+Estimated charges SHALL NOT constitute
+a separate invoice or an additional
+payment obligation.
+
+Final reconciled AI-agent Discovery charges
+SHALL be included in the consolidated
+monthly Seller invoice under Chapter 13.
+
+Human Buyer Discovery charges, authorized
+AI-agent Discovery charges, and Creative
+Production charges SHALL remain separately
+identifiable in Seller financial visibility.
+
+Human Buyer monetary allowances and spending
+controls SHALL remain independent of
+authorized AI-agent usage accounting.
+
+**Decision Rationale:**
+
+Real-time usage accounting enables reliable
+allowance enforcement and timely Seller
+usage management.
+
+Daily estimated financial updates provide
+Sellers with financial transparency without
+requiring continuous financial reconciliation.
+
+Separating provisional estimates from final
+reconciled charges preserves financial
+accuracy and prevents misleading Seller
+financial information.
+
+Separate reporting of complimentary usage
+provides transparency without incorrectly
+attributing complimentary accesses to
+Seller financial obligations.
+
+**Work Required:**
+
+- Implement real-time allowance consumption
+  tracking.
+- Implement remaining allowance calculation.
+- Implement allowance utilization calculation.
+- Implement daily estimated charge processing.
+- Implement service-specific usage and
+  estimated charge reporting.
+- Implement daily and month-to-date
+  estimated charge visibility.
+- Implement estimated charge as-of timestamps.
+- Implement provisional and final financial
+  status identification.
+- Implement separate complimentary usage
+  reporting.
+- Implement qualification review and
+  financial adjustment processing.
+- Integrate monthly financial reconciliation.
+- Integrate Seller financial visibility
+  with consolidated monthly invoicing.
+- Preserve independent Human Buyer
+  and Creative Production financial
+  reporting.
+
+**Evidence Required:**
+
+- Accurate real-time allowance consumption.
+- Accurate remaining allowance calculation.
+- Accurate allowance utilization percentage.
+- Successful daily estimated charge updates.
+- Accurate service-specific estimated charges.
+- Accurate month-to-date estimated charges.
+- Accurate estimated charge as-of timestamps.
+- Correct provisional and final financial
+  status identification.
+- Correct exclusion of complimentary usage
+  from estimated and final charges.
+- Correct handling of qualification review
+  and financial adjustments.
+- No delay in real-time allowance enforcement
+  caused by daily financial processing.
+- Accurate monthly financial reconciliation.
+- Clear separation of Human Buyer Discovery,
+  authorized AI-agent Discovery, and
+  Creative Production charges.
+- Seller understanding of usage consumption,
+  estimated charges, and final charges.
+
+**Decision Needed By:**
+
+Policy established.
+
+Applicable implementation and validation
+SHALL be completed before post-MVP authorized
+AI-agent Discovery commercial activation.
+
+This implementation SHALL NOT be a prerequisite
+for Alpha, Beta, or the public MVP launch.
+
+**Decision Owner:**
+
+Product / Seller Experience / Discovery Analytics /
+Business Model / Finance
+
+**Affected Chapters:**
+
+- 06-discovery-engine.md
+- 07-discovery-analytics.md
+- 11-data-architecture.md
+- 13-business-model.md
+
+**Related Decisions:**
+
+- BD-003
+- AG-010
+- AG-011
+- AG-012
+- AG-014
+- AG-015
+- AG-016
+- AG-017
+
+**Validation Result:** TBD
+
+---
+
+## AG-014: Mid-Period Allowance Changes
+
+**Status:** Decided
+
+**Scope:** Post-MVP authorized AI-agent Discovery.
+
+**Question:**
+
+How should PinkCurve manage Seller-authorized
+changes to the shared AI-agent usage allowance
+during an active allowance period?
+
+**Why This Matters:**
+
+Sellers may need to adjust their authorized
+AI-agent usage allowance in response to
+business requirements, Discovery performance,
+estimated charges, or changing commercial
+objectives.
+
+PinkCurve must support these adjustments
+without compromising usage accounting,
+request admission integrity, or financial
+reconciliation.
+
+**Final Decision:**
+
+An appropriately authorized Seller actor
+SHALL be permitted to increase or decrease
+the configured AI-agent usage allowance
+during an active allowance period.
+
+Applicable Seller Owner financial authorization
+requirements SHALL be satisfied.
+
+Approved allowance changes SHALL take
+effect immediately for subsequent request
+admission and usage accounting.
+
+An allowance adjustment SHALL NOT:
+
+- Reset previously consumed regular
+  allowance units.
+- Reverse previously qualified usage.
+- Reverse valid previously incurred charges.
+- Change the applicable allowance period.
+- Convert previously classified complimentary
+  accesses into regular usage.
+- Generate retroactive Seller charges for
+  previously complimentary accesses.
+
+### Allowance Increase
+
+When the Seller increases the configured
+allowance, PinkCurve SHALL calculate the
+remaining regular allowance using the
+revised allowance and previously consumed
+regular usage.
+
+New authorized AI-agent Discovery requests
+MAY be admitted when regular allowance
+capacity becomes available, subject to
+applicable authorization, eligibility,
+and operational controls.
+
+An allowance increase SHALL NOT override
+an explicit Seller pause, suspension,
+authorization withdrawal, or applicable
+trust and security restriction.
+
+### Allowance Decrease
+
+When the Seller decreases the configured
+allowance, PinkCurve SHALL preserve all
+previously consumed regular usage.
+
+If the revised allowance is greater than
+previously consumed regular usage, the
+remaining regular allowance SHALL be
+calculated using the revised allowance.
+
+If the revised allowance is equal to or
+less than previously consumed regular
+usage, PinkCurve SHALL:
+
+- Record zero remaining regular allowance.
+- Prevent admission of new AI-agent
+  Discovery requests for the affected Seller.
+- Preserve valid previously consumed
+  regular usage and associated charges.
+- Permit eligible previously admitted
+  requests to complete under AG-017.
+- Classify applicable qualified accesses
+  beyond the revised allowance as
+  complimentary under AG-016.
+
+An allowance decrease SHALL NOT result
+in negative remaining allowance units.
+
+### Allowance Change Integrity
+
+Allowance changes, request admission,
+and regular usage accounting SHALL be
+coordinated atomically and SHALL remain
+concurrency-safe.
+
+PinkCurve SHALL preserve an auditable
+record of each allowance adjustment,
+including:
+
+- Seller identifier.
+- Authorized actor identifier.
+- Applicable authorization evidence.
+- Previous allowance value.
+- Revised allowance value.
+- Effective timestamp.
+- Applicable allowance period.
+- Regular usage consumed at the time
+  of the adjustment.
+- Remaining regular allowance following
+  the adjustment.
+
+Seller-facing usage visibility SHALL
+reflect the revised allowance and
+remaining regular usage.
+
+Applicable threshold notifications SHALL
+be managed under AG-015.
+
+Previously admitted request completion
+SHALL comply with AG-016 and AG-017.
+
+Human Buyer monetary allowances and spending
+controls SHALL remain independent of
+authorized AI-agent allowance adjustments.
+
+**Decision Rationale:**
+
+Immediate allowance adjustments provide
+Sellers with flexibility to respond to
+changing business requirements.
+
+Preserving previously consumed usage
+and valid financial charges prevents
+retroactive manipulation of usage
+accounting and billing.
+
+Preserving previously admitted requests
+supports reliable authorized AI-agent
+Discovery operations.
+
+Atomic enforcement and auditable adjustment
+records protect usage accounting integrity
+and financial accountability.
+
+**Work Required:**
+
+- Implement authorized allowance increases.
+- Implement authorized allowance decreases.
+- Validate applicable Seller financial
+  authorization.
+- Implement immediate allowance adjustment
+  processing.
+- Implement remaining allowance recalculation.
+- Implement concurrency-safe coordination
+  of allowance changes, request admission,
+  and usage accounting.
+- Preserve previously consumed regular usage.
+- Preserve valid previously incurred charges.
+- Preserve historical complimentary usage
+  classification.
+- Implement request admission suspension
+  when the revised allowance is exhausted.
+- Implement eligible request admission
+  following an allowance increase.
+- Preserve explicit Seller pause and
+  suspension controls.
+- Integrate previously admitted request
+  completion under AG-017.
+- Integrate threshold notifications
+  under AG-015.
+- Implement auditable allowance adjustment
+  records.
+- Update Seller-facing usage visibility.
+
+**Evidence Required:**
+
+- Correct immediate allowance increases.
+- Correct immediate allowance decreases.
+- Correct remaining allowance calculation.
+- No negative remaining allowance units.
+- No unauthorized allowance adjustments.
+- No unintended allowance resets.
+- No retroactive reversal of valid usage
+  or charges.
+- No retroactive charges for previously
+  complimentary accesses.
+- Correct request admission behavior
+  following allowance adjustments.
+- Correct preservation of explicit Seller
+  pause and suspension controls.
+- Correct handling of previously admitted
+  requests.
+- Correct concurrent allowance adjustment
+  and usage accounting.
+- Accurate allowance adjustment audit records.
+- Accurate Seller-facing usage visibility.
+- Correct independence from Human Buyer
+  monetary spending controls.
+
+**Decision Needed By:**
+
+Policy established.
+
+Applicable implementation and validation
+SHALL be completed before post-MVP authorized
+AI-agent Discovery commercial activation.
+
+This implementation SHALL NOT be a prerequisite
+for Alpha, Beta, or the public MVP launch.
+
+**Decision Owner:**
+
+Product / Seller Experience / Business Model /
+Discovery Engine / Discovery Analytics / Finance
+
+**Affected Chapters:**
+
+- 06-discovery-engine.md
+- 07-discovery-analytics.md
+- 11-data-architecture.md
+- 13-business-model.md
+
+**Related Decisions:**
+
+- AG-010
+- AG-011
+- AG-012
+- AG-013
+- AG-015
+- AG-016
+- AG-017
+
+**Validation Result:** TBD
+
+---
+
+## AG-015: Usage Threshold Notifications
+
+**Status:** Decided
+
+**Scope:** Post-MVP authorized AI-agent Discovery.
+
+**Question:**
+
+When and how should PinkCurve notify Sellers
+about authorized AI-agent usage allowance
+consumption and exhaustion?
+
+**Why This Matters:**
+
+Sellers require timely visibility into
+their authorized AI-agent usage consumption
+to manage Discovery participation effectively.
+
+Without timely notifications, Sellers may
+experience unexpected suspension of new
+AI-agent Discovery request admissions.
+
+PinkCurve must provide actionable notifications
+without generating unnecessary or repetitive
+Seller communications.
+
+**Final Decision:**
+
+PinkCurve SHALL notify participating Sellers
+when regular AI-agent usage consumption
+reaches the following thresholds:
+
+- 80% of the configured usage allowance.
+- 100% of the configured usage allowance.
+
+Threshold evaluation SHALL be based on
+regular usage allowance consumption rather
+than estimated monetary charges.
+
+Threshold notifications SHALL be independent
+of the daily estimated financial charge
+processing established under AG-013.
+
+### 80% Usage Threshold Notification
+
+When regular usage consumption reaches
+80% of the configured allowance, PinkCurve
+SHALL notify the Seller.
+
+The notification SHALL communicate:
+
+- The configured usage allowance.
+- Regular allowance units consumed.
+- Remaining regular allowance units.
+- The applicable allowance period.
+- The approaching allowance exhaustion.
+- The option to consider increasing
+  the configured allowance.
+
+The notification SHALL NOT automatically
+increase the Seller's usage allowance.
+
+Any allowance increase SHALL require
+applicable authorization under AG-014.
+
+### 100% Usage Threshold Notification
+
+When regular usage consumption reaches
+100% of the configured allowance, PinkCurve
+SHALL notify the Seller.
+
+The notification SHALL communicate:
+
+- Exhaustion of the regular usage allowance.
+- Suspension of new authorized AI-agent
+  Discovery request admissions for the
+  affected Seller.
+- Permitted completion of eligible
+  previously admitted requests under
+  AG-017.
+- Complimentary classification of
+  applicable qualified accesses beyond
+  the regular allowance under AG-016.
+- The option to increase the configured
+  allowance.
+- The applicable allowance period and
+  next reset boundary, where applicable.
+
+PinkCurve SHALL clearly communicate that
+complimentary qualified accesses permitted
+under AG-016 SHALL NOT generate additional
+Seller charges.
+
+The notification SHALL NOT imply that
+all authorized AI-agent Discovery activity
+has immediately stopped.
+
+Eligible previously admitted requests
+MAY continue under AG-017.
+
+### Notification Integrity
+
+Threshold notifications SHALL be generated
+from authoritative regular usage accounting.
+
+Threshold detection SHALL accommodate
+concurrent qualified AI-agent accesses
+and allowance adjustments.
+
+PinkCurve SHALL suppress duplicate
+notifications for the same threshold
+within the applicable allowance period.
+
+Allowance adjustments under AG-014 SHALL
+be handled without generating unnecessary
+or repetitive notifications.
+
+PinkCurve SHALL preserve auditable records
+of applicable threshold notifications.
+
+Notification delivery failures SHALL NOT
+prevent or delay applicable usage allowance
+enforcement or request admission controls.
+
+Notification delivery SHALL NOT constitute
+Seller financial authorization or approval
+of an allowance increase.
+
+### Independence from Human Buyer Discovery
+
+Authorized AI-agent usage threshold
+notifications SHALL remain distinguishable
+from Human Buyer monetary allowance and
+spending notifications.
+
+Exhaustion of the authorized AI-agent
+usage allowance SHALL NOT independently
+suspend eligible Human Buyer Discovery.
+
+**Decision Rationale:**
+
+The 80% threshold provides Sellers with
+an opportunity to review usage before
+allowance exhaustion.
+
+The 100% threshold informs Sellers of
+the applicable request admission restrictions
+and available allowance management options.
+
+Clear communication of complimentary usage
+prevents misunderstanding of additional
+financial obligations.
+
+Duplicate notification suppression reduces
+unnecessary Seller communications.
+
+Separating usage threshold notifications
+from daily estimated financial processing
+preserves timely operational visibility.
+
+**Work Required:**
+
+- Implement 80% usage threshold detection.
+- Implement 100% usage threshold detection.
+- Implement concurrency-safe threshold
+  evaluation.
+- Implement Seller notification generation.
+- Establish applicable notification channels
+  and delivery requirements.
+- Implement duplicate notification suppression.
+- Define notification behavior following
+  allowance increases and decreases.
+- Implement notification handling across
+  allowance period boundaries.
+- Implement notification delivery failure
+  handling.
+- Integrate Seller allowance management
+  capabilities.
+- Communicate complimentary usage treatment.
+- Implement auditable notification records.
+- Preserve independent Human Buyer monetary
+  spending notifications.
+
+**Evidence Required:**
+
+- Correct 80% threshold detection.
+- Correct 100% threshold detection.
+- Correct notification generation when
+  concurrent accesses cross a threshold.
+- Correct threshold evaluation following
+  allowance adjustments.
+- No unnecessary duplicate notifications.
+- Correct notification behavior across
+  allowance period boundaries.
+- Accurate communication of remaining
+  regular allowance units.
+- Accurate communication of request
+  admission restrictions.
+- Accurate communication of complimentary
+  usage treatment.
+- No unauthorized automatic allowance
+  increases.
+- No delay in allowance enforcement caused
+  by notification delivery failures.
+- Accurate notification audit records.
+- Seller understanding of notification
+  meaning and available actions.
+- Correct separation from Human Buyer
+  monetary spending notifications.
+
+**Decision Needed By:**
+
+Policy established.
+
+Applicable implementation and validation
+SHALL be completed before post-MVP authorized
+AI-agent Discovery commercial activation.
+
+This implementation SHALL NOT be a prerequisite
+for Alpha, Beta, or the public MVP launch.
+
+**Decision Owner:**
+
+Product / Seller Experience / Business Model /
+Discovery Engine / Discovery Analytics
+
+**Affected Chapters:**
+
+- 06-discovery-engine.md
+- 07-discovery-analytics.md
+- 11-data-architecture.md
+- 13-business-model.md
+
+**Related Decisions:**
+
+- AG-010
+- AG-011
+- AG-012
+- AG-013
+- AG-014
+- AG-016
+- AG-017
+
+**Validation Result:** TBD
+
+---
+
+## AG-016: Complimentary Overage
+
+**Status:** Decided
+
+**Scope:** Post-MVP authorized AI-agent Discovery.
+
+**Question:**
+
+How should PinkCurve manage qualified
+AI-agent visual-media accesses beyond
+a Seller's configured usage allowance
+when previously admitted requests
+are permitted to complete?
+
+**Why This Matters:**
+
+Multiple authorized AI-agent Discovery
+requests may be admitted concurrently
+before a Seller's regular usage allowance
+becomes exhausted.
+
+Interrupting previously admitted requests
+solely because the Seller's allowance
+becomes exhausted may negatively affect
+Discovery reliability and Buyer experience.
+
+However, Sellers SHALL NOT incur additional
+financial charges for qualified accesses
+beyond their authorized regular usage
+allowance.
+
+PinkCurve requires a controlled mechanism
+for completing eligible previously admitted
+requests while preserving Seller financial
+protection and usage accounting integrity.
+
+**Final Decision:**
+
+PinkCurve SHALL permit complimentary
+qualified AI-agent visual-media accesses
+beyond the Seller's configured regular
+usage allowance only when permitted
+under AG-017.
+
+Complimentary usage SHALL apply only
+to eligible requests admitted before
+the applicable regular usage allowance
+became exhausted.
+
+PinkCurve SHALL absorb the applicable
+operational costs associated with
+complimentary qualified AI-agent
+visual-media accesses.
+
+Complimentary qualified accesses SHALL NOT:
+
+- Consume additional regular usage
+  allowance units.
+- Generate Seller financial charges.
+- Contribute to daily estimated
+  Seller charges.
+- Contribute to final reconciled
+  Seller charges.
+- Generate additional Seller payment
+  obligations.
+- Be carried forward as regular usage
+  consumption into a subsequent
+  allowance period.
+
+Complimentary usage SHALL remain subject
+to applicable authorization, eligibility,
+qualification, trust, security, and
+request completion requirements.
+
+Complimentary classification SHALL NOT
+make an otherwise invalid or unauthorized
+access qualified.
+
+### Complimentary Usage Boundaries
+
+PinkCurve SHALL NOT establish a fixed
+percentage-based complimentary grace
+allowance.
+
+PinkCurve SHALL NOT establish a guaranteed
+minimum complimentary usage count.
+
+The number of complimentary qualified
+accesses SHALL result from eligible
+previously admitted requests completing
+under AG-017.
+
+Complimentary usage SHALL NOT constitute
+an additional Seller-configured usage
+allowance.
+
+Complimentary usage SHALL NOT authorize
+admission of new AI-agent Discovery
+requests after regular allowance exhaustion.
+
+Applicable request scope and operational
+safeguards SHALL prevent indefinite
+request continuation or abuse.
+
+### Usage Classification Integrity
+
+PinkCurve SHALL distinguish between:
+
+- Regular qualified AI-agent accesses.
+- Billing-eligible regular qualified
+  AI-agent accesses.
+- Complimentary qualified AI-agent
+  accesses.
+- Invalid or otherwise non-qualified
+  AI-agent accesses.
+
+Regular and complimentary usage
+classification SHALL be concurrency-safe.
+
+Technical retries and duplicate delivery
+events SHALL NOT generate additional
+regular or complimentary qualified
+usage records.
+
+Subsequent allowance increases SHALL NOT
+retroactively convert previously classified
+complimentary accesses into regular usage.
+
+Previously classified complimentary
+accesses SHALL NOT become billable solely
+because additional regular allowance
+capacity subsequently becomes available.
+
+### Seller Visibility and Audit
+
+Complimentary qualified AI-agent accesses
+SHALL be reported separately from regular
+usage allowance consumption.
+
+Seller-facing reporting SHALL identify:
+
+- Applicable Discovery Service.
+- Complimentary qualified access count.
+- Applicable allowance period.
+- Applicable reporting period.
+- Zero associated Seller charges.
+
+PinkCurve SHALL preserve applicable
+request admission, authorization,
+qualification, attribution, and usage
+classification evidence.
+
+Complimentary usage SHALL remain
+auditable through monthly financial
+reconciliation.
+
+### Economic Accountability
+
+PinkCurve SHALL separately measure
+the operational costs attributable
+to complimentary AI-agent usage.
+
+Complimentary usage SHALL be included
+in applicable PinkCurve operational
+cost and economic sustainability
+analysis.
+
+Complimentary usage SHALL NOT be
+represented as Seller revenue.
+
+PinkCurve SHALL evaluate complimentary
+usage patterns to identify excessive
+operational costs, abnormal behavior,
+or potential abuse.
+
+Any future modification of the
+complimentary usage policy SHALL
+require an explicitly approved
+commercial policy decision.
+
+### Independence from Human Buyer Discovery
+
+Complimentary AI-agent usage SHALL
+remain independent of Human Buyer
+monetary allowances, spending controls,
+and Seller-authorized monetary grace
+policies.
+
+The complimentary AI-agent usage
+policy SHALL NOT modify established
+Human Buyer financial policies.
+
+**Decision Rationale:**
+
+Allowing eligible previously admitted
+requests to complete supports reliable
+authorized AI-agent Discovery operations.
+
+Complimentary classification protects
+Sellers from additional charges beyond
+their authorized regular usage allowance.
+
+Avoiding a fixed percentage or minimum
+grace count prevents creation of an
+additional guaranteed usage entitlement.
+
+Separate usage classification and
+reporting preserve financial transparency,
+billing integrity, and operational
+accountability.
+
+Measuring complimentary operational
+costs supports evaluation of PinkCurve's
+long-term economic sustainability.
+
+**Work Required:**
+
+- Implement complimentary qualified
+  access classification.
+- Validate previously admitted request
+  eligibility under AG-017.
+- Implement concurrency-safe regular
+  and complimentary usage accounting.
+- Prevent duplicate complimentary
+  usage records.
+- Exclude complimentary accesses
+  from estimated Seller charges.
+- Exclude complimentary accesses
+  from final Seller charges.
+- Prevent retroactive conversion
+  into billable regular usage.
+- Implement separate Seller-facing
+  complimentary usage reporting.
+- Implement complimentary usage
+  audit records.
+- Measure attributable operational
+  costs.
+- Implement applicable abuse detection
+  and operational safeguards.
+- Integrate monthly financial
+  reconciliation.
+- Preserve independent Human Buyer
+  monetary grace policies.
+
+**Evidence Required:**
+
+- Correct complimentary classification
+  following regular allowance exhaustion.
+- Complimentary usage limited to
+  eligible previously admitted requests.
+- Correct concurrent regular and
+  complimentary usage accounting.
+- No duplicate complimentary usage
+  records.
+- No additional regular allowance
+  consumption from complimentary accesses.
+- No estimated Seller charges for
+  complimentary accesses.
+- No final Seller charges for
+  complimentary accesses.
+- No retroactive Seller charges following
+  subsequent allowance increases.
+- No unauthorized new request admission
+  based on complimentary usage.
+- Accurate separate Seller reporting.
+- Accurate complimentary usage
+  audit records.
+- Accurate attributable operational
+  cost measurement.
+- Effective abuse prevention.
+- Correct independence from Human
+  Buyer monetary grace policies.
+
+**Decision Needed By:**
+
+Policy established.
+
+Applicable implementation and validation
+SHALL be completed before post-MVP
+authorized AI-agent Discovery
+commercial activation.
+
+Economic sustainability of complimentary
+usage SHALL be evaluated before
+commercial activation.
+
+This implementation SHALL NOT be a prerequisite
+for Alpha, Beta, or the public MVP launch.
+
+**Decision Owner:**
+
+Product / Business Model / Discovery Engine /
+Discovery Analytics / Finance / Operations
+
+**Affected Chapters:**
+
+- 06-discovery-engine.md
+- 07-discovery-analytics.md
+- 11-data-architecture.md
+- 13-business-model.md
+
+**Related Decisions:**
+
+- AG-010
+- AG-011
+- AG-012
+- AG-013
+- AG-014
+- AG-015
+- AG-017
+
+**Validation Result:** TBD
+
+---
+
+## AG-017: Request-Based Visits and In-Progress Completion
+
+**Status:** Decided
+
+**Scope:** Post-MVP authorized AI-agent Discovery.
+
+**Question:**
+
+How should PinkCurve define authorized
+AI-agent Discovery visits, manage request
+admission, and handle previously admitted
+requests when a Seller's regular usage
+allowance becomes exhausted?
+
+**Why This Matters:**
+
+Authorized AI agents may submit Discovery
+requests on behalf of registered Human Buyers.
+
+The Discovery Engine may identify multiple
+relevant Discovery Media associated with
+different Sellers and Discovery Services.
+
+Multiple authorized AI-agent Discovery
+requests may also execute concurrently.
+
+PinkCurve requires a consistent mechanism
+for defining visits, controlling request
+admission, enforcing Seller usage allowances,
+and preserving reliable request completion.
+
+**Final Decision:**
+
+### Request-Based Visit Definition
+
+One authorized AI-agent Discovery request
+SHALL constitute one AI-agent Discovery visit.
+
+Each visit SHALL have a unique request
+identifier.
+
+Technical retries, duplicate requests,
+and repeated delivery attempts associated
+with the same logical request SHALL NOT
+constitute additional visits.
+
+An AI-agent Discovery visit SHALL NOT
+be defined by an arbitrary fixed session
+duration.
+
+PinkCurve SHALL NOT require a five-minute,
+ten-minute, or other arbitrary session
+window to establish a visit.
+
+An AI-agent Discovery visit SHALL remain
+distinct from:
+
+- Qualified Offering Impressions.
+- Qualified Brand Impressions.
+- Qualified Real-Time Impressions.
+- Qualified Offering Visits.
+- Real-Time Discovery destination visits.
+
+A request-based visit SHALL NOT independently
+constitute a billable event.
+
+### Authorization and Eligibility
+
+Before admitting an authorized AI-agent
+Discovery request, PinkCurve SHALL validate
+applicable:
+
+- AI-agent provider approval.
+- AI-agent identity.
+- Registered Human Buyer identity.
+- Buyer-specific agent authorization.
+- Authorization scope and validity.
+- Request identity and idempotency.
+- Seller participation and opt-in.
+- Seller financial authorization.
+- Discovery Service authorization.
+- Discovery Media eligibility.
+- Trust and security requirements.
+
+Seller-specific admission eligibility SHALL
+be evaluated independently for each
+participating Seller.
+
+Exhaustion of one Seller's usage allowance
+SHALL NOT independently prevent Discovery
+of eligible media associated with other
+participating Sellers.
+
+### Discovery Engine Result Selection
+
+The Discovery Engine SHALL determine
+the relevant Discovery Media selection
+and appropriate number of results for
+each authorized AI-agent Discovery request.
+
+PinkCurve SHALL NOT establish a fixed
+product-level Discovery Media count
+quota per authorized request.
+
+Discovery Media selection SHALL remain
+subject to applicable:
+
+- Buyer Discovery requirements.
+- Structured Discovery request attributes.
+- Discovery relevance.
+- Discovery Media eligibility.
+- Applicable Discovery Service requirements.
+- Authorization scope.
+- Trust and security controls.
+- Operational safeguards.
+
+Discovery Media candidate selection
+SHALL NOT independently consume regular
+usage allowance units.
+
+Metadata-only retrieval SHALL NOT
+independently consume regular usage
+allowance units or generate Seller charges.
+
+Only observable and independently
+qualified AI-agent visual-media accesses
+SHALL qualify for applicable regular
+or complimentary usage accounting.
+
+An AI agent's unobservable downstream
+presentation of previously cached media
+SHALL NOT independently constitute a
+new qualified visual-media access.
+
+### Seller-Specific Request Admission
+
+PinkCurve SHALL admit new authorized
+AI-agent Discovery requests for a Seller
+only when:
+
+- Applicable authorization and eligibility
+  requirements are satisfied.
+- The Seller's regular usage allowance
+  has not been exhausted.
+- Applicable operational controls permit
+  request admission.
+
+Request admission SHALL be atomic and
+concurrency-safe.
+
+PinkCurve SHALL preserve Seller-specific
+request admission evidence.
+
+Request admission SHALL NOT independently
+consume a regular usage allowance unit.
+
+Regular usage allowance consumption
+SHALL occur only upon an independently
+qualified AI-agent visual-media access.
+
+Admission of a request SHALL NOT guarantee
+that sufficient regular usage allowance
+units remain available for every subsequent
+qualified visual-media access associated
+with that request.
+
+### Regular Allowance Consumption
+
+Each independently qualified regular
+AI-agent visual-media access SHALL
+consume one shared Seller usage allowance
+unit under AG-010.
+
+Regular usage allowance consumption
+SHALL be atomic and concurrency-safe.
+
+PinkCurve SHALL prevent concurrent
+requests from consuming more regular
+usage allowance units than are available
+under the applicable allowance configuration.
+
+Previously consumed valid regular usage
+SHALL remain preserved following allowance
+adjustments under AG-014.
+
+Regular usage allowance consumption
+SHALL remain distinct from commercial
+Billing Qualification.
+
+### Allowance Exhaustion
+
+When a Seller's regular usage allowance
+becomes exhausted, PinkCurve SHALL prevent
+admission of new authorized AI-agent
+Discovery requests for that Seller.
+
+Allowance exhaustion SHALL include
+situations where:
+
+- Regular usage reaches the configured
+  allowance.
+- An authorized allowance decrease
+  results in a revised allowance equal
+  to or below previously consumed
+  regular usage.
+
+PinkCurve SHALL issue applicable Seller
+notifications under AG-015.
+
+New request admission MAY resume when
+regular allowance capacity becomes
+available through:
+
+- An authorized allowance increase.
+- An applicable new allowance period.
+
+Resumption SHALL remain subject to
+applicable authorization, eligibility,
+Seller participation, and operational
+controls.
+
+An allowance increase or reset SHALL NOT
+override an explicit Seller pause,
+authorization withdrawal, suspension,
+or applicable trust and security restriction.
+
+### Previously Admitted Request Completion
+
+Eligible authorized AI-agent Discovery
+requests admitted for a Seller before
+regular allowance exhaustion SHALL be
+permitted to complete.
+
+PinkCurve SHALL NOT interrupt an eligible
+previously admitted request solely because
+the Seller's regular usage allowance
+has become exhausted.
+
+Qualified visual-media accesses associated
+with eligible previously admitted requests
+SHALL consume remaining regular allowance
+units while such units remain available.
+
+Applicable qualified visual-media accesses
+beyond the available regular allowance
+SHALL be classified as complimentary
+under AG-016.
+
+Complimentary qualified accesses SHALL NOT:
+
+- Consume additional regular allowance units.
+- Generate estimated Seller charges.
+- Generate final Seller charges.
+- Authorize admission of new requests.
+
+Previously admitted request completion
+SHALL remain subject to applicable
+authorization, eligibility, trust,
+security, and operational safeguards.
+
+Prior request admission SHALL NOT override
+subsequent authorization withdrawal,
+applicable media ineligibility, or
+mandatory trust and security restrictions.
+
+### Request Scope and Operational Safeguards
+
+Each authorized AI-agent Discovery request
+SHALL have a bounded and identifiable
+operational scope.
+
+PinkCurve SHALL implement appropriate
+API and operational safeguards to prevent:
+
+- Indefinite request continuation.
+- Unauthorized request scope expansion.
+- Reuse of previously admitted requests
+  to bypass allowance exhaustion.
+- Duplicate request admission.
+- Duplicate qualified access accounting.
+- Unauthorized visual-media retrieval.
+- Abuse of complimentary usage.
+
+Applicable technical request timeouts
+and execution safeguards SHALL be
+established during implementation.
+
+Such safeguards SHALL NOT redefine
+an AI-agent Discovery visit as an
+arbitrary fixed-duration session.
+
+### Request Identity and Auditability
+
+PinkCurve SHALL preserve applicable
+request and qualified access lineage,
+including:
+
+- Unique request identifier.
+- Request idempotency evidence.
+- Registered Buyer identifier.
+- AI-agent identifier.
+- Buyer authorization identifier.
+- Seller identifier.
+- Seller authorization evidence.
+- Applicable Discovery Service.
+- Discovery Media identifier.
+- Request admission status.
+- Request admission timestamp.
+- Applicable allowance configuration.
+- Applicable allowance period.
+- Qualified visual-media access identifier.
+- Qualified access timestamp.
+- Regular or complimentary classification.
+- Billing Qualification status.
+- Request completion status.
+
+Request admission, allowance adjustments,
+regular usage accounting, and complimentary
+classification SHALL remain concurrency-safe
+and auditable.
+
+### Concurrent Request Example
+
+Consider a Seller with:
+
+- Configured regular allowance: 1,000 units.
+- Previously consumed regular usage: 995 units.
+- Remaining regular allowance: 5 units.
+
+Three eligible authorized AI-agent
+Discovery requests have already been
+admitted for the Seller.
+
+These requests subsequently generate
+12 independently qualified visual-media
+accesses in total.
+
+PinkCurve SHALL classify:
+
+- Five accesses as regular usage.
+- Seven accesses as complimentary usage.
+
+The resulting usage records SHALL reflect:
+
+- Total regular usage: 1,000 units.
+- Complimentary usage: 7 units.
+- Total qualified accesses: 1,007.
+- Remaining regular allowance: 0 units.
+
+No additional Seller charges SHALL
+result from the seven complimentary
+qualified accesses.
+
+New request admission for the Seller
+SHALL remain blocked until applicable
+regular allowance capacity becomes
+available.
+
+The numerical values in this example
+are illustrative and SHALL NOT establish
+default allowance values.
+
+### Independence from Human Buyer Discovery
+
+Authorized AI-agent request admission,
+request completion, and usage allowance
+enforcement SHALL remain independent
+of Human Buyer Discovery monetary
+allowances and spending controls.
+
+Exhaustion of an authorized AI-agent
+usage allowance SHALL NOT independently
+suspend eligible Human Buyer Discovery.
+
+**Decision Rationale:**
+
+Request-based visit identification
+provides a consistent operational
+boundary for authorized AI-agent
+Discovery.
+
+Allowing the Discovery Engine to determine
+relevant Discovery Media selection
+preserves Discovery relevance without
+introducing arbitrary media-count quotas.
+
+Atomic request admission and usage
+accounting protect Seller usage
+allowance integrity during concurrent
+request execution.
+
+Permitting eligible previously admitted
+requests to complete supports reliable
+Discovery operations and Buyer experience.
+
+Complimentary classification protects
+Sellers from additional financial
+charges beyond their authorized regular
+usage allowance.
+
+Bounded request scope, idempotency,
+authorization validation, and operational
+safeguards protect PinkCurve against
+abuse and uncontrolled operational costs.
+
+**Work Required:**
+
+- Implement unique request identification.
+- Implement request idempotency.
+- Implement applicable AI-agent and
+  Buyer authorization validation.
+- Implement Seller-specific participation
+  and authorization validation.
+- Implement Seller-specific request
+  admission.
+- Implement atomic request admission.
+- Implement Discovery Engine-controlled
+  media selection.
+- Distinguish metadata retrieval from
+  qualified visual-media access.
+- Implement atomic regular usage accounting.
+- Implement allowance exhaustion detection.
+- Prevent new request admission following
+  allowance exhaustion.
+- Implement eligible previously admitted
+  request completion.
+- Implement complimentary usage
+  classification under AG-016.
+- Integrate allowance adjustments
+  under AG-014.
+- Integrate threshold notifications
+  under AG-015.
+- Define bounded request scope.
+- Establish technical request timeouts
+  and operational safeguards.
+- Define request completion behavior
+  across allowance period boundaries.
+- Implement authorization withdrawal
+  and eligibility change enforcement.
+- Implement retry and duplicate suppression.
+- Implement request and access lineage.
+- Implement operational monitoring
+  and abuse detection.
+- Integrate usage accounting and monthly
+  financial reconciliation.
+
+**Evidence Required:**
+
+- Correct identification of one logical
+  request as one AI-agent Discovery visit.
+- No duplicate visits caused by retries.
+- Correct AI-agent and Buyer authorization.
+- Correct Seller-specific request admission.
+- Correct independent treatment of
+  multiple participating Sellers.
+- Correct Discovery Engine media selection.
+- No usage consumption from metadata-only
+  retrieval.
+- No usage consumption from request
+  admission alone.
+- No duplicate qualified access accounting.
+- Correct concurrent regular usage
+  accounting.
+- Correct allowance exhaustion detection.
+- No unauthorized new request admission
+  following allowance exhaustion.
+- Correct completion of eligible previously
+  admitted requests.
+- Correct regular and complimentary
+  usage classification.
+- No Seller charges for complimentary
+  qualified accesses.
+- Correct behavior following authorized
+  allowance adjustments.
+- Correct handling of allowance period
+  boundaries.
+- Correct enforcement of authorization
+  withdrawal and eligibility changes.
+- Effective prevention of indefinite
+  request continuation.
+- Effective prevention of request reuse
+  to bypass allowance controls.
+- Accurate request and access audit records.
+- Accurate monthly financial reconciliation.
+- Correct independence from Human Buyer
+  monetary spending controls.
+
+**Decision Needed By:**
+
+Policy established.
+
+Applicable implementation and validation
+SHALL be completed before post-MVP
+authorized AI-agent Discovery commercial
+activation.
+
+Request scope, technical safeguards,
+concurrency behavior, and economic
+sustainability SHALL be validated before
+commercial activation.
+
+This implementation SHALL NOT be a prerequisite
+for Alpha, Beta, or the public MVP launch.
+
+**Decision Owner:**
+
+Product / Discovery Engine / Discovery Analytics /
+Architecture / Security / Business Model /
+Finance / Operations
+
+**Affected Chapters:**
+
+- 06-discovery-engine.md
+- 07-discovery-analytics.md
+- 11-data-architecture.md
+- 12-security-privacy-and-trust.md
+- 13-business-model.md
+
+**Related Decisions:**
+
+- PD-010
+- PD-012
+- AG-010
+- AG-011
+- AG-012
+- AG-013
+- AG-014
+- AG-015
+- AG-016
+- AG-018
+
+**Validation Result:** TBD
+
+---
+
+## AG-018: Structured AI-Agent Discovery API
+
+**Status:** Decided
+
+**Scope:** Post-MVP
+
+PinkCurve will provide secure, authenticated, structured Discovery APIs for authorized external AI agents acting on behalf of registered Buyers.
+
+**Core Principles:**
+
+- External AI agents are responsible for interpreting Human Buyer requests and converting them into structured discovery attributes.
+- PinkCurve's external AI-Agent Discovery API accepts structured discovery requests only.
+- PinkCurve will not accept free-form natural-language discovery inquiries or provide conversational LLM services through this API.
+- Structured discovery attributes must remain flexible and extensible, consistent with PinkCurve's Adaptive Metadata Navigation principles.
+- PinkCurve's Discovery Engine remains responsible for candidate retrieval, filtering, ranking, and discovery eligibility.
+- Discovery follows a two-stage approach: compact structured metadata retrieval, followed by authorized retrieval of selected visual Discovery Media.
+- Discovery Media remains visual-first: images and videos, not text-only listings.
+- Metadata-only retrieval is not billable. Qualified visual-media access may be billable according to approved AI-agent discovery policies.
+- Every request must satisfy applicable agent authentication, Buyer consent, authorization scope, Seller eligibility, Trust, privacy, and abuse-prevention requirements.
+- Agent activity must remain distinguishable from direct Human Buyer activity for analytics, learning, and billing.
+- PinkCurve will not grant external agents direct access to internal databases, Learning Engine models, or unrestricted Buyer Intelligence.
+
+**Two-Level AI-Agent Authorization:**
+
+PinkCurve requires two distinct levels of authorization before an external AI agent may perform Discovery on behalf of a registered Buyer.
+
+**Level 1 — External AI-Agent Provider Approval**
+
+- PinkCurve must approve and register each external AI-agent provider before permitting access to the AI-Agent Discovery API.
+- Provider approval establishes the provider's eligibility to integrate with PinkCurve.
+- Provider approval does not grant access to individual Buyer accounts or Buyer Discovery Profiles.
+
+**Level 2 — Buyer-Specific Agent Authorization**
+
+- Each registered Buyer must explicitly authorize each external AI agent to represent them within PinkCurve.
+- Authorization granted to an agent outside PinkCurve does not automatically establish PinkCurve authorization.
+- Authorization must identify the registered Buyer, authorized agent, permitted capabilities, and validity period.
+- Buyers may grant authorization for a fixed period or until revoked.
+- Buyers must be able to revoke authorization.
+- An agent may perform proactive Discovery without a new Buyer request only while valid authorization permits it.
+
+**Authorization Enforcement:**
+
+- Every AI-Agent API request must authenticate the agent and validate the represented Buyer's authorization.
+- An agent cannot obtain access merely by supplying a Buyer ID.
+- Each discovery request must operate within one represented Buyer's authorization context.
+- PinkCurve must prevent unauthorized access and information leakage between Buyers.
+- Authorization does not bypass Seller eligibility, Trust, security, privacy, or AI-agent usage-allowance requirements.
+
+**Core Security Principle:**
+
+Approval of an AI-agent provider and authorization to represent a particular Buyer are separate permissions. Both must be valid before PinkCurve permits delegated Discovery.
+
+**Security Rationale:**
+
+Structured APIs reduce the external attack surface by limiting requests to validated data and explicitly authorized operations.
+
+They also support deterministic validation, access control, rate limiting, request attribution, monitoring, and billing integrity.
+
+Structured requests do not eliminate security risks. PinkCurve must continue to enforce authentication, authorization, input validation, resource limits, fraud detection, and operational security controls.
+
+**Implementation Direction:**
+
+The initial implementation should use a defined structured API contract. The exact endpoints, schemas, authentication mechanisms, and protocols will be determined during System Design.
+
+An MCP-compatible interface may be evaluated later but must preserve the same authorization and security boundaries.
+
+**Affected Chapters:**
+
+- Chapter 3 — Product Architecture
+- Chapter 6 — Discovery Engine
+- Chapter 7 — Discovery Analytics
+- Chapter 8 — Learning Engine
+- Chapter 10 — AI Platform
+- Chapter 11 — Data Architecture
+- Chapter 12 — Security, Privacy, and Trust
+- Chapter 13 — Business Model
+
+**Validation Result:** Pending post-MVP implementation and testing.
+
+**Post-MVP Authorized AI-Agent Discovery Flow:**
+
+```text
+PinkCurve approves external AI-agent provider
+                    ↓
+Registered Buyer authorizes that specific agent
+                    ↓
+External AI agent acts within authorization scope
+                    ↓
+Agent constructs structured discovery attributes
+                    ↓
+PinkCurve Secure AI-Agent Discovery API
+                    ↓
+Authenticate agent and validate Buyer authorization
+                    ↓
+Discovery Engine retrieves and ranks candidates
+                    ↓
+PinkCurve returns structured candidate metadata
+                    ↓
+AI agent selects relevant candidates
+                    ↓
+Agent requests selected visual Discovery Media
+                    ↓
+PinkCurve validates Seller eligibility,
+authorization, usage allowance, and media access
+                    ↓
+PinkCurve returns authorized images / videos
+                    ↓
+AI agent may recommend media to represented Buyer
+                    ↓
+Buyer may visit Seller destination
+```
+
+**Discovery Flow Principles:**
+
+- The external AI agent handles natural-language interaction with the Human Buyer.
+- PinkCurve accepts structured discovery attributes, not conversational inquiries.
+- PinkCurve controls discovery eligibility, ranking, authorization, and visual-media access.
+- Metadata retrieval and visual-media access are separate API operations.
+- Visual-media access must follow applicable Seller opt-in, usage allowance, and billing policies.
+- Agent retrieval does not establish that the Human Buyer viewed the media.
+- The Human Buyer remains the beneficiary of Discovery.
+- PinkCurve does not conduct purchases or transactions on behalf of the Buyer.
+
+Authorized agents may also initiate discovery proactively within the scope of valid Buyer authorization, without a new Buyer request for every discovery operation.
+
+---
+
 # Alpha and Beta Validation Decisions
 
 ## AV-001: Alpha Scope
@@ -7051,6 +9385,16 @@ Resolved, implemented, and validated decisions should remain traceable.
 | TD-000 | Separate Blueprint repository | Separate repository adopted | Completed | [ADR-0001](../decisions/ADR-0001-separate-blueprint-repository.md) |
 | BD-003 | Creative Production advance payment | Successful payment required before paid production | Superseded in part / 2026-12-13 | Superseded by the revised BD-003 Creative Studio commercial policy |
 | BD-003 | Creative Production consolidated monthly billing | Free feature activation, Seller Owner financial authorization, per-item price acceptance, production charge recording, and entitlement establishment before production; settlement through consolidated monthly Seller invoicing | Decided / 2026-12-13 | [Chapter 5](05-creative-studio.md), [Chapter 13](13-business-model.md), BD-003 |
+| AG-005 | Mandatory AI-agent monetary spending cap | Mandatory hard monetary spending cap requirement superseded by the approved count-based usage allowance and estimated billing model; other independently established safeguards remain applicable | Superseded in part | [AG-012](#ag-012-estimated-charges-and-final-reconciliation) |
+| AG-010 | Shared Seller-wide AI-agent usage allowance | One shared count-based usage allowance across eligible authorized AI-agent Discovery Services | Decided | [AG-010](#ag-010-shared-seller-wide-ai-agent-usage-allowance), [Chapter 13](13-business-model.md) |
+| AG-011 | AI-agent usage allowance period | Seller-configured daily, monthly, or campaign-based allowance period, independent of the monthly financial billing period | Decided | [AG-011](#ag-011-ai-agent-usage-allowance-period), [Chapter 13](13-business-model.md) |
+| AG-012 | Estimated charges and final reconciliation | Service-specific pricing, uniform AI-agent discount, estimated charges, and monthly financial reconciliation; count-based allowance does not constitute a guaranteed monetary spending cap | Decided | [AG-012](#ag-012-estimated-charges-and-final-reconciliation), [Chapter 13](13-business-model.md) |
+| AG-013 | Daily Seller billing visibility | Daily estimated charges, current usage allowance visibility, separate complimentary usage reporting, and monthly financial reconciliation | Decided | [AG-013](#ag-013-daily-seller-billing-visibility), [Chapter 13](13-business-model.md) |
+| AG-014 | Mid-period allowance changes | Authorized allowance increases and decreases take effect without resetting previously consumed regular usage or retroactively converting complimentary usage | Decided | [AG-014](#ag-014-mid-period-allowance-changes), [Chapter 13](13-business-model.md) |
+| AG-015 | Usage threshold notifications | Seller notifications at 80% and 100% of configured regular usage allowance, with duplicate notification suppression | Decided | [AG-015](#ag-015-usage-threshold-notifications), [Chapter 13](13-business-model.md) |
+| AG-016 | Complimentary overage | PinkCurve absorbs applicable costs of qualified complimentary accesses from eligible previously admitted requests; no additional regular allowance consumption or Seller charges | Decided | [AG-016](#ag-016-complimentary-overage), [Chapter 13](13-business-model.md) |
+| AG-017 | Request-based visits and in-progress completion | One logical authorized AI-agent Discovery request constitutes one visit; concurrency-safe admission and usage accounting; eligible previously admitted requests may complete following allowance exhaustion | Decided | [AG-017](#ag-017-request-based-visits-and-in-progress-completion), [Chapter 6](06-discovery-engine.md), [Chapter 13](13-business-model.md) |
+| AG-018 | Structured AI-agent Discovery API | Secure structured Discovery APIs, two-level authorization, two-stage metadata and visual-media retrieval, and proactive Discovery within valid Buyer authorization | Decided | [AG-018](#ag-018-structured-ai-agent-discovery-api), [Chapter 3](03-product-architecture.md), [Chapter 6](06-discovery-engine.md), [Chapter 12](12-security-privacy-and-trust.md) |
 
 Additional decisions should be added as they are completed.
 
